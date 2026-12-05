@@ -39,7 +39,8 @@ npm install
 
 # Copy environment variables
 cp .env.example .env
-# Fill in RESEND_API_KEY in .env
+# .env = PUBLIC_* only (read by the agents build). Put RESEND_API_KEY in .env.secret
+# (not loaded by Vite; production uses the Vercel env var).
 
 # Start dev server
 npm run dev        # http://localhost:4321
