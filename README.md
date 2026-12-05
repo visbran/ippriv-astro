@@ -1,10 +1,10 @@
 # IPPriv
 
-Frontend for [ippriv.com](https://www.ippriv.com): privacy-focused IP lookup and geolocation tools built with Astro 5.
+Frontend for [ippriv.com](https://www.ippriv.com): privacy-focused IP lookup and geolocation tools built with Astro 7.
 
 ## Tech Stack
 
-- **[Astro 5](https://astro.build)**: SSG with static output
+- **[Astro 7](https://astro.build)**: SSG with static output
 - **[React 19](https://react.dev)** + **[TypeScript](https://www.typescriptlang.org)**
 - **[Tailwind CSS 4](https://tailwindcss.com)** + **[shadcn/ui](https://ui.shadcn.com)**
 - **[Resend](https://resend.com)**: contact form email
