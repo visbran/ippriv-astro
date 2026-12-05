@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import WebSiteSchema from '../components/WebSiteSchema.astro';
@@ -125,7 +125,7 @@ const imageUrl = image.startsWith('http') ? image : new URL(image, Astro.site).t
     <slot name="head" />
     
     {/* View Transitions */}
-    <ViewTransitions />
+    <ClientRouter />
   </head>
 
   <body class="min-h-screen bg-background">

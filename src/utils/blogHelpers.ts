@@ -60,7 +60,7 @@ export function getRelatedPosts(
   const currentTags = new Set(currentPost.data.tags);
   
   return allPosts
-    .filter(post => post.slug !== currentPost.slug)
+    .filter(post => post.id !== currentPost.id)
     .map(post => ({
       post,
       score: calculateSimilarity(currentTags, new Set(post.data.tags))

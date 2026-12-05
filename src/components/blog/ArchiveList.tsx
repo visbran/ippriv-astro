@@ -33,9 +33,9 @@ export default function ArchiveList({ groups }: ArchiveListProps) {
             {group.posts.map((post) => {
               const topic = topicsForTags(post.data.tags)[0];
               return (
-                <li key={post.slug}>
+                <li key={post.id}>
                   <a
-                    href={`/blog/${post.slug}`}
+                    href={`/blog/${post.id}`}
                     className="group grid grid-cols-[4.5rem_1fr] gap-4 py-4 sm:grid-cols-[4.5rem_1fr_auto] sm:items-baseline"
                   >
                     <time
