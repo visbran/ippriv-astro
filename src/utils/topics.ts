@@ -106,6 +106,7 @@ export const TAG_TO_TOPIC: Record<string, TopicSlug> = {
   'static ip': 'ip-addresses',
   'dynamic ip': 'ip-addresses',
   'dedicated ip': 'ip-addresses',
+  'shared ip': 'ip-addresses',
   'datacenter ip': 'ip-addresses',
   'datacenter': 'ip-addresses',
   'residential ip': 'ip-addresses',
