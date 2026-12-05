@@ -45,7 +45,7 @@ export interface PostSummary {
 
 export function toPostSummary(post: CollectionEntry<'blog'>): PostSummary {
   return {
-    slug: post.slug,
+    slug: post.id,
     title: post.data.title,
     description: post.data.description,
     heroImage: post.data.heroImage,
