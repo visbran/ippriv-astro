@@ -1,5 +1,5 @@
 ---
-title: 'What Is an IP Logger? What It Records, and What It Can''t'
+title: 'IP Logger: What It Records, and What It Can''t'
 description: 'An IP logger saves your public IP, an approximate city, your ISP and browser when you open a link. What that reveals, and what it cannot.'
 publishedAt: 2026-10-10
 author: 'Brandon Visca'
