@@ -1,6 +1,6 @@
 ---
-title: 'What Is an IP Logger and How It Tracks Your Location'
-description: 'An IP logger captures your public IP address the moment you open a link. Learn how these tools work, what they reveal, and how to avoid them.'
+title: 'What Is an IP Logger? What It Records, and What It Can''t'
+description: 'An IP logger saves your public IP, an approximate city, your ISP and browser when you open a link. What that reveals, and what it cannot.'
 publishedAt: 2026-10-10
 author: 'Brandon Visca'
 heroImage: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&h=600&fit=crop'
