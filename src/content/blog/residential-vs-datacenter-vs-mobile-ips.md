@@ -140,4 +140,4 @@ Building this kind of tiered proxy infrastructure requires more engineering, but
 
 Before you buy a single proxy, map your target platform's detection posture, your required volume, and your budget ceiling. That framework will tell you exactly which IP type you need.
 
-At ippriv.com, we provide datacenter IPs with built-in rotation, geo-targeting options, and API access designed for developers who need reliability at scale. Explore our proxy plans to find the right fit for your project.
+Not sure which type an address belongs to? Check it with our [free IP lookup tool](/ip-lookup).

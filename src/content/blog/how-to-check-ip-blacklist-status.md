@@ -279,7 +279,7 @@ crontab -e
 0 9 * * * /usr/bin/python3 /opt/scripts/check_blacklist.py >> /var/log/blacklist_check.log 2>&1
 ```
 
-**Use residential proxies for sensitive web operations.** Datacenter IPs are far more likely to be blacklisted on platforms that actively detect and block them. IPPriv's residential IP pool provides exit nodes with cleaner reputations for tasks like brand protection monitoring, price intelligence, and ad verification.
+**Use residential proxies for sensitive web operations.** Datacenter IPs are far more likely to be blacklisted on platforms that actively detect and block them.
 
 ## Why Datacenter IPs Are More Likely to Be Blacklisted
 
@@ -291,8 +291,6 @@ Not all IPs are equal in reputation. The blacklist rates differ dramatically bet
 | **Residential** | Low | Consumer IPs assigned by ISPs. Much harder to blacklist broadly since blocking them risks catching real home users. |
 | **Mobile** | Very Low | Carrier-grade NAT and DHCP rotation make mobile IPs transient and harder to persistently blacklist. |
 | **TOR Exit Node** | Extremely High | Exit node IPs are public knowledge. Most security-conscious services block them on sight. |
-
-This is why IPPriv's residential IP network is used for tasks where maintaining access and avoiding blocks is critical.
 
 ## Related Articles
 
