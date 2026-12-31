@@ -47,6 +47,12 @@ export function normalizeIP(value: string): string | null {
   }
 }
 
+/** 100.64.0.0/10: carrier-grade NAT, also used by private VPNs such as Tailscale. */
+export function isSharedIP(ip: string): boolean {
+  const [a, b] = ip.split('.').map(Number);
+  return a === 100 && b >= 64 && b <= 127;
+}
+
 /** Private, carrier-grade NAT, loopback, link-local or unspecified: not reachable from the internet. */
 function isLocalIP(ip: string): boolean {
   if (isIPv6(ip)) return /^(::1?$|f[cd]|fe[89a-f])/.test(ip);
@@ -55,7 +61,7 @@ function isLocalIP(ip: string): boolean {
     a === 0 ||
     a === 10 ||
     a === 127 ||
-    (a === 100 && b >= 64 && b <= 127) ||
+    isSharedIP(ip) ||
     (a === 169 && b === 254) ||
     (a === 172 && b >= 16 && b <= 31) ||
     (a === 192 && b === 168)

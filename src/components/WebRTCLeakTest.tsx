@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CircleHelp, Info, Loader2, TriangleAlert } from 'lucide-react';
 import { API_CONFIG, apiFetch } from '@/config/api';
 import type { IPResponse } from '@/types/api';
-import { gatherCandidates, getVerdict, normalizeIP, type Gathering, type Verdict } from '@/utils/webrtc';
+import { gatherCandidates, getVerdict, isSharedIP, normalizeIP, type Gathering, type Verdict } from '@/utils/webrtc';
 
 interface TestResult {
   gathering: Gathering;
@@ -146,6 +146,8 @@ const Result = ({ gathering, httpIPs, verdict }: TestResult) => {
       {gathering.localIPs.length > 0 && (
         <p className="mt-4 text-sm text-muted-foreground">
           A local address does not identify you on the internet, but sites can use it to help recognize your device.
+          {gathering.localIPs.some(isSharedIP) &&
+            ' An address from 100.64 to 100.127 usually comes from a mobile carrier or a private VPN such as Tailscale. It cannot be reached from the internet.'}
         </p>
       )}
       {gathering.status === 'timeout' && (
