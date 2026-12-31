@@ -127,4 +127,4 @@ If you rely on real-time communication, use a VPN with built-in WebRTC leak prot
 
 ## Test Your Setup
 
-Run a WebRTC leak test now to see if your current setup is exposing your real IP address.
+Run the [WebRTC leak test](/webrtc-leak-test) now to see if your current setup is exposing your real IP address.
