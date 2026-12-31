@@ -12,6 +12,7 @@ const SITE = 'https://www.ippriv.com';
 const PAGE_PRIORITIES = {
   [`${SITE}`]: { priority: 1.0, changefreq: 'daily' },
   [`${SITE}/ip-lookup`]: { priority: 0.9, changefreq: 'weekly' },
+  [`${SITE}/webrtc-leak-test`]: { priority: 0.9, changefreq: 'monthly' },
   [`${SITE}/blog`]: { priority: 0.8, changefreq: 'weekly' },
   [`${SITE}/api-docs`]: { priority: 0.7, changefreq: 'monthly' },
   [`${SITE}/about`]: { priority: 0.5, changefreq: 'monthly' },

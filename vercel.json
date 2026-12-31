@@ -50,6 +50,7 @@
   "redirects": [
     { "source": "/blog/:slug/", "destination": "/blog/:slug", "permanent": true },
     { "source": "/ip-lookup/",  "destination": "/ip-lookup",  "permanent": true },
+    { "source": "/webrtc-leak-test/", "destination": "/webrtc-leak-test", "permanent": true },
     { "source": "/about/",     "destination": "/about",     "permanent": true },
     { "source": "/contact/",   "destination": "/contact",   "permanent": true },
     { "source": "/api-docs/",  "destination": "/api-docs",  "permanent": true },

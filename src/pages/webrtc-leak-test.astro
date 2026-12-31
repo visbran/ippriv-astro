@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WebRTCLeakTest from '../components/WebRTCLeakTest';
+import FAQSchema from '../components/FAQSchema.astro';
+import BreadcrumbSchema from '../components/BreadcrumbSchema.astro';
+import FAQSection from '../components/FAQSection.astro';
+
+const webrtcFAQs = [
+  {
+    question: "I am not using a VPN and I see my real IP address. Is that a leak?",
+    answer: "No. Without a VPN or proxy, every website already sees your public IP address, so WebRTC reveals nothing new. The test becomes useful when your VPN is connected.",
+  },
+  {
+    question: "Can this test tell whether my VPN is on?",
+    answer: "No. It only compares the address used for web pages with the addresses WebRTC reports. You need to know which address belongs to your VPN and which one belongs to your internet provider.",
+  },
+  {
+    question: "Why do I see an IPv4 address and an IPv6 address?",
+    answer: "Many networks use both. This page may load over one while WebRTC reports the other as well. Two different formats do not prove a leak. With your VPN on, check that neither address belongs to your internet provider.",
+  },
+  {
+    question: "Does an empty result mean I am protected?",
+    answer: "Not for certain. Your browser may be hiding addresses, but a firewall or a network that blocks the STUN server gives the same empty result. Try again on another network before you rely on it.",
+  },
+  {
+    question: "What is a .local address?",
+    answer: "It is a random name that browsers use in place of your local network address. It keeps websites from reading an address such as 192.168.1.20.",
+  },
+  {
+    question: "Will turning WebRTC off break websites?",
+    answer: "Some of them. Video calls, voice chat and some file sharing sites in the browser depend on WebRTC. You can turn it back on when you need them, or keep a second browser for calls.",
+  },
+];
+---
+
+<Layout
+  title="WebRTC Leak Test: Check Your VPN for IP Leaks | IPPriv"
+  description="Free WebRTC leak test. See which IP addresses your browser reveals through WebRTC, compare them with your VPN address, and fix a leak in your browser."
+  keywords="webrtc leak test, webrtc test, webrtc ip leak, vpn leak test, webrtc leak check, disable webrtc"
+>
+  <FAQSchema faqs={webrtcFAQs} />
+  <BreadcrumbSchema items={[
+    { name: 'Home', url: 'https://www.ippriv.com/' },
+    { name: 'WebRTC Leak Test', url: 'https://www.ippriv.com/webrtc-leak-test' },
+  ]} />
+
+  <div class="pt-28 pb-16 md:pt-32">
+    <WebRTCLeakTest client:load />
+  </div>
+
+  <section class="py-16 md:py-20 border-t border-border">
+    <div class="section-container">
+      <div class="max-w-3xl content-body">
+        <section>
+          <h2>How to Test Your VPN for a WebRTC Leak</h2>
+          <p>One run cannot tell a VPN address from a home address. Two runs can:</p>
+          <ol class="mt-3 list-decimal pl-5">
+            <li>Disconnect your VPN, run the test and write down the addresses. These come from your internet provider.</li>
+            <li>Connect your VPN, reload this page and run the test again.</li>
+            <li>Compare. If a public address from the first run still appears under WebRTC, your VPN is not covering it.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>How to Read the Result</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>With your VPN on, WebRTC shows</th><th>What it means</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Your VPN's address</td><td>No leak found in this run.</td></tr>
+                <tr><td>Your internet provider's address</td><td>A leak. Any page you open can read it.</td></tr>
+                <tr><td>An IPv6 address only WebRTC found</td><td>Look up its owner. If it is your internet provider, your VPN is probably <a href="/blog/ipv6-leaks-why-your-real-ip-escapes-vpn">not covering IPv6</a>.</td></tr>
+                <tr><td>A local address, such as 192.168.1.20</td><td>Not your public identity, but a detail that can help track your device.</td></tr>
+                <tr><td>Nothing</td><td>Unclear. WebRTC may be restricted, or the network blocked the test.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>How to Fix a WebRTC Leak</h2>
+          <p>
+            Start with the VPN. A browser extension VPN often works as a proxy and may leave WebRTC traffic outside.
+            An app that covers the whole device is a safer choice. Turn on its leak protection, then test again. If
+            the leak remains, change the browser:
+          </p>
+          <h3>Firefox on desktop</h3>
+          <p>
+            Open <code>about:config</code>, search for <code>media.peerconnection.enabled</code> and set it
+            to <code>false</code>. This turns WebRTC off completely.
+          </p>
+          <h3>Brave</h3>
+          <p>
+            In Settings, search for "WebRTC". Set the WebRTC IP handling policy to "Disable non-proxied UDP".
+          </p>
+          <h3>Chrome and Edge on desktop</h3>
+          <p>
+            Neither has a simple switch in its settings. An extension can change the policy, such as
+            Google's <a href="https://chromewebstore.google.com/detail/webrtc-network-limiter/npeicpdbkakmehahjeeohfdhnlpdklia" target="_blank" rel="noopener noreferrer">WebRTC Network Limiter</a>.
+            Installing it is not enough: open its options and choose the one that sends WebRTC through your proxy
+            server. It was last updated in 2023, so run the test again to confirm that it works.
+          </p>
+          <h3>Safari, and Chrome on phones</h3>
+          <p>
+            We found no documented setting that turns WebRTC off for normal browsing. Use a VPN app that covers the
+            whole device, and check it with this test.
+          </p>
+        </section>
+
+        <section>
+          <h2>How This Test Works</h2>
+          <p>
+            Your browser asks a STUN server which public address it sees, the same step a video call uses. We list
+            every address WebRTC returns and compare it with the one that reached our API. For the background,
+            read <a href="/blog/webrtc-ip-leak-explained">how WebRTC IP leaks happen</a>. WebRTC is only one kind of
+            leak: a VPN can also have a <a href="/blog/how-to-test-for-dns-leaks">DNS leak</a>, which this page does
+            not check.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={webrtcFAQs} />
+</Layout>
