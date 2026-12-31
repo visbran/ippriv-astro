@@ -78,8 +78,10 @@ The most practical approach for most applications is to use a dedicated IP intel
 ```javascript
 async function checkVPN(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+
   const data = await response.json();
-  return data.isVPN;
+  return data.isVPN; // true, false, or null if it was not checked
 }
 ```
 

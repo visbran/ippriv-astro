@@ -90,11 +90,15 @@ Cloudflare, Akamai, and other CDN and security providers maintain their own IP r
 ```javascript
 async function checkIPReputation(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+
   const data = await response.json();
   
   // Composite risk signals
   if (data.isVPN || data.isProxy || data.isHosting) {
     // Lower reputation: apply additional scrutiny
+  } else if ([data.isVPN, data.isProxy, data.isHosting].includes(null)) {
+    // Not fully checked: treat as unknown, not as clean
   }
   
   return data;
@@ -123,10 +127,12 @@ The [IPPriv IP lookup tool](/ip-lookup) provides an instant reputation overview:
 // Quick check of your current IP's reputation
 async function checkMyReputation() {
   const ipResponse = await fetch('https://api.ippriv.com/api/ip');
-  const { ip } = await ipResponse.json();
+  if (!ipResponse.ok) throw new Error(`IP detection failed: ${ipResponse.status}`);
+  const { ipv4 } = await ipResponse.json();
   
-  const repResponse = await fetch(`https://api.ippriv.com/api/security/${ip}`);
-  return await repResponse.json();
+  const repResponse = await fetch(`https://api.ippriv.com/api/security/${ipv4}`);
+  if (!repResponse.ok) throw new Error(`Lookup failed: ${repResponse.status}`);
+  return await repResponse.json(); // a null flag was not checked
 }
 ```
 

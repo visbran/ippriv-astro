@@ -84,7 +84,8 @@ async function detectProxy(ip) {
   const response = await fetch(
     `https://api.ippriv.com/api/security/${ip}`
   );
-  return await response.json();
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+  return await response.json(); // a null flag was not checked
 }
 ```
 
@@ -134,15 +135,18 @@ Proxy detection results should be treated as a risk signal, not a binary allow/b
 
 ```javascript
 async function handleRequest(ip, action) {
-  const security = await detectProxy(ip);
+  const security = await detectProxy(ip).catch(() => null);
 
-  const riskScore = calculateRisk(security);
+  // A failed lookup or a null flag means unknown, not safe
+  const isUnknown = !security ||
+    [security.isProxy, security.isVPN, security.isTor, security.isHosting].includes(null);
+  const riskScore = calculateRisk(security ?? {});
 
   if (riskScore > 0.9) {
     // High confidence proxy: block or require strong verification
     return { action: 'block' };
-  } else if (riskScore > 0.5) {
-    // Moderate risk: add friction (CAPTCHA, email verification)
+  } else if (riskScore > 0.5 || isUnknown) {
+    // Moderate or unknown risk: add friction (CAPTCHA, email verification)
     return { action: 'challenge' };
   } else {
     // Low risk: allow with monitoring

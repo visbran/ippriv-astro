@@ -53,7 +53,8 @@ import LegalPage from '../components/LegalPage.astro';
       <p>
         To show your own IP address, your browser calls our API, which sees your IP address. When you or the page
         look up an IP address (yours or one you enter), that IP is sent to the geolocation, reputation and DNS
-        providers listed below to build the result. Results are not stored by us.
+        providers listed below to build the result. Geolocation results, including the looked-up IP address,
+        are cached for up to one hour. Other results are not stored by us.
       </p>
       <p>
         The location map loads tiles from OpenStreetMap servers, which receive your IP address as part of each
@@ -70,7 +71,9 @@ import LegalPage from '../components/LegalPage.astro';
       <h3>3.4 The contact form</h3>
       <p>
         We receive your name, email address, subject and message so we can reply. The message is sent by email
-        through Resend and kept for up to 12 months after the conversation ends, then deleted.
+        through Resend and kept for up to 12 months after the conversation ends, then deleted. The message is delivered through
+        Mozilla's email relay service. To limit abuse, our server keeps your IP address and a message count in memory.
+        The limit applies over one hour, and this data is lost when the server instance stops.
       </p>
 
       <h3>3.5 The WebRTC leak test</h3>
@@ -111,13 +114,13 @@ import LegalPage from '../components/LegalPage.astro';
           <tbody>
             <tr><td>Vercel Inc. (US)</td><td>Website hosting</td><td>Technical request data</td></tr>
             <tr><td>Cloudflare Inc. (US)</td><td>API hosting, DNS resolution, STUN server for the WebRTC leak test</td><td>Caller IP, looked-up IP, link to check</td></tr>
-            <tr><td>Upstash Inc. (US)</td><td>Rate-limit counters</td><td>Caller IP, one hour</td></tr>
-            <tr><td>ip-api.com, ipapi.co</td><td>Geolocation data</td><td>Looked-up IP</td></tr>
-            <tr><td>IPQualityScore (US)</td><td>VPN, proxy and Tor detection</td><td>Looked-up IP</td></tr>
-            <tr><td>Google LLC (US)</td><td>Fallback DNS resolution</td><td>Looked-up IP</td></tr>
+            <tr><td>Upstash Inc. (US)</td><td>Rate-limit counters and geolocation cache</td><td>Caller IP, looked-up IP, up to one hour</td></tr>
+            <tr><td>ip-api.com</td><td>Geolocation, proxy and hosting detection</td><td>Looked-up IP</td></tr>
+            <tr><td>ipapi.co</td><td>Fallback geolocation</td><td>Looked-up IP</td></tr>
             <tr><td>OpenStreetMap Foundation (UK)</td><td>Map tiles</td><td>Visitor IP</td></tr>
             <tr><td>Plausible Insights OÜ (EU)</td><td>Anonymous statistics</td><td>No personal data stored</td></tr>
             <tr><td>Resend Inc. (US)</td><td>Contact form email delivery</td><td>Form content</td></tr>
+            <tr><td>Mozilla Corporation (US)</td><td>Contact email relay</td><td>Form content</td></tr>
           </tbody>
         </table>
       </div>

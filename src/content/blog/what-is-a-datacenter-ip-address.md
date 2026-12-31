@@ -66,8 +66,11 @@ IPPriv provides a dedicated security endpoint that returns hosting detection inf
 ```javascript
 async function checkIfDatacenter(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+
   const data = await response.json();
-  return data.isHosting; // true if the IP belongs to a hosting/datacenter provider
+  // true if the IP belongs to a hosting/datacenter provider, null if it was not checked
+  return data.isHosting;
 }
 ```
 

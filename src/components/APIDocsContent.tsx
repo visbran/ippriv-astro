@@ -39,6 +39,7 @@ const endpoints = [
     path: '/api/security/:ip',
     description: 'VPN, proxy, Tor and hosting detection, with ASN and organization.',
     tryIp: '8.8.8.8',
+    note: 'A signal can be null when it was not checked. Do not read null as false. The endpoint answers 400 for an invalid, private or reserved address, and 503 when security data is temporarily unavailable.',
     response: {
       ip: '8.8.8.8',
       isVPN: false,
@@ -75,25 +76,32 @@ curl ${BASE_URL}/api/geo/8.8.8.8
 curl ${BASE_URL}/api/dns/1.1.1.1
 
 # VPN, proxy and Tor detection
-curl ${BASE_URL}/api/security/8.8.8.8`,
+curl --fail-with-body ${BASE_URL}/api/security/8.8.8.8`,
   },
   {
     id: 'javascript',
     label: 'JavaScript',
     code: `const BASE = '${BASE_URL}';
 
+async function get(path) {
+  const response = await fetch(BASE + path);
+  if (!response.ok) throw new Error(\`API error \${response.status}\`);
+  return response.json();
+}
+
 async function getIPInfo() {
-  const { ipv4 } = await fetch(\`\${BASE}/api/ip\`).then((r) => r.json());
+  const { ipv4 } = await get('/api/ip');
 
   const [geo, security] = await Promise.all([
-    fetch(\`\${BASE}/api/geo/\${ipv4}\`).then((r) => r.json()),
-    fetch(\`\${BASE}/api/security/\${ipv4}\`).then((r) => r.json()),
+    get(\`/api/geo/\${ipv4}\`),
+    // null means unknown, not safe
+    get(\`/api/security/\${ipv4}\`).catch(() => null),
   ]);
 
   return { ipv4, geo, security };
 }
 
-getIPInfo().then(console.log);`,
+getIPInfo().then(console.log).catch(console.error);`,
   },
   {
     id: 'python',
@@ -102,22 +110,32 @@ getIPInfo().then(console.log);`,
 
 BASE = "${BASE_URL}"
 
-ipv4 = requests.get(f"{BASE}/api/ip").json()["ipv4"]
-geo = requests.get(f"{BASE}/api/geo/{ipv4}").json()
-security = requests.get(f"{BASE}/api/security/{ipv4}").json()
+def get(path):
+    response = requests.get(BASE + path, timeout=10)
+    response.raise_for_status()
+    return response.json()
+
+ipv4 = get("/api/ip")["ipv4"]
+geo = get(f"/api/geo/{ipv4}")
+
+try:
+    vpn = get(f"/api/security/{ipv4}")["isVPN"]
+except requests.RequestException:
+    vpn = None  # unknown, not safe
 
 print(f"IP: {ipv4}")
 print(f"Location: {geo['city']}, {geo['country']}")
 print(f"ISP: {geo['isp']}")
-print(f"VPN: {security['isVPN']}")`,
+print(f"VPN: {'not checked' if vpn is None else vpn}")`,
   },
 ];
 
 const statuses = [
   { code: '200', text: 'Success' },
-  { code: '400', text: 'Missing or invalid IP address' },
+  { code: '400', text: 'Missing or invalid IP address. For /api/security, also a private or reserved address' },
   { code: '429', text: 'Rate limit exceeded (see Retry-After)' },
   { code: '500', text: 'Upstream or server error' },
+  { code: '503', text: 'Security data is temporarily unavailable. The address was not checked, try again later' },
 ];
 
 const nav = [
@@ -239,6 +257,7 @@ export default function APIDocsContent() {
                       </>
                     )}
                   </p>
+                  {endpoint.note && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{endpoint.note}</p>}
                   <div className="mt-3">
                     <CodeBlock
                       code={JSON.stringify(endpoint.response, null, 2)}
@@ -279,14 +298,18 @@ export default function APIDocsContent() {
 
           <section id="errors" className="scroll-mt-24">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">Errors</h2>
-            <p className="mt-3 text-foreground/85 leading-relaxed">Errors use standard HTTP status codes and a JSON body:</p>
+            <p className="mt-3 text-foreground/85 leading-relaxed">Errors use standard HTTP status codes and a JSON body. Check the status before you read the data:</p>
             <div className="mt-4">
-              <CodeBlock code={`{\n  "error": "IP address is required"\n}`} id="err" copied={copiedCode === 'err'} onCopy={copyCode} />
+              <CodeBlock code={`{\n  "error": {\n    "message": "Security data is temporarily unavailable",\n    "status": 503\n  }\n}`} id="err" copied={copiedCode === 'err'} onCopy={copyCode} />
             </div>
+            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+              On <code className="font-mono text-[13px]">/api/geo</code> and <code className="font-mono text-[13px]">/api/dns</code>,{' '}
+              <code className="font-mono text-[13px]">error</code> can be a plain string.
+            </p>
             <dl className="mt-5 divide-y divide-border rounded-lg border border-border">
               {statuses.map((s) => (
                 <div key={s.code} className="flex gap-4 px-4 py-2.5 text-sm">
-                  <dt className="w-10 font-mono text-foreground">{s.code}</dt>
+                  <dt className="w-10 shrink-0 font-mono text-foreground">{s.code}</dt>
                   <dd className="text-muted-foreground">{s.text}</dd>
                 </div>
               ))}

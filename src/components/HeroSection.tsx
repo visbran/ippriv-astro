@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Copy, Check, ShieldCheck, ShieldAlert, ArrowRight, RotateCw } from 'lucide-react';
+import { Copy, Check, ShieldCheck, ShieldAlert, ShieldQuestionMark, ArrowRight, RotateCw } from 'lucide-react';
 import { useState } from 'react';
 import LocationMap from './LocationMap';
 import { useIPData } from '@/hooks/useIPData';
@@ -7,13 +7,23 @@ import type { IPData } from '@/types/api';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-function detectedFlags(data: IPData) {
+function signalsWith(data: IPData, value: true | null) {
   return [
-    data.isVPN && 'VPN',
-    data.isProxy && 'Proxy',
-    data.isTor && 'Tor',
-    data.isHosting && 'Hosting',
+    data.isVPN === value && 'VPN',
+    data.isProxy === value && 'Proxy',
+    data.isTor === value && 'Tor',
+    data.isHosting === value && 'Hosting',
   ].filter(Boolean) as string[];
+}
+
+function securityMessage(flags: string[], unchecked: string[]) {
+  const notChecked = unchecked.length ? ` Not checked: ${unchecked.join(', ')}.` : '';
+  if (flags.length) {
+    return `Detected: ${flags.join(', ')}. Sites see this IP as a shared or masked connection.${notChecked}`;
+  }
+  if (unchecked.length === 4) return `Security data unavailable.${notChecked}`;
+  if (unchecked.length) return `Security data incomplete.${notChecked}`;
+  return 'No VPN, proxy or Tor detected. Sites see this as a direct connection.';
 }
 
 const ReadoutSkeleton = () => (
@@ -50,7 +60,8 @@ const HeroSection = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const flags = data ? detectedFlags(data) : [];
+  const flags = data ? signalsWith(data, true) : [];
+  const unchecked = data ? signalsWith(data, null) : [];
   const isLongIP = data?.ipv4.includes(':');
 
   return (
@@ -159,19 +170,21 @@ const HeroSection = () => {
 
                     <div
                       className={`mt-6 flex items-start gap-2.5 rounded-md px-3 py-2.5 text-sm ${
-                        flags.length ? 'bg-destructive/10 text-destructive' : 'bg-accent text-accent-foreground'
+                        flags.length
+                          ? 'bg-destructive/10 text-destructive'
+                          : unchecked.length
+                            ? 'bg-secondary text-foreground'
+                            : 'bg-accent text-accent-foreground'
                       }`}
                     >
                       {flags.length ? (
                         <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+                      ) : unchecked.length ? (
+                        <ShieldQuestionMark className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                       ) : (
                         <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
                       )}
-                      <span>
-                        {flags.length
-                          ? `Detected: ${flags.join(', ')}. Sites see this IP as a shared or masked connection.`
-                          : 'No VPN, proxy or Tor detected. Sites see this as a direct connection.'}
-                      </span>
+                      <span>{securityMessage(flags, unchecked)}</span>
                     </div>
                   </>
                 )}

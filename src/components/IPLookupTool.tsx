@@ -1,16 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Search, Loader2, Copy, Check, ShieldCheck, ShieldAlert, Server, RotateCw } from 'lucide-react';
+import { Search, Loader2, Copy, Check, ShieldCheck, ShieldAlert, ShieldQuestionMark, Server, RotateCw } from 'lucide-react';
 import LocationMap from './LocationMap';
 import ExportActions from './ExportActions';
 import { API_CONFIG, apiFetch } from '@/config/api';
-import type { IPResponse, GeoResponse, DNSResponse, SecurityResponse } from '@/types/api';
+import type { IPResponse, GeoResponse, DNSResponse, SecurityResponse, SecuritySignal } from '@/types/api';
 
 interface LookupResult {
   ip: string;
   isOwnIP: boolean;
   geo: GeoResponse | null;
   dns: DNSResponse | null;
-  security: (SecurityResponse & { asn?: string; org?: string }) | null;
+  security: SecurityResponse | null;
 }
 
 function isValidIP(value: string): boolean {
@@ -43,16 +43,33 @@ const Row = ({ label, children, mono = false }: { label: string; children: React
   </div>
 );
 
-const Signal = ({ label, detected }: { label: string; detected: boolean }) => (
+const Signal = ({ label, detected }: { label: string; detected: SecuritySignal }) => (
   <li className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5">
     <span className="text-sm text-foreground">{label}</span>
     <span className={`text-xs font-medium ${detected ? 'text-destructive' : 'text-muted-foreground'}`}>
-      {detected ? 'Detected' : 'Not detected'}
+      {detected === null ? 'Not checked' : detected ? 'Detected' : 'Not detected'}
     </span>
   </li>
 );
 
-function Verdict({ security }: { security: NonNullable<LookupResult['security']> }) {
+function Verdict({ security }: { security: LookupResult['security'] }) {
+  if (!security) {
+    return (
+      <div className="flex items-start gap-2.5 rounded-md bg-secondary px-3.5 py-3 text-sm text-foreground">
+        <ShieldQuestionMark className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <span>Security data unavailable. VPN, proxy, Tor and hosting were not checked.</span>
+      </div>
+    );
+  }
+
+  const unchecked = [
+    security.isVPN == null && 'VPN',
+    security.isProxy == null && 'proxy',
+    security.isTor == null && 'Tor',
+    security.isHosting == null && 'hosting',
+  ].filter(Boolean) as string[];
+  const notChecked = unchecked.length ? ` Not checked: ${unchecked.join(', ')}.` : '';
+
   // Datacenter ranges are often also tagged as proxies (public resolvers, cloud hosts): treat
   // proxy + hosting as a hosting verdict unless VPN or Tor is also detected.
   const proxyIsHosting = security.isProxy && security.isHosting;
@@ -69,6 +86,7 @@ function Verdict({ security }: { security: NonNullable<LookupResult['security']>
         <span>
           Flagged as {masked.join(', ')}. The real user behind this IP is likely somewhere else.
           {security.isHosting && ' It also belongs to a hosting or datacenter network.'}
+          {notChecked}
         </span>
       </div>
     );
@@ -80,6 +98,18 @@ function Verdict({ security }: { security: NonNullable<LookupResult['security']>
         <span>
           Hosting or datacenter network. Typical for servers, cloud services and public resolvers, and for many VPNs.
           {proxyIsHosting && ' Also flagged as a proxy, which is common for datacenter addresses.'}
+          {notChecked}
+        </span>
+      </div>
+    );
+  }
+  if (notChecked) {
+    return (
+      <div className="flex items-start gap-2.5 rounded-md bg-secondary px-3.5 py-3 text-sm text-foreground">
+        <ShieldQuestionMark className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <span>
+          {unchecked.length === 4 ? 'Security data unavailable.' : 'Security data incomplete.'}
+          {notChecked}
         </span>
       </div>
     );
@@ -287,11 +317,9 @@ export default function IPLookupTool() {
                 </div>
               </div>
 
-              {result.security && (
-                <div className="mt-6">
-                  <Verdict security={result.security} />
-                </div>
-              )}
+              <div className="mt-6">
+                <Verdict security={result.security} />
+              </div>
             </div>
 
             <div className="grid border-t border-border lg:grid-cols-2">
@@ -321,17 +349,13 @@ export default function IPLookupTool() {
                   )}
                 </dl>
 
-                {result.security && (
-                  <>
-                    <h3 className="mt-8 text-sm font-medium text-foreground mb-3">Privacy signals</h3>
-                    <ul className="grid grid-cols-2 gap-2">
-                      <Signal label="VPN" detected={result.security.isVPN} />
-                      <Signal label="Proxy" detected={result.security.isProxy} />
-                      <Signal label="Tor" detected={result.security.isTor} />
-                      <Signal label="Hosting" detected={result.security.isHosting} />
-                    </ul>
-                  </>
-                )}
+                <h3 className="mt-8 text-sm font-medium text-foreground mb-3">Privacy signals</h3>
+                <ul className="grid grid-cols-2 gap-2">
+                  <Signal label="VPN" detected={result.security?.isVPN ?? null} />
+                  <Signal label="Proxy" detected={result.security?.isProxy ?? null} />
+                  <Signal label="Tor" detected={result.security?.isTor ?? null} />
+                  <Signal label="Hosting" detected={result.security?.isHosting ?? null} />
+                </ul>
               </div>
 
               <div className="relative min-h-[280px] border-t border-border bg-muted lg:border-t-0">
