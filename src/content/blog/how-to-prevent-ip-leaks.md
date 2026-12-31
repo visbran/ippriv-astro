@@ -95,10 +95,10 @@ If your ISP's DNS servers appear, you have a DNS leak.
 
 ### Test for WebRTC Leaks
 
-1. Disable your VPN and visit a WebRTC leak test page.
+1. Disable your VPN and run our [WebRTC leak test](/webrtc-leak-test).
 2. Note the IP addresses displayed (you will see your real IP).
-3. Enable your VPN and refresh the page.
-4. If you see the same IP addresses, your WebRTC is leaking your real IP.
+3. Enable your VPN and restart your browser. Refreshing the page is not enough, because the browser can reuse a connection opened before the VPN.
+4. Run the test again. If your real IP still appears under WebRTC, WebRTC is leaking it.
 
 ### Test for IPv6 Leaks
 
@@ -161,15 +161,16 @@ nameserver 9.9.9.9
 3. Set it to `false`.
 
 **Chrome / Edge (Desktop):**
-WebRTC cannot be fully disabled in Chrome settings, but you can use extensions like **WebRTC Leak Prevent** or **uBlock Origin** with appropriate rules.
+Neither browser has a simple WebRTC switch in its settings. An extension can change the policy, such as Google's [WebRTC Network Limiter](https://chromewebstore.google.com/detail/webrtc-network-limiter/npeicpdbkakmehahjeeohfdhnlpdklia): open its options and choose the one that sends WebRTC through your proxy server. uBlock Origin does not hide your public IP from WebRTC.
 
-**Chrome on Android:**
-1. Go to `chrome://flags/#disable-webrtc`.
-2. Enable the flag.
+**Brave:**
+1. Open Settings and search for "WebRTC".
+2. Set the WebRTC IP handling policy to "Disable non-proxied UDP".
 
-**Safari:**
-1. Go to Safari → Preferences → Advanced → Privacy.
-2. Check "Disable proxies for WebRTC" (available in newer Safari versions).
+**Safari, and Chrome on phones:**
+We found no documented setting that turns WebRTC off for normal browsing. Use a VPN app that covers the whole device.
+
+After any change, run the [WebRTC leak test](/webrtc-leak-test) again with your VPN on.
 
 ### Method 4: Disable IPv6
 
@@ -240,7 +241,7 @@ VPN + Tor combinations can reduce speed significantly and are not necessary for 
 | Leak Type | Detection | Fix |
 |---|---|---|
 | DNS Leak | dnsleaktest.com | Use VPN DNS or manual DNS config |
-| WebRTC Leak | ipleak.net | Disable WebRTC in browser |
+| WebRTC Leak | [WebRTC leak test](/webrtc-leak-test) | Restrict or disable WebRTC, or use a device-wide VPN app |
 | IPv6 Leak | test-ipv6.com | Disable IPv6 or use IPv6-capable VPN |
 | Split Tunnel | Audit VPN app settings | Route sensitive apps through VPN |
 | Connection Drop | Monitor connection logs | Enable kill switch |
