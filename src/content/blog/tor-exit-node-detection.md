@@ -71,9 +71,14 @@ IPPriv's security endpoint makes it straightforward to check whether an IP addre
 ```javascript
 async function checkTorExitNode(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+
   const data = await response.json();
 
-  if (data.isTor) {
+  // null means the signal was not checked, not that the IP is safe
+  if (data.isTor === null) {
+    console.log(`${ip}: Tor status unknown.`);
+  } else if (data.isTor) {
     console.log(`${ip} is a Tor exit node.`);
     // Apply your policy: block, challenge, or log
   }
