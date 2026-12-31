@@ -67,13 +67,13 @@ This code pattern is actively used.
 
 ## How to Test for a WebRTC IP Leak
 
-The fastest way to check is to use our [WebRTC Leak Test](/webrtc-leak-test) tool. It lists the IP addresses your browser reveals through WebRTC and compares them with the address our site sees. Run it once without your VPN and once with it.
+The fastest way to check is to use our [WebRTC Leak Test](/webrtc-leak-test) tool. It lists the IP addresses your browser reveals through WebRTC and compares them with the address our site sees. Run it once without your VPN, connect the VPN, restart your browser, then run it again.
 
 Manual test steps:
 
 1. Disconnect from your VPN.
 2. Visit a site like `whatismyip.com` and note your IP.
-3. Connect to your VPN.
+3. Connect to your VPN and restart your browser, so that it does not reuse a connection opened before the VPN.
 4. Visit `whatismyip.com` again: it should show the VPN IP.
 5. Open the browser console (F12) and run the WebRTC detection code above.
 6. If the console shows your real IP from step 2 while the VPN is on, you have a WebRTC leak.

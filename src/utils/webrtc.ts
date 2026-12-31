@@ -23,6 +23,7 @@ export type Verdict =
   | 'no-public-address'
   | 'no-comparison'
   | 'different'
+  | 'partial-match'
   | 'other-family'
   | 'same';
 
@@ -104,7 +105,8 @@ export function getVerdict(gathering: Gathering, httpIPs: string[]): Verdict {
   if (!unmatched.length) return 'same';
   // An IPv4 address can only be compared with an IPv4 address, and IPv6 with IPv6
   const comparable = unmatched.some((ip) => httpIPs.some((http) => isIPv6(http) === isIPv6(ip)));
-  return comparable ? 'different' : 'other-family';
+  if (comparable) return 'different';
+  return unmatched.length < publicIPs.length ? 'partial-match' : 'other-family';
 }
 
 export async function gatherCandidates(timeoutMs = GATHERING_TIMEOUT_MS, settleMs = SETTLE_MS): Promise<Gathering> {

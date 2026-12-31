@@ -97,8 +97,8 @@ If your ISP's DNS servers appear, you have a DNS leak.
 
 1. Disable your VPN and run our [WebRTC leak test](/webrtc-leak-test).
 2. Note the IP addresses displayed (you will see your real IP).
-3. Enable your VPN, refresh the page and run the test again.
-4. If you see the same IP addresses, your WebRTC is leaking your real IP.
+3. Enable your VPN and restart your browser. Refreshing the page is not enough, because the browser can reuse a connection opened before the VPN.
+4. Run the test again. If your real IP still appears under WebRTC, WebRTC is leaking it.
 
 ### Test for IPv6 Leaks
 

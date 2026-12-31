@@ -56,7 +56,8 @@ const webrtcFAQs = [
           <p>One run cannot tell a VPN address from a home address. Two runs can:</p>
           <ol class="mt-3 list-decimal pl-5">
             <li>Disconnect your VPN, run the test and write down the addresses. These come from your internet provider.</li>
-            <li>Connect your VPN, reload this page and run the test again.</li>
+            <li>Connect your VPN, then restart your browser, or close any private windows and open a new one. Reloading is not enough: the browser can keep using a connection opened before the VPN.</li>
+            <li>Open this page and run the test again.</li>
             <li>Compare. If a public address from the first run still appears under WebRTC, your VPN is not covering it.</li>
           </ol>
         </section>
@@ -71,6 +72,7 @@ const webrtcFAQs = [
               <tbody>
                 <tr><td>Your VPN's address</td><td>No leak found in this run.</td></tr>
                 <tr><td>Your internet provider's address</td><td>A leak. Any page you open can read it.</td></tr>
+                <tr><td>Your VPN's address, but this site sees your internet provider's</td><td>Not a WebRTC leak. Your browser may be reusing a connection opened before the VPN. Restart it and test again. If nothing changes, check your VPN for split tunneling.</td></tr>
                 <tr><td>An IPv6 address only WebRTC found</td><td>Look up its owner. If it is your internet provider, your VPN is probably <a href="/blog/ipv6-leaks-why-your-real-ip-escapes-vpn">not covering IPv6</a>.</td></tr>
                 <tr><td>A local address, such as 192.168.1.20</td><td>Not your public identity, but a detail that can help track your device.</td></tr>
                 <tr><td>Nothing</td><td>Unclear. WebRTC may be restricted, or the network blocked the test.</td></tr>

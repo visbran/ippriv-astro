@@ -19,7 +19,12 @@ const VERDICTS: Record<Verdict, { tone: 'info' | 'warning' | 'unknown'; title: s
   different: {
     tone: 'warning',
     title: 'WebRTC shows a different public address',
-    text: 'If your VPN or proxy is on and this address belongs to your internet provider, WebRTC is leaking it. Without a VPN, a network with several exit addresses can cause this too.',
+    text: 'With your VPN on, look up who owns each address. If a WebRTC address belongs to your internet provider, WebRTC is leaking it. If only the address seen by this site does, restart your browser and test again: it may be using a connection opened before the VPN. Without a VPN, a network with several exit addresses can cause this too.',
+  },
+  'partial-match': {
+    tone: 'unknown',
+    title: 'One WebRTC address matches this page, another cannot be compared',
+    text: 'WebRTC found the address or network this page sees, plus an address of the other IP version. Many connections and VPNs use both IPv4 and IPv6, so this is often normal. With your VPN on, look up the other address: it should belong to your VPN and not to your internet provider.',
   },
   'other-family': {
     tone: 'unknown',
