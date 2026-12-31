@@ -17,7 +17,7 @@ const CTASection = () => {
           <div className="flex flex-col sm:flex-row gap-3">
             <a
               href="/ip-lookup"
-              className="group inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 active:translate-y-px transition-colors whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/95 active:translate-y-px transition-colors whitespace-nowrap"
             >
               Try IP Lookup
               <ArrowRight className="w-4 h-4 transition-transform motion-safe:group-hover:translate-x-0.5" />

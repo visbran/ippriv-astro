@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CircleHelp, Info, Loader2, TriangleAlert } from 'lucide-react';
 import { API_CONFIG, apiFetch } from '@/config/api';
 import type { IPResponse } from '@/types/api';
@@ -19,7 +19,7 @@ const VERDICTS: Record<Verdict, { tone: 'info' | 'warning' | 'unknown'; title: s
   different: {
     tone: 'warning',
     title: 'WebRTC shows a different public address',
-    text: 'With your VPN on, look up who owns each address. If a WebRTC address belongs to your internet provider, WebRTC is leaking it. If only the address seen by this site does, restart your browser and test again: it may be using a connection opened before the VPN. Without a VPN, a network with several exit addresses can cause this too.',
+    text: 'With your VPN on, look up who owns each address. If a WebRTC address belongs to your internet provider, WebRTC is leaking it.',
   },
   'partial-match': {
     tone: 'unknown',
@@ -87,7 +87,7 @@ const AddressList = ({ ips, empty, lookup = false }: { ips: string[]; empty: str
               href={`/ip-lookup?ip=${encodeURIComponent(ip)}`}
               target="_blank"
               rel="noopener"
-              aria-label={`Look up ${ip} (opens in a new tab)`}
+              aria-label={`Who owns it? Look up ${ip} (opens in a new tab)`}
               className="text-xs font-medium text-primary hover:underline underline-offset-4"
             >
               Who owns it?
@@ -120,7 +120,17 @@ const Result = ({ gathering, httpIPs, verdict }: TestResult) => {
         <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         <div>
           <h2 className="font-medium">{title}</h2>
-          <p className="mt-1 text-sm leading-relaxed">{text}</p>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">
+            {text}
+            {verdict === 'different' && (
+              <>
+                {' '}
+                <a href="#read-result" className="underline underline-offset-4">
+                  How to read this result
+                </a>
+              </>
+            )}
+          </p>
         </div>
       </div>
 
@@ -159,6 +169,20 @@ const Result = ({ gathering, httpIPs, verdict }: TestResult) => {
   );
 };
 
+const ResultSkeleton = () => (
+  <div
+    className="rounded-lg border border-border bg-card p-6 sm:p-8 motion-safe:animate-pulse"
+    aria-hidden="true"
+  >
+    <div className="h-36 rounded-md bg-muted sm:h-20" />
+    <div className="mt-6 space-y-6">
+      {Array.from({ length: 3 }).map((_, i) => (
+        <div key={i} className="h-10 rounded bg-muted sm:h-5" />
+      ))}
+    </div>
+  </div>
+);
+
 export default function WebRTCLeakTest() {
   // The server-rendered button ignores clicks until React takes over
   const [isReady, setIsReady] = useState(false);
@@ -167,7 +191,13 @@ export default function WebRTCLeakTest() {
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState<TestResult | null>(null);
 
+  const resultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [result]);
+
   const runTest = async () => {
+    if (isRunning) return;
     setIsRunning(true);
     setResult(null);
     const [gathering, httpIPs] = await Promise.all([gatherCandidates(), fetchHttpIPs()]);
@@ -189,12 +219,16 @@ export default function WebRTCLeakTest() {
         <button
           type="button"
           onClick={runTest}
-          disabled={!isReady || isRunning}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:bg-primary/90 active:translate-y-px disabled:opacity-60 transition-colors sm:w-auto sm:min-w-44"
+          disabled={!isReady}
+          aria-disabled={isRunning}
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:bg-primary/95 active:translate-y-px disabled:opacity-60 aria-disabled:cursor-wait transition-colors sm:w-auto sm:min-w-44"
         >
-          {isRunning && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+          {isRunning && <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />}
           {!isReady ? 'Loading...' : isRunning ? 'Testing...' : result ? 'Run the test again' : 'Run the test'}
         </button>
+        <noscript>
+          <p className="mt-3 text-sm text-foreground">This test needs JavaScript.</p>
+        </noscript>
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
           Nothing is tested until you click. The test then contacts our API and a STUN server run by Cloudflare
           (stun.cloudflare.com). Both see your IP address. The addresses found through WebRTC are not sent to us.{' '}
@@ -204,9 +238,18 @@ export default function WebRTCLeakTest() {
         </p>
       </div>
 
-      <div className="mt-10 max-w-3xl" aria-live="polite" aria-busy={isRunning}>
-        {isRunning && <p className="text-sm text-muted-foreground">Collecting addresses. This can take up to 10 seconds.</p>}
-        {result && <Result {...result} />}
+      {/* The minimum height keeps the content below from jumping when the result replaces the skeleton */}
+      <div className={`mt-10 max-w-3xl ${isRunning || result ? 'min-h-[507px] sm:min-h-[318px]' : ''}`}>
+        <p role="status" className={isRunning ? 'mb-4 text-sm text-muted-foreground' : 'sr-only'}>
+          {isRunning && 'Collecting addresses. This can take up to 10 seconds.'}
+          {result && `Test finished. ${VERDICTS[result.verdict].title}.`}
+        </p>
+        {isRunning && <ResultSkeleton />}
+        {result && (
+          <div ref={resultRef} className="scroll-mt-24 scroll-mb-4">
+            <Result {...result} />
+          </div>
+        )}
       </div>
     </div>
   );
