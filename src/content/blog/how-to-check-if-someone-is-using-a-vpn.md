@@ -74,16 +74,16 @@ print(f"Provider: {provider}")     # NordVPN
 
 ### Real-World Use
 
-The free IPPriv API does not use a database of VPN ranges. It sets `isVPN` when the name of the network contains words such as "vpn", so it misses many VPNs and can be wrong. The `isProxy` flag comes from ip-api.com. There is no confidence score and no provider name:
+The free IPPriv API has no database of VPN ranges, so it cannot tell you whether an address is a VPN: its `isVPN` and `isProxy` fields are always `null`. It can tell you whether the address belongs to a known hosting network. Many VPNs use these networks, but so do servers and cloud services, so this is a hint, not proof:
 
 ```javascript
 // IPPriv API usage example
-async function getNetworkFlags(ip) {
+async function getNetworkHint(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
   if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 
-  const { isVPN, isProxy } = await response.json();
-  return { isVPN, isProxy }; // null means unknown, not safe
+  const { isHosting, org } = await response.json();
+  return { isHosting, org }; // isHosting is true or null. null means unknown, not safe
 }
 ```
 
@@ -337,25 +337,26 @@ Behavioral analysis is most appropriate in high-stakes environments (financial p
 
 ## Commercial VPN Detection APIs
 
-Building and maintaining all these detection methods is complex. Commercial APIs can combine IP database lookups, ASN analysis, datacenter detection, and behavioral signals into a single confidence score. IPPriv is not one of them: its API is free and returns simple flags, without a score.
+Building and maintaining all these detection methods is complex. Commercial APIs can combine IP database lookups, ASN analysis, datacenter detection, and behavioral signals into a single confidence score. IPPriv is not one of them: its API is free, does not detect VPNs, and returns no score.
 
 ### How It Works
 
-You send an IP address to the API and receive structured detection results. The fields differ between providers. As a simple example, this is what the free IPPriv endpoint `/api/security/8.8.8.8` returns:
+You send an IP address to the API and receive structured detection results. The fields differ between providers. As an example of the format, this is what the free IPPriv endpoint `/api/security/8.8.8.8` returns:
 
 ```json
 {
   "ip": "8.8.8.8",
-  "isVPN": false,
-  "isProxy": true,
+  "isVPN": null,
+  "isProxy": null,
   "isTor": false,
-  "isHosting": true,
+  "isHosting": null,
   "asn": "AS15169 Google LLC",
-  "org": "Google Public DNS"
+  "org": "Google LLC",
+  "attribution": "IP Geolocation by DB-IP (https://db-ip.com). Time zones based on GeoNames (https://www.geonames.org)."
 }
 ```
 
-This address is Google's public DNS service, yet it is flagged as a proxy. Never block a user on one flag alone.
+Here `null` means that the signal is unknown. IPPriv never checks for VPNs or proxies, and this network is not on its list of hosting providers. Do not read `null` as "safe", and never block a user on one flag alone.
 
 ### Advantages
 

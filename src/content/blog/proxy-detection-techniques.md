@@ -77,19 +77,19 @@ The most scalable detection method is cross-referencing the connecting IP addres
 - Known VPN exit node ranges
 - Flagged residential proxy network ranges
 
-The [IPPriv API](/api-docs) returns proxy detection flags alongside VPN and hosting information in a single request:
+The [IPPriv API](/api-docs) does not detect proxies. It covers two of the lists above, Tor exit nodes and hosting networks, in a single request:
 
 ```javascript
-async function detectProxy(ip) {
+async function getNetworkSignals(ip) {
   const response = await fetch(
     `https://api.ippriv.com/api/security/${ip}`
   );
   if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
-  return await response.json(); // a null flag was not checked
+  return await response.json(); // null means unknown, not safe
 }
 ```
 
-The response includes an `isProxy` flag, along with `isVPN`, `isTor`, and `isHosting`, in one API call. The proxy flag comes from ip-api.com. The VPN and Tor flags are based on words in the network name, so they can be wrong. IPPriv keeps no list of proxies or exit nodes.
+`isTor` comes from the Tor Project's data and covers IPv4 only. `isHosting` is `true` for known hosting networks and `null` for all others. The response also has `isProxy` and `isVPN` fields, but they are always `null`: IPPriv has no source for them. To detect other proxies, you need a commercial provider.
 
 ### Port Scanning
 
@@ -135,25 +135,22 @@ Proxy detection results should be treated as a risk signal, not a binary allow/b
 
 ```javascript
 async function handleRequest(ip, action) {
-  const security = await detectProxy(ip).catch(() => null);
-
-  // A failed lookup or a null flag means unknown, not safe
-  const isUnknown = !security ||
-    [security.isProxy, security.isVPN, security.isTor, security.isHosting].includes(null);
-  const riskScore = calculateRisk(security ?? {});
+  const signals = await getNetworkSignals(ip).catch(() => null);
+  const riskScore = calculateRisk(signals ?? {});
 
   if (riskScore > 0.9) {
-    // High confidence proxy: block or require strong verification
+    // Several strong signals: block or require strong verification
     return { action: 'block' };
-  } else if (riskScore > 0.5 || isUnknown) {
-    // Moderate or unknown risk: add friction (CAPTCHA, email verification)
+  } else if (riskScore > 0.5 || !signals) {
+    // Moderate risk or failed lookup: add friction (CAPTCHA, email verification)
     return { action: 'challenge' };
   } else {
-    // Low risk: allow with monitoring
+    // No strong signal, which does not prove there is no proxy: allow with monitoring
     return { action: 'allow' };
   }
 }
 
+// isProxy and isVPN stay null with IPPriv: they only count if you add another provider
 function calculateRisk({ isProxy, isVPN, isTor, isHosting }) {
   let score = 0;
   if (isProxy) score += 0.6;
@@ -166,4 +163,4 @@ function calculateRisk({ isProxy, isVPN, isTor, isHosting }) {
 
 ## Next Steps
 
-Use our [free IP lookup tool](/ip-lookup) to see the proxy flag of any IP address, or read about [VPN detection techniques](/blog/vpn-detection-explained) which complement proxy detection in a comprehensive security strategy. For a deeper look at the residential proxy problem specifically, understanding that not all non-datacenter IPs are trustworthy is a critical insight for modern fraud prevention.
+Use our [free IP lookup tool](/ip-lookup) to see whether an IP address belongs to a known hosting network or is a Tor exit node, or read about [VPN detection techniques](/blog/vpn-detection-explained) which complement proxy detection in a comprehensive security strategy. For a deeper look at the residential proxy problem specifically, understanding that not all non-datacenter IPs are trustworthy is a critical insight for modern fraud prevention.

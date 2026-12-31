@@ -85,7 +85,7 @@ Cloudflare, Akamai, and other CDN and security providers maintain their own IP r
 
 **Google Safe Browsing** flags IP addresses that host malware or phishing content. Google Search also downranks websites that receive traffic from IP addresses with poor reputations.
 
-**IP intelligence APIs** describe the network behind an address. The [IPPriv API](/api-docs) returns VPN, proxy, Tor and hosting flags. It does not return a reputation score or abuse reports, and its VPN and Tor flags are based on words in the network name, so treat them as hints:
+**IP intelligence APIs** describe the network behind an address. The [IPPriv API](/api-docs) returns two signals: known Tor exit node and known hosting network. It does not check for VPNs or proxies, and it does not return a reputation score or abuse reports:
 
 ```javascript
 async function checkIPReputation(ip) {
@@ -95,10 +95,11 @@ async function checkIPReputation(ip) {
   const data = await response.json();
   
   // Network signals, not a reputation score
-  if (data.isVPN || data.isProxy || data.isHosting) {
+  if (data.isTor || data.isHosting) {
     // Possible risk: apply additional scrutiny
-  } else if ([data.isVPN, data.isProxy, data.isHosting].includes(null)) {
-    // Not fully checked: treat as unknown, not as clean
+  } else {
+    // No signal found. This is not proof of a clean address:
+    // null means unknown, and VPNs and proxies are never checked
   }
   
   return data;
@@ -132,7 +133,7 @@ async function checkMyReputation() {
   
   const repResponse = await fetch(`https://api.ippriv.com/api/security/${ipv4}`);
   if (!repResponse.ok) throw new Error(`Lookup failed: ${repResponse.status}`);
-  return await repResponse.json(); // a null flag was not checked
+  return await repResponse.json(); // null means unknown, not safe
 }
 ```
 
@@ -177,6 +178,6 @@ IP reputation is a useful signal but not a perfect judge. Several important cave
 
 ## Putting It to Use
 
-Understanding IP reputation helps developers build more resilient applications, helps businesses protect their platforms from abuse, and helps individuals understand why their traffic might be treated differently depending on how and where they connect. You can see the network, location and VPN or proxy flags of any IP address with our [free IP lookup tool](/ip-lookup) or the [IPPriv API](/api-docs). For reputation itself, use the services listed above.
+Understanding IP reputation helps developers build more resilient applications, helps businesses protect their platforms from abuse, and helps individuals understand why their traffic might be treated differently depending on how and where they connect. You can see the network, location, and Tor or hosting signals of any public IP address with our [free IP lookup tool](/ip-lookup) or the [IPPriv API](/api-docs). For reputation itself, use the services listed above.
 
 For related reading, see how [IP address blacklist checks](/blog/ip-address-blacklist-check) work, learn about [VPN and proxy detection](/blog/vpn-detection-explained), or explore [what datacenter IP addresses](/blog/what-is-a-datacenter-ip-address) reveal about your connection infrastructure.

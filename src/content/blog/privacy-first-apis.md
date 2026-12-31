@@ -61,7 +61,7 @@ Where personal data is collected, users should have meaningful control over it. 
 
 One of the most privacy-friendly API designs is one that provides useful functionality without requiring user accounts. When users do not need to authenticate, you cannot build profiles on them, and you remove the incentive to collect personal information in the first place.
 
-For example, the [IPPriv API](/api-docs) provides IP lookup, geolocation, and security data entirely without registration:
+For example, the [IPPriv API](/api-docs) provides IP lookup, geolocation, and network data entirely without registration:
 
 ```javascript
 // Public IP lookup - no auth needed

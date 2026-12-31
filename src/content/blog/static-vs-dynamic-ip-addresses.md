@@ -86,4 +86,4 @@ This approach works well for low-stakes applications but introduces latency (DNS
 
 ## What to Do Next
 
-If you need to determine what your current IP address reveals about you (including whether it is flagged as a VPN, proxy, or hosting service) use our [free IP lookup tool](/ip-lookup). For hosting or remote access scenarios, check whether your ISP offers static IP assignments and what the associated costs are. In many cases, the choice between static and dynamic comes down to what you are trying to do online.
+If you need to determine what your current IP address reveals about you (including whether it belongs to a known hosting network) use our [free IP lookup tool](/ip-lookup). For hosting or remote access scenarios, check whether your ISP offers static IP assignments and what the associated costs are. In many cases, the choice between static and dynamic comes down to what you are trying to do online.

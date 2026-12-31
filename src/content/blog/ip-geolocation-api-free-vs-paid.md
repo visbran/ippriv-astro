@@ -83,16 +83,17 @@ GET https://api.ippriv.com/api/geo/8.8.8.8
   "ip": "8.8.8.8",
   "country": "United States",
   "countryCode": "US",
-  "region": "Virginia",
-  "city": "Ashburn",
-  "lat": 39.03,
-  "lon": -77.5,
-  "timezone": "America/New_York",
-  "isp": "Google LLC"
+  "region": "California",
+  "city": "Mountain View",
+  "lat": 37.422,
+  "lon": -122.085,
+  "timezone": "America/Los_Angeles",
+  "isp": "Google LLC",
+  "attribution": "IP Geolocation by DB-IP (https://db-ip.com). Time zones based on GeoNames (https://www.geonames.org)."
 }
 ```
 
-The security endpoint adds the ASN, the organization and four flags. The VPN and Tor flags are based on words in the network name, so they can be wrong. The proxy flag comes from ip-api.com:
+The location data comes from DB-IP Lite and is updated monthly. The security endpoint adds the ASN, the organization, and two signals: known Tor exit node (IPv4 only) and known hosting network. `isVPN` and `isProxy` are always `null`, because IPPriv does not check them. `null` means unknown, not safe:
 
 ```bash
 GET https://api.ippriv.com/api/security/8.8.8.8
@@ -101,12 +102,13 @@ GET https://api.ippriv.com/api/security/8.8.8.8
 ```json
 {
   "ip": "8.8.8.8",
-  "isVPN": false,
-  "isProxy": true,
+  "isVPN": null,
+  "isProxy": null,
   "isTor": false,
-  "isHosting": true,
+  "isHosting": null,
   "asn": "AS15169 Google LLC",
-  "org": "Google Public DNS"
+  "org": "Google LLC",
+  "attribution": "IP Geolocation by DB-IP (https://db-ip.com). Time zones based on GeoNames (https://www.geonames.org)."
 }
 ```
 

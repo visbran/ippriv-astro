@@ -73,19 +73,19 @@ VPN server IP addresses often have reverse DNS entries that follow predictable p
 
 ### API Integration
 
-The most practical approach for most applications is to use a dedicated IP intelligence API that consolidates multiple detection signals. The free [IPPriv API](/api-docs) is a simpler option. It sets its VPN flag when the network name contains words such as "vpn", so it misses many VPNs, but it needs no authentication:
+The most practical approach for most applications is to use a dedicated IP intelligence API that consolidates multiple detection signals. The free [IPPriv API](/api-docs) does not detect VPNs, and its `isVPN` field is always `null`. It gives you one input without authentication: whether the address belongs to a known hosting network. Many VPNs use these networks, but so do servers and cloud services:
 
 ```javascript
-async function checkVPN(ip) {
+async function checkHostingNetwork(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
   if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 
   const data = await response.json();
-  return data.isVPN; // true, false, or null if it was not checked
+  return data.isHosting; // true, or null if the network is not on the list
 }
 ```
 
-The response includes multiple security flags (`isVPN`, `isProxy`, `isTor`, `isHosting`) but no confidence score. Treat each one as a hint.
+Treat `true` as a hint, not as proof of a VPN, and `null` as unknown. The response has no confidence score. The same call returns `isTor`, for known Tor exit nodes.
 
 ### Confidence Scoring
 
@@ -107,4 +107,4 @@ VPN detection is a tool for risk management, not a tool for exposing individual 
 
 ## Next Steps
 
-You can see the VPN flag of any IP address with our [free IP lookup tool](/ip-lookup), or check how [datacenter IP addresses](/blog/what-is-a-datacenter-ip-address) relate to VPN detection. For users looking to mask their own IP, see our guide on [how to hide your IP address](/blog/hide-your-ip-address).
+You can see whether an IP address belongs to a known hosting network with our [free IP lookup tool](/ip-lookup), or check how [datacenter IP addresses](/blog/what-is-a-datacenter-ip-address) relate to VPN detection. For users looking to mask their own IP, see our guide on [how to hide your IP address](/blog/hide-your-ip-address).

@@ -105,7 +105,7 @@ Not all rotating proxy providers are equivalent. Key evaluation criteria include
 
 ## Using the IPPriV API for IP Intelligence
 
-Before deploying rotating proxies for any task, it is useful to understand the risk profile of the IP addresses you are using. The [IPPriv API](/api-docs) provides an `/api/security/{ip}` endpoint with VPN, proxy, Tor and hosting flags. The proxy and hosting flags show which exits look like shared infrastructure. The VPN and Tor flags are based on words in the network name, so they are less reliable. No flag can tell you whether a given site will block an address.
+Before deploying rotating proxies for any task, it is useful to understand the risk profile of the IP addresses you are using. The [IPPriv API](/api-docs) provides an `/api/security/{ip}` endpoint with two signals: known hosting network and known Tor exit node. The hosting signal shows which exits run on datacenter infrastructure. IPPriv does not check for proxies or VPNs. No signal can tell you whether a given site will block an address.
 
 The API is limited to 100 requests per hour, so check a sample of your exit IPs, not every session. It does not check blacklists. For that, see our guide to [IP blacklist checks](/blog/ip-address-blacklist-check).
 

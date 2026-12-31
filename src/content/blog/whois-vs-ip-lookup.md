@@ -97,7 +97,7 @@ Each step adds a layer of context that the other cannot provide alone. WHOIS giv
 
 ## How IPPriv Helps with IP Lookup
 
-For the IP lookup side of your research, IPPriv provides a free API without authentication, limited to 100 requests per hour per IP address. A request to `/api/geo/:ip` returns geolocation data including country, city, and ISP. A request to `/api/security/:ip` returns the ASN, the organization, and VPN, proxy, Tor, and hosting flags. The VPN and Tor flags are based on words in the network name, so they can be wrong.
+For the IP lookup side of your research, IPPriv provides a free API without authentication, limited to 100 requests per hour per IP address. A request to `/api/geo/:ip` returns geolocation data including country, city, and ISP. A request to `/api/security/:ip` returns the ASN, the organization, and two signals: known Tor exit node and known hosting network. It does not check for VPNs or proxies.
 
 ```javascript
 // Get geolocation and ISP information for an IP address
@@ -107,7 +107,7 @@ const data = await response.json();
 
 console.log(data.country);      // "United States"
 console.log(data.isp);          // "Google LLC"
-console.log(data.timezone);     // "America/New_York"
+console.log(data.timezone);     // "America/Los_Angeles"
 ```
 
 IPPriv's CORS-enabled API makes it easy to integrate IP lookup directly into web applications, backend services, or security tools: no API key required.

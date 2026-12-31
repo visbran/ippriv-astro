@@ -19,8 +19,8 @@ You can get a good idea in a minute:
 
 1. Turn off your VPN or proxy, if you use one.
 2. Open our [IP lookup tool](/ip-lookup). It shows your public address and what is known about it.
-3. Look at **ISP** and **Organization**. The name of the company you pay for home internet points to a residential address. A cloud or hosting company points to a datacenter.
-4. Look at **Hosting** under Privacy signals. "Detected" means the address belongs to a hosting or datacenter network.
+3. Look at **ISP or network**. The name of the company you pay for home internet points to a residential address. A cloud or hosting company points to a datacenter.
+4. Look at **Hosting** under Privacy signals. "Detected" means the address belongs to a known hosting or datacenter network. "Not on our list" does not prove the opposite, because a small provider can be missing.
 5. Look at **Hostname**. Home connections often have a long name that contains your provider's domain.
 
 Our tool does not label an address "residential", because no public register does. IP address registries record which organization holds a block of addresses, not whether a home uses each one. Every tool that shows this label is making an estimate, and two tools can disagree.
@@ -88,7 +88,7 @@ If you do not want websites to see it, here is [how to hide your IP address](/bl
 
 ## For Developers: Check an Address With an API
 
-Our free API returns the hosting, VPN, proxy and Tor signals, with the network number (ASN) and the organization:
+Our free API returns the hosting and Tor signals, with the network number (ASN) and the organization:
 
 ```javascript
 async function checkNetwork(ip) {
@@ -96,14 +96,14 @@ async function checkNetwork(ip) {
   if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 
   const data = await response.json();
-  if (!data.asn) return 'unknown'; // no network data: do not trust the signals
+  if (!data.asn) return 'unknown'; // no network data
+  if (data.isTor) return 'tor';
   if (data.isHosting) return 'hosting';
-  if (data.isVPN || data.isProxy || data.isTor) return 'masked';
-  return 'no signal'; // may be residential, mobile or business
+  return 'no signal'; // may be residential, mobile, business, or a VPN
 }
 ```
 
-There is no "residential" field. "No signal" also covers mobile and office networks, so do not treat it as proof of a home connection. The [API documentation](/api-docs) lists every field and the request limit.
+There is no "residential" field. "No signal" also covers mobile and office networks, small hosting companies, and VPNs and proxies, which the API does not check. So do not treat it as proof of a home connection. The [API documentation](/api-docs) lists every field and the request limit.
 
 Two rules avoid most mistakes:
 

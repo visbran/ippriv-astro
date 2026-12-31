@@ -65,4 +65,4 @@ If you are troubleshooting a suspected IP conflict or simply want to understand 
 3. If the addresses differ, CGNAT is in effect. Contact your ISP if you need a public IP for hosting or gaming.
 4. Look for DHCP reservation settings in your router to prevent future conflicts on static devices.
 
-For a quick external check, use [IPPriv's IP lookup](/ip-lookup) to see your public address, geolocation, ISP, and any proxy or VPN flags associated with your connection.
+For a quick external check, use [IPPriv's IP lookup](/ip-lookup) to see your public address, geolocation, and ISP or network name.

@@ -19,7 +19,7 @@ IP geolocation APIs typically expose multiple endpoints for different use cases.
 
 **Geolocation only.** If you need country, region, city, and ISP information, a dedicated geolocation endpoint gives you that data with the lowest latency. Requesting security flags you do not need wastes bandwidth and may trigger higher rate limits.
 
-**Security intelligence.** For fraud detection, VPN detection, or bot filtering, a security endpoint returns flags like `isVPN`, `isProxy`, `isTor`, and `isHosting`. These require more backend processing and typically have lower rate limits than pure geolocation endpoints.
+**Security intelligence.** For fraud detection, VPN detection, or bot filtering, a security endpoint returns flags like `isVPN`, `isProxy`, `isTor`, and `isHosting`. Check which ones your provider really fills in: IPPriv, for example, only checks Tor exit nodes and hosting networks, and returns `null` for the other two. These endpoints require more backend processing and typically have lower rate limits than pure geolocation endpoints.
 
 **Caller's own IP.** If you only need to identify the IP address making the request (your own public IP from a server perspective, or the visitor's IP in a browser context) a lightweight `/api/ip` endpoint returns just that with minimal overhead.
 
@@ -72,7 +72,7 @@ async function getIPData(ip) {
     }
 
     if (!response.ok) {
-      // The IPPriv geolocation endpoint also answers 500 for an invalid address
+      // IPPriv answers 400 for an invalid or private address, 404 for an unknown one
       throw new Error(`API error: HTTP ${response.status}`);
     }
 

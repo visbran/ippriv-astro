@@ -61,7 +61,7 @@ Detection relies on a few core techniques:
 
 ## Using IPPriv to Detect Datacenter IPs
 
-IPPriv provides a dedicated security endpoint that returns hosting detection information for any IP address. Check the [API documentation](/api-docs) for the full response schema. A simple GET request to `/api/security/:ip` returns a JSON response that includes an `isHosting` flag:
+IPPriv provides a dedicated security endpoint that tells you whether an IP address belongs to a known hosting network. Check the [API documentation](/api-docs) for the full response schema. A simple GET request to `/api/security/:ip` returns a JSON response that includes an `isHosting` flag:
 
 ```javascript
 async function checkIfDatacenter(ip) {
@@ -69,12 +69,13 @@ async function checkIfDatacenter(ip) {
   if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 
   const data = await response.json();
-  // true if the IP looks like a hosting/datacenter address, null if it was not checked
+  // true if the network is on the list of hosting providers, null if it is not:
+  // a small provider can be missing, so null does not mean "not a datacenter"
   return data.isHosting;
 }
 ```
 
-The response also includes additional security flags like `isVPN`, `isProxy`, and `isTor`, but the VPN and Tor flags are based on words in the network name and can be wrong. No authentication is required. The limit is 100 requests per hour per IP address.
+For example, `88.198.248.254`, an address of the hosting company Hetzner, returns `true`. Large networks that also carry other traffic, such as Google's own services, return `null`. The response also includes `isTor`, for known Tor exit nodes. IPPriv does not check for VPNs or proxies, so `isVPN` and `isProxy` are always `null`. No authentication is required. The limit is 100 requests per hour per IP address.
 
 ## Implications for Developers and Security Teams
 

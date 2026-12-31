@@ -224,7 +224,7 @@ Beyond binary blacklist status, IP reputation is a continuous score:
 
 | Provider | What It Measures |
 |----------|-----------------|
-| **IPPriv API** | Hosting, VPN, proxy and Tor flags (no score, no blacklist data) |
+| **IPPriv API** | Tor and hosting signals (no score, no blacklist data) |
 | **Google Postmaster** | Email sender reputation (Gmail specific) |
 | **Microsoft SNDS** | Email reputation (Outlook/Hotmail) |
 | **Cisco Talos** | Overall threat score |
@@ -306,7 +306,7 @@ Checking your IP blacklist status takes five minutes and can save you hours of d
 
 If your IP is listed, identify the cause, fix it, and request removal. Most reputable blacklists delist within 48 hours once the issue is resolved.
 
-Use IPPriv's [IP Security API](/api-docs) to check hosting, VPN, and proxy flags. It does not check blacklists, so use it next to the blacklist tools above, not in place of them.
+Use IPPriv's [IP Security API](/api-docs) to check for Tor exit nodes and hosting networks. It does not check blacklists, so use it next to the blacklist tools above, not in place of them.
 
 **Quick checklist:**
 
