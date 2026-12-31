@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CircleHelp, Info, Loader2, TriangleAlert } from 'lucide-react';
 import { API_CONFIG, apiFetch } from '@/config/api';
 import type { IPResponse } from '@/types/api';
@@ -160,6 +160,10 @@ const Result = ({ gathering, httpIPs, verdict }: TestResult) => {
 };
 
 export default function WebRTCLeakTest() {
+  // The server-rendered button ignores clicks until React takes over
+  const [isReady, setIsReady] = useState(false);
+  useEffect(() => setIsReady(true), []);
+
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState<TestResult | null>(null);
 
@@ -185,11 +189,11 @@ export default function WebRTCLeakTest() {
         <button
           type="button"
           onClick={runTest}
-          disabled={isRunning}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:bg-primary/90 active:translate-y-px disabled:opacity-60 transition-colors sm:w-auto"
+          disabled={!isReady || isRunning}
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:bg-primary/90 active:translate-y-px disabled:opacity-60 transition-colors sm:w-auto sm:min-w-44"
         >
           {isRunning && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          {isRunning ? 'Testing...' : result ? 'Run the test again' : 'Run the test'}
+          {!isReady ? 'Loading...' : isRunning ? 'Testing...' : result ? 'Run the test again' : 'Run the test'}
         </button>
         <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
           Nothing is tested until you click. The test then contacts our API and a STUN server run by Cloudflare
