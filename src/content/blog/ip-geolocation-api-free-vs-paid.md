@@ -70,9 +70,9 @@ For many projects, a free IP geolocation API is entirely sufficient:
 
 ## IPPriv Free API: What It Offers
 
-IPPriv provides a free IP lookup API that requires no authentication. Requests can be made directly from a browser or server, and the API sends CORS headers that make it compatible with client-side JavaScript applications. The rate limit is 100 requests per hour, which is suitable for development use and low-traffic production applications.
+IPPriv provides a free IP lookup API that requires no authentication. Requests can be made directly from a browser or server, and the API sends CORS headers that make it compatible with client-side JavaScript applications. The rate limit is 100 requests per hour per IP address, which is suitable for development use and very small projects. There is no paid plan and no SLA.
 
-A request to the geolocation endpoint returns a comprehensive JSON response:
+A request to the geolocation endpoint returns this JSON response:
 
 ```bash
 GET https://api.ippriv.com/api/geo/8.8.8.8
@@ -85,16 +85,14 @@ GET https://api.ippriv.com/api/geo/8.8.8.8
   "countryCode": "US",
   "region": "Virginia",
   "city": "Ashburn",
-  "lat": 39.0438,
-  "lon": -77.4874,
+  "lat": 39.03,
+  "lon": -77.5,
   "timezone": "America/New_York",
-  "isp": "Google LLC",
-  "org": "Google LLC",
-  "asn": "AS15169"
+  "isp": "Google LLC"
 }
 ```
 
-The security endpoint adds threat intelligence for any IP address:
+The security endpoint adds the ASN, the organization and four flags. The VPN and Tor flags are based on words in the network name, so they can be wrong. The proxy flag comes from ip-api.com:
 
 ```bash
 GET https://api.ippriv.com/api/security/8.8.8.8
@@ -104,9 +102,11 @@ GET https://api.ippriv.com/api/security/8.8.8.8
 {
   "ip": "8.8.8.8",
   "isVPN": false,
-  "isProxy": false,
+  "isProxy": true,
   "isTor": false,
-  "isHosting": true
+  "isHosting": true,
+  "asn": "AS15169 Google LLC",
+  "org": "Google Public DNS"
 }
 ```
 

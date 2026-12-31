@@ -76,7 +76,7 @@ Conversely, a static IP address creates a consistent online identity. Websites a
 
 You can determine whether your current IP address is static or dynamic through your ISP's documentation or customer support. If your ISP charges a monthly fee for a static IP and you are not paying it, your address is almost certainly dynamic.
 
-You can also check whether your IP address appears on any blocklists. Dynamic IPs are sometimes flagged because a previous owner of that address engaged in abuse. Use our [IP blacklist check tool](/blog/ip-address-blacklist-check) to see whether your current IP is listed.
+You can also check whether your IP address appears on any blocklists. Dynamic IPs are sometimes flagged because a previous owner of that address engaged in abuse. Use our [IP blacklist check guide](/blog/ip-address-blacklist-check) to learn how to check whether your current IP is listed.
 
 ## Dynamic DNS as a Bridge
 

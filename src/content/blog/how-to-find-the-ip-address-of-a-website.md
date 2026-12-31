@@ -121,7 +121,7 @@ If you prefer not to use the command line, many web-based tools resolve domains 
 
 Keep in mind that the IP returned by an online tool depends on the DNS resolver that tool uses. If the website employs geographic load balancing, an online tool running in a different country may return a different IP than your local lookup.
 
-For programmatic access or integration into your own workflow, you can use our [IP lookup tool](/ip-lookup) or query our [API documentation](/api-docs) to resolve and analyze addresses at scale.
+Once you have the IP, our [IP lookup tool](/ip-lookup) shows its location, ISP and network. It accepts IP addresses only, not domain names. The [API documentation](/api-docs) explains how to get the same data from a script, up to 100 requests per hour.
 
 ## When the IP Is Hidden or Changes
 
@@ -182,4 +182,4 @@ An IP address lookup is a snapshot, not a permanent record. Re-check in these si
 
 Pick one of the methods above and try it on a domain you manage. Compare the IP from your home connection, your mobile network, and an online tool. If the results differ, you are likely seeing the effects of a CDN or geographic load balancing. That is normal, but it means you should not hard-code the address into scripts or firewall rules without a plan for updates.
 
-If you need to resolve addresses programmatically or enrich them with geolocation and reputation data, use our [IP lookup tool](/ip-lookup) or review the [API documentation](/api-docs) to integrate the lookup into your own systems.
+If you want the location and network of an address you have resolved, use our [IP lookup tool](/ip-lookup) or review the [API documentation](/api-docs) to add the lookup to your own scripts.

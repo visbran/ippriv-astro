@@ -69,12 +69,12 @@ async function checkIfDatacenter(ip) {
   if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 
   const data = await response.json();
-  // true if the IP belongs to a hosting/datacenter provider, null if it was not checked
+  // true if the IP looks like a hosting/datacenter address, null if it was not checked
   return data.isHosting;
 }
 ```
 
-The response also includes additional security flags like `isVPN`, `isProxy`, and `isTor`, allowing you to build a comprehensive picture of any IP address in a single API call. No authentication is required for standard lookups, making it straightforward to integrate datacenter IP detection into your application.
+The response also includes additional security flags like `isVPN`, `isProxy`, and `isTor`, but the VPN and Tor flags are based on words in the network name and can be wrong. No authentication is required. The limit is 100 requests per hour per IP address.
 
 ## Implications for Developers and Security Teams
 

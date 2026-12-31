@@ -66,7 +66,7 @@ Security teams use ASN data as a risk signal. Not all ASNs carry the same reputa
 
 **VPN and proxy ASNs** are often registered to hosting companies that specialize in privacy services. While not all traffic from these ASNs is malicious, the concentration of anonymized exit points makes them a signal that fraud detection systems weigh carefully.
 
-When you use our [free IP lookup tool](/ip-lookup), the response includes the ASN, the organization name, and the network type. This information helps you understand whether the IP you are examining belongs to a residential ISP, a cloud provider, or a known proxy network.
+When you use our [free IP lookup tool](/ip-lookup), the response includes the ASN, the organization name, and a flag for hosting networks. The names help you judge whether the IP you are examining belongs to an internet provider or a cloud provider. The tool does not label networks as residential or mobile.
 
 ## How to Look Up an ASN
 
@@ -78,7 +78,7 @@ There are several ways to find the ASN associated with an IP address or to look 
 
 **Online ASN lookup tools.** Websites like BGPView and PeeringDB aggregate ASN data, peering relationships, and IP prefixes. BGPView lets you search by ASN or IP address and shows the announced prefixes, upstream providers, and downstream customers. PeeringDB focuses on peering relationships and physical interconnection points.
 
-**IP geolocation APIs.** For automated use, IP lookup APIs return ASN data alongside geolocation. The [IPPriv API](/api-docs) includes the ASN, organization name, and network classification in every lookup. This is the fastest way to integrate ASN awareness into an application without running your own BGP feeds.
+**IP geolocation APIs.** For automated use, IP lookup APIs return ASN data alongside geolocation. The [IPPriv API](/api-docs) returns the ASN, the organization name and a hosting flag from its `/api/security/:ip` endpoint. This lets you add ASN data to a small application without running your own BGP feeds.
 
 ## ASN Hijacking and BGP Security
 

@@ -53,15 +53,15 @@ There are several ways to discover your IPv6 address, from simple web-based tool
 
 ### Using an Online Tool
 
-The easiest method is to visit a site that displays your detected IPv6 address. ippriv.com's [IP lookup tool](/ip-lookup) shows both your IPv4 and IPv6 addresses, along with geolocation, ISP, and network type information.
+The easiest method is to visit a site that displays your detected IPv6 address. ippriv.com's [IP lookup tool](/ip-lookup) shows the address your browser used to connect, IPv4 or IPv6, along with its geolocation and ISP. It shows one address at a time.
 
 When you visit from an IPv6-enabled network, you'll see something like:
 
 ```
-IPv6: 2001:db8:85a3:0:1234:5678:9abc:def0
+IP address: 2001:db8:85a3:0:1234:5678:9abc:def0
 ISP: Example ISP
 Location: San Francisco, CA, US
-Network Type: Residential
+Hosting: Not detected
 ```
 
 ### Using the Command Line
@@ -141,7 +141,7 @@ getIPv6Address().then(ipv6 => {
 });
 ```
 
-Note: This technique is also used for WebRTC leak detection. WebRTC can expose your local network IPv6 address even when you're behind a NAT. For privacy-conscious applications, you may want to [detect WebRTC leaks](/blog/webrtc-leak-test) and offer users a way to disable it.
+Note: This technique is also used for WebRTC leak detection. WebRTC can expose your local network IPv6 address even when you're behind a NAT. For privacy-conscious applications, you may want to [detect WebRTC leaks](/webrtc-leak-test) and offer users a way to disable it.
 
 ### Using cURL
 
@@ -154,8 +154,10 @@ curl -6 https://api.ipify.org?format=json
 Or use the ippriv.com API:
 
 ```bash
-curl "https://ippriv.com/api/lookup?ip=me"
+curl -6 https://api.ippriv.com/api/ip
 ```
+
+The address is in the `ipv4` field of the response, even when it is an IPv6 address.
 
 ### Using Python
 
@@ -339,4 +341,4 @@ ss -tulnp | grep -E ':80|:443'
 
 Most of your existing code works with IPv6 without modification, as long as you're using hostname-based connections rather than hardcoded IPv4 addresses. The abstractions provided by operating systems, DNS, and programming languages handle the protocol differences in most cases. The cases where they don't (WebRTC leaks, address-family-specific socket bindings, DNS resolution edge cases) are exactly the situations where solid IPv6 knowledge makes the difference between a secure application and a privacy gap.
 
-To see what your IPv6 address looks like in the wild, [use the ippriv.com IP lookup tool](/ip-lookup). For a deeper dive into how IP addresses work across versions, read our guide on [IPv4 vs IPv6: A Developer Guide](/blog/ipv4-vs-ipv6). If you're building applications that need to classify or detect network types from IP addresses, explore the [IPPriv API documentation](/api-docs) for IPv6-enabled endpoints.
+To see what your IPv6 address looks like in the wild, [use the ippriv.com IP lookup tool](/ip-lookup). For a deeper dive into how IP addresses work across versions, read our guide on [IPv4 vs IPv6: A Developer Guide](/blog/ipv4-vs-ipv6). If you need the location or network of an IPv6 address in an application, see the [IPPriv API documentation](/api-docs). Reverse DNS works for IPv4 only.

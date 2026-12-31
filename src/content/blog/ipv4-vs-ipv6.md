@@ -123,12 +123,13 @@ async function getIPInfo(ip) {
   }
 
   const response = await fetch(`https://api.ippriv.com/api/geo/${encodeURIComponent(ip)}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
   return await response.json();
 }
 
 // Works with both:
-await getIPInfo('203.0.113.42');             // IPv4
-await getIPInfo('2001:db8:85a3::8a2e:370:7334'); // IPv6
+await getIPInfo('8.8.8.8');              // IPv4
+await getIPInfo('2001:4860:4860::8888'); // IPv6
 ```
 
 ### Database Storage

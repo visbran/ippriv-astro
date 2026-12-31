@@ -24,11 +24,11 @@ The authentication method is that identification mechanism. Choose the wrong one
 
 ### How It Works
 
-You receive a proxy endpoint (typically `proxy.ippriv.com:8080`) along with a username and password. Your application sends these credentials with every request. The proxy middleware validates them against your account and routes the request through your allocated IP pool.
+You receive a proxy endpoint (for example `proxy.example.com:8080`) along with a username and password. Your application sends these credentials with every request. The proxy middleware validates them against your account and routes the request through your allocated IP pool.
 
 ```bash
 # Format: http://username:password@proxy-host:port
-curl -x http://residential-user-abc123:MySecretPass@proxy.ippriv.com:8080 \
+curl -x http://residential-user-abc123:MySecretPass@proxy.example.com:8080 \
   https://target-site.com
 ```
 
@@ -36,8 +36,8 @@ curl -x http://residential-user-abc123:MySecretPass@proxy.ippriv.com:8080 \
 import requests
 
 proxy = {
-    'http': 'http://residential-user-abc123:MySecretPass@proxy.ippriv.com:8080',
-    'https': 'http://residential-user-abc123:MySecretPass@proxy.ippriv.com:8080'
+    'http': 'http://residential-user-abc123:MySecretPass@proxy.example.com:8080',
+    'https': 'http://residential-user-abc123:MySecretPass@proxy.example.com:8080'
 }
 
 response = requests.get('https://target-site.com', proxies=proxy)
@@ -90,15 +90,15 @@ You whitelist IPs through your proxy provider's dashboard:
 
 ```bash
 # No credentials needed: source IP is pre-authorized
-curl -x proxy.ippriv.com:8080 https://target-site.com
+curl -x proxy.example.com:8080 https://target-site.com
 ```
 
 ```python
 import requests
 
 proxy = {
-    'http': 'http://proxy.ippriv.com:8080',
-    'https': 'http://proxy.ippriv.com:8080'
+    'http': 'http://proxy.example.com:8080',
+    'https': 'http://proxy.example.com:8080'
 }
 
 # No auth headers needed: uses whitelisted IP automatically
@@ -144,7 +144,7 @@ Some providers, especially those built for developer-first audiences, offer API 
 
 ```bash
 # Header-based API key
-curl -x proxy.ippriv.com:8080 \
+curl -x proxy.example.com:8080 \
   -H "X-Proxy-Key: pk_live_abc123xyz789" \
   https://target-site.com
 ```
@@ -153,8 +153,8 @@ curl -x proxy.ippriv.com:8080 \
 import requests
 
 proxy = {
-    'http': 'http://proxy.ippriv.com:8080',
-    'https': 'http://proxy.ippriv.com:8080'
+    'http': 'http://proxy.example.com:8080',
+    'https': 'http://proxy.example.com:8080'
 }
 
 headers = {
@@ -196,8 +196,8 @@ import uuid
 session_id = str(uuid.uuid4())[:8]
 
 proxy = {
-    'http': 'http://proxy.ippriv.com:8080',
-    'https': 'http://proxy.ippriv.com:8080'
+    'http': 'http://proxy.example.com:8080',
+    'https': 'http://proxy.example.com:8080'
 }
 
 headers = {
@@ -219,10 +219,10 @@ If you pass proxy credentials via URL (e.g., `http://user:pass@host:port`), they
 # ✅ Good: credentials not in command history
 export PROXY_USER="residential-user-abc123"
 export PROXY_PASS="MySecretPass"
-curl -x "http://$PROXY_USER:$PROXY_PASS@proxy.ippriv.com:8080" https://target-site.com
+curl -x "http://$PROXY_USER:$PROXY_PASS@proxy.example.com:8080" https://target-site.com
 
 # ❌ Bad: credentials visible in process list and logs
-curl -x "http://residential-user-abc123:MySecretPass@proxy.ippriv.com:8080" https://target-site.com
+curl -x "http://residential-user-abc123:MySecretPass@proxy.example.com:8080" https://target-site.com
 ```
 
 ### Forgetting to Rotate IPs After Infrastructure Changes
@@ -238,8 +238,8 @@ def verify_proxy_access():
     print(f"Current egress IP: {current_ip}")
 
     proxy = {
-        'http': f"http://{os.getenv('PROXY_USER')}:{os.getenv('PROXY_PASS')}@proxy.ippriv.com:8080",
-        'https': f"http://{os.getenv('PROXY_USER')}:{os.getenv('PROXY_PASS')}@proxy.ippriv.com:8080"
+        'http': f"http://{os.getenv('PROXY_USER')}:{os.getenv('PROXY_PASS')}@proxy.example.com:8080",
+        'https': f"http://{os.getenv('PROXY_USER')}:{os.getenv('PROXY_PASS')}@proxy.example.com:8080"
     }
 
     test = requests.get('https://api.ipify.org', proxies=proxy)

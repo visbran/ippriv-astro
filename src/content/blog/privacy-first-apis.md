@@ -66,6 +66,7 @@ For example, the [IPPriv API](/api-docs) provides IP lookup, geolocation, and se
 ```javascript
 // Public IP lookup - no auth needed
 const response = await fetch('https://api.ippriv.com/api/ip');
+if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 const data = await response.json();
 ```
 

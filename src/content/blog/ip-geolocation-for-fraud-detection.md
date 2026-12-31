@@ -127,37 +127,46 @@ For a deeper explanation of how forwarded headers work and why they matter for I
 
 ### Step 2: Enrich with Geolocation and Threat Data
 
-Query an IP intelligence API to get location, ASN, and threat flags:
+Query an IP API to get location, ASN, and network flags. This example uses the free IPPriv API, which needs no key:
 
 ```python
 import requests
 
-def enrich_ip_data(ip: str, api_key: str) -> dict:
-    """Fetch IP intelligence from ippriv API."""
-    response = requests.get(
-        f'https://ippriv.com/api/v1/lookup/{ip}',
-        headers={'Authorization': f'Bearer {api_key}'},
-        timeout=5
-    )
+def get_json(path: str) -> dict:
+    response = requests.get(f'https://api.ippriv.com{path}', timeout=5)
     response.raise_for_status()
     return response.json()
 
-# Example response structure:
+def enrich_ip_data(ip: str) -> dict:
+    """Fetch location and network flags from the IPPriv API."""
+    geo = get_json(f'/api/geo/{ip}')
+    network = get_json(f'/api/security/{ip}')
+    return {
+        'ip': ip,
+        'country': geo['countryCode'],
+        'city': geo['city'],
+        'asn': network.get('asn'),
+        # None means unknown, not safe
+        'is_vpn': network.get('isVPN'),
+        'is_proxy': network.get('isProxy'),
+        'is_datacenter': network.get('isHosting'),
+        'is_tor': network.get('isTor'),
+    }
+
+# Result for 8.8.8.8:
 # {
-#   "ip": "203.0.113.45",
+#   "ip": "8.8.8.8",
 #   "country": "US",
-#   "city": "Chicago",
-#   "asn": { "asn": "7922", "org": "Comcast Cable" },
+#   "city": "Ashburn",
+#   "asn": "AS15169 Google LLC",
 #   "is_vpn": false,
-#   "is_proxy": false,
-#   "is_datacenter": false,
-#   "is_tor": false,
-#   "threat_score": 12,
-#   "abuse_reports": 0
+#   "is_proxy": true,
+#   "is_datacenter": true,
+#   "is_tor": false
 # }
 ```
 
-For full API capabilities, see the [ippriv API documentation](/api-docs).
+IPPriv returns no threat score and no abuse reports. For those, add a service such as the [AbuseIPDB API](https://docs.abuseipdb.com/). The VPN and Tor flags are based on words in the network name, so they can be wrong. The limit is 100 requests per hour, and each order uses two, so a busy store needs a paid provider. All the fields are in the [IPPriv API documentation](/api-docs).
 
 ### Step 3: Apply Rules at Payment Time
 
@@ -166,7 +175,19 @@ Integrate the IP risk check into your payment authorization flow. Run it before 
 ```python
 def authorize_transaction(order: dict) -> dict:
     client_ip = get_client_ip()
-    ip_data = enrich_ip_data(client_ip, API_KEY)
+    try:
+        ip_data = enrich_ip_data(client_ip)
+    except requests.RequestException:
+        ip_data = None
+
+    flags = ('is_vpn', 'is_proxy', 'is_datacenter', 'is_tor')
+    if ip_data is None or any(ip_data[flag] is None for flag in flags):
+        # Unknown is not safe: ask for more proof
+        return {
+            'status': 'challenge',
+            'reason': 'IP address could not be checked',
+            'next_step': '3d_secure'
+        }
 
     risk_score = ip_risk_score({
         **ip_data,
@@ -228,4 +249,4 @@ Start simple. Add country and VPN checks to your checkout flow. Log IP attribute
 
 If you are building a more sophisticated system, combine IP intelligence with device fingerprinting, behavioral biometrics, and transaction history. The strongest fraud detection comes from signals that overlap, a VPN IP, a mismatched country, a new device, and a high order value together say more than any single flag.
 
-Run a check on your own checkout IP using [ippriv's IP lookup tool](/ip-lookup) to see what signals a fraud system would read from your connection.
+Run a check on your own checkout IP using [ippriv's IP lookup tool](/ip-lookup) to see its location, its network and any VPN or proxy flags. A fraud system reads more signals than these.

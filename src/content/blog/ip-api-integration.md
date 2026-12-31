@@ -30,13 +30,14 @@ Most IP APIs offer both unauthenticated and authenticated access. Unauthenticate
 ```javascript
 // Unauthenticated (rate-limited)
 const response = await fetch('https://api.ippriv.com/api/ip');
+if (!response.ok) throw new Error(`API error: HTTP ${response.status}`);
 ```
 
-Authenticated requests carry an API key and receive higher rate limits and priority access:
+The IPPriv API has no keys and no paid plan: every caller gets 100 requests per hour per IP address. With other providers, authenticated requests carry an API key and usually receive higher rate limits:
 
 ```javascript
-// Authenticated (higher limits)
-const response = await fetch('https://api.ippriv.com/api/geo/8.8.8.8', {
+// Authenticated (replace with the address of your provider)
+const response = await fetch('https://api.example.com/geo/8.8.8.8', {
   headers: {
     'Authorization': `Bearer ${process.env.IP_API_KEY}`
   }
@@ -67,15 +68,11 @@ async function getIPData(ip) {
 
     if (response.status === 429) {
       // Rate limited: back off and retry
-      throw new RateLimitError('Rate limit exceeded');
-    }
-
-    if (response.status === 400) {
-      // Invalid IP address format
-      throw new ValidationError(`Invalid IP address: ${ip}`);
+      throw new Error('Rate limit exceeded');
     }
 
     if (!response.ok) {
+      // The IPPriv geolocation endpoint also answers 500 for an invalid address
       throw new Error(`API error: HTTP ${response.status}`);
     }
 
@@ -251,7 +248,7 @@ let ipDataPromise = null;
 function getIPDataLazy() {
   if (!ipDataPromise) {
     ipDataPromise = fetch('https://api.ippriv.com/api/ip')
-      .then(r => r.json())
+      .then(r => (r.ok ? r.json() : null))
       .catch(() => null);
   }
   return ipDataPromise;

@@ -60,7 +60,7 @@ These differences are not always about exchange rates. When researchers control 
 
 Before you accept a price, verify what the website knows about you. The simplest step is to check your own IP address and see what data it exposes.
 
-Use our free [**IP lookup tool**](/ip-lookup) to see your public IP, your detected country and city, your ISP, and whether your IP is flagged as residential, mobile, or datacenter. If the city is wrong, the price you are seeing may be calculated for a different market entirely.
+Use our free [**IP lookup tool**](/ip-lookup) to see your public IP, your detected country and city, your ISP, and whether your IP is flagged as a hosting, VPN or proxy address. If the city is wrong, the price you are seeing may be calculated for a different market entirely.
 
 Cross-check with at least one other geolocation service. Commercial databases do not always agree, and a mismatch between two services is a sign that your IP block was recently reassigned or that one database is stale. If the detected country is correct but the city is off by a wide margin, you may be able to appeal an inflated price by proving you are not in the high-cost zone the site assumes.
 

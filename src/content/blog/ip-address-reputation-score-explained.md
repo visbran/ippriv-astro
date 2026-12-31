@@ -85,7 +85,7 @@ Cloudflare, Akamai, and other CDN and security providers maintain their own IP r
 
 **Google Safe Browsing** flags IP addresses that host malware or phishing content. Google Search also downranks websites that receive traffic from IP addresses with poor reputations.
 
-**IP intelligence APIs** like the [IPPriv API](/api-docs) return reputation data alongside VPN, proxy, and hosting detection flags, giving developers a composite security profile in a single request:
+**IP intelligence APIs** describe the network behind an address. The [IPPriv API](/api-docs) returns VPN, proxy, Tor and hosting flags. It does not return a reputation score or abuse reports, and its VPN and Tor flags are based on words in the network name, so treat them as hints:
 
 ```javascript
 async function checkIPReputation(ip) {
@@ -94,9 +94,9 @@ async function checkIPReputation(ip) {
 
   const data = await response.json();
   
-  // Composite risk signals
+  // Network signals, not a reputation score
   if (data.isVPN || data.isProxy || data.isHosting) {
-    // Lower reputation: apply additional scrutiny
+    // Possible risk: apply additional scrutiny
   } else if ([data.isVPN, data.isProxy, data.isHosting].includes(null)) {
     // Not fully checked: treat as unknown, not as clean
   }
@@ -119,12 +119,12 @@ Start with **Google Postmaster Tools** (for Gmail) and **Microsoft SNDS** (for O
 
 ### For Developers and API Users
 
-Use an IP lookup tool to see what signals your IP address is emitting. A residential IP address that shows no hosting, VPN, or proxy flags has a clean reputation for most platforms. An IP address that flags as a VPN exit node or datacenter host will face more friction.
+Use an IP lookup tool to see what signals your IP address is emitting. A residential IP address that shows no hosting, VPN, or proxy flags usually meets less friction, but this does not prove a clean reputation. An IP address that flags as a VPN exit node or datacenter host will face more friction.
 
-The [IPPriv IP lookup tool](/ip-lookup) provides an instant reputation overview:
+The [IPPriv IP lookup tool](/ip-lookup) shows these network signals. The same data is available from the API:
 
 ```javascript
-// Quick check of your current IP's reputation
+// Quick check of the network signals of your current IP
 async function checkMyReputation() {
   const ipResponse = await fetch('https://api.ippriv.com/api/ip');
   if (!ipResponse.ok) throw new Error(`IP detection failed: ${ipResponse.status}`);
@@ -177,6 +177,6 @@ IP reputation is a useful signal but not a perfect judge. Several important cave
 
 ## Putting It to Use
 
-Understanding IP reputation helps developers build more resilient applications, helps businesses protect their platforms from abuse, and helps individuals understand why their traffic might be treated differently depending on how and where they connect. You can check the reputation of any IP address using our [free IP lookup tool](/ip-lookup) or integrate real-time reputation checks into your application using the [IPPriv API](/api-docs).
+Understanding IP reputation helps developers build more resilient applications, helps businesses protect their platforms from abuse, and helps individuals understand why their traffic might be treated differently depending on how and where they connect. You can see the network, location and VPN or proxy flags of any IP address with our [free IP lookup tool](/ip-lookup) or the [IPPriv API](/api-docs). For reputation itself, use the services listed above.
 
 For related reading, see how [IP address blacklist checks](/blog/ip-address-blacklist-check) work, learn about [VPN and proxy detection](/blog/vpn-detection-explained), or explore [what datacenter IP addresses](/blog/what-is-a-datacenter-ip-address) reveal about your connection infrastructure.

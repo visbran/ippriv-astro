@@ -164,30 +164,7 @@ Rather than checking each blacklist individually, you can use aggregator service
 - **Blacklistalert.org**: Quick checks against major email bls
 - **AbuseIPDB**: Security-focused blacklist with reporting features
 
-For web developers building automated monitoring, ippriv's API provides blacklist status alongside other IP intelligence:
-
-```javascript
-// Check IP blacklist status via ippriv API
-const response = await fetch('https://ippriv.com/api/v1/check', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    ip: '203.0.113.50',
-    checks: ['blacklist', 'vpn', 'proxy', 'datacenter']
-  })
-});
-
-const report = await response.json();
-// {
-//   "ip": "203.0.113.50",
-//   "blacklist": {
-//     "listed": true,
-//     "databases": ["spamhaus", "sorbs"],
-//     "last_reported": "2026-04-25T14:30:00Z"
-//   },
-//   "risk_score": 78
-// }
-```
+For automated monitoring, use a service that offers an API for this purpose, such as the [AbuseIPDB API](https://docs.abuseipdb.com/). The IPPriv API does not check blacklists. It returns the ASN, the organization and hosting, VPN, proxy and Tor flags, which can help you understand which network an address belongs to.
 
 ---
 
@@ -388,7 +365,6 @@ After delisting, implement ongoing monitoring:
 | MXToolbox | 100+ | Free tier / Paid | Comprehensive email diagnostics |
 | Spamhaus ZEN | 3 (SBL/XBL/PBL) | Free | Quick primary check |
 | AbuseIPDB | Security-focused | Free | Security and abuse reporting |
-| ippriv API | Multiple intel sources | Free tier available | Integrated monitoring |
 | DNSstuff | 50+ | Paid | Professional diagnostics |
 
 ---
@@ -405,7 +381,7 @@ IP address blacklist checks are an essential maintenance task for anyone running
 4. **Implement email best practices**: SPF, DKIM, and DMARC prevent most blacklist scenarios.
 5. **Consider your IP history**, When provisioning new servers, check that the IP hasn't been previously listed.
 
-For more IP intelligence and monitoring tools, explore [ippriv's API](/blog/ip-api-integration) for integrated blacklist checking alongside VPN, proxy, and geolocation data.
+To add location and network data to your own monitoring, read our guide to [IP API integration](/blog/ip-api-integration). The IPPriv API does not include blacklist checks.
 
 If you suspect your server might be compromised or are dealing with persistent listing issues, our guide on [proxy detection techniques](/blog/proxy-detection-techniques) provides additional context on identifying malicious traffic patterns that often lead to blacklist inclusion.
 

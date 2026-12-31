@@ -332,4 +332,4 @@ Understanding crawler behavior is a security practice, a business decision, and 
 
 ---
 
-*Explore [ippriv.com](https://ippriv.com) for more guides on IP privacy, bot detection, and tools to audit who is accessing your network.*
+*Explore [ippriv.com](https://ippriv.com) for more guides on IP privacy, bot detection, and a free tool to look up the IP addresses in your logs.*

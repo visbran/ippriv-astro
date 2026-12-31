@@ -89,7 +89,7 @@ async function detectProxy(ip) {
 }
 ```
 
-The response includes an `isProxy` flag, along with `isVPN`, `isTor`, and `isHosting`, giving you a complete security profile in one API call.
+The response includes an `isProxy` flag, along with `isVPN`, `isTor`, and `isHosting`, in one API call. The proxy flag comes from ip-api.com. The VPN and Tor flags are based on words in the network name, so they can be wrong. IPPriv keeps no list of proxies or exit nodes.
 
 ### Port Scanning
 
@@ -166,4 +166,4 @@ function calculateRisk({ isProxy, isVPN, isTor, isHosting }) {
 
 ## Next Steps
 
-Use our [free IP lookup tool](/ip-lookup) to check proxy status on any IP address, or read about [VPN detection techniques](/blog/vpn-detection-explained) which complement proxy detection in a comprehensive security strategy. For a deeper look at the residential proxy problem specifically, understanding that not all non-datacenter IPs are trustworthy is a critical insight for modern fraud prevention.
+Use our [free IP lookup tool](/ip-lookup) to see the proxy flag of any IP address, or read about [VPN detection techniques](/blog/vpn-detection-explained) which complement proxy detection in a comprehensive security strategy. For a deeper look at the residential proxy problem specifically, understanding that not all non-datacenter IPs are trustworthy is a critical insight for modern fraud prevention.

@@ -112,7 +112,7 @@ Network-level filtering is the responsibility of ISPs and hosting providers. As 
 
 **Use a VPN with a no-logs policy.** A VPN does not prevent someone from spoofing your IP address, but it does mean your real residential IP is not directly exposed to the internet. If an attacker spoofs a VPN exit node's IP, the impact on you is minimal because that address is shared and transient.
 
-**Monitor your IP reputation.** Services like IPPriv can show you whether your IP address appears on blacklists or threat intelligence feeds. If your IP has been flagged due to spoofing abuse, contact your ISP. Read our guide on [how to check IP blacklist status](/blog/how-to-check-ip-blacklist-status) for step-by-step instructions.
+**Monitor your IP reputation.** Services like [AbuseIPDB](https://www.abuseipdb.com) and [MXToolbox](https://mxtoolbox.com/blacklists.aspx) can show you whether your IP address has been reported or appears on blacklists. IPPriv does not check blacklists. If your IP has been flagged due to spoofing abuse, contact your ISP. Read our guide on [how to check IP blacklist status](/blog/how-to-check-ip-blacklist-status) for step-by-step instructions.
 
 **Report spoofed attacks.** If you receive an abuse complaint or notice suspicious traffic, your ISP's abuse contact or the reporting organization's abuse desk can investigate. Provide logs with timestamps and packet captures if possible.
 
@@ -136,7 +136,7 @@ When you receive traffic or log entries from an IP address, you cannot immediate
 
 Traffic arriving from a private IP range (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) on the public internet is either spoofed or the result of misconfiguration. Traffic from bogon addresses (unallocated or reserved ranges) is similarly suspicious.
 
-Geolocation inconsistencies can hint at spoofing, though they are unreliable on their own. An IP geolocation database might place an address in one country while the routing path suggests another. Tools like IPPriv's [free IP lookup](/ip-lookup) can cross-reference location, ASN, ISP, and reputation data to flag anomalies.
+Geolocation inconsistencies can hint at spoofing, though they are unreliable on their own. An IP geolocation database might place an address in one country while the routing path suggests another. Tools like IPPriv's [free IP lookup](/ip-lookup) show the location, ASN and ISP of an address, so you can compare them yourself.
 
 Finally, correlation across multiple sources helps. If an IP address has no history in legitimate traffic but suddenly appears in a flood of requests, it warrants scrutiny.
 

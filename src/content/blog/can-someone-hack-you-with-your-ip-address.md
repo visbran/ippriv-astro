@@ -132,7 +132,7 @@ Dynamic DNS services make it easy to access your home network remotely, but they
 
 ### Check Your IP Reputation
 
-Services like IPPriv can show you whether your IP address appears on blacklists or threat intelligence feeds. If your IP has been flagged due to spoofing abuse or a previous compromise, contact your ISP.
+Services like [AbuseIPDB](https://www.abuseipdb.com) and [MXToolbox](https://mxtoolbox.com/blacklists.aspx) can show you whether your IP address has been reported or appears on blacklists. IPPriv does not check blacklists. If your IP has been flagged due to spoofing abuse or a previous compromise, contact your ISP.
 
 Start by looking up your current public IP address to see what the internet knows about your connection. Use our [free IP lookup tool](/ip-lookup) to check your location, ISP, ASN, and any security flags attached to your address today.
 

@@ -20,11 +20,11 @@ This guide walks through the entire process from detection to removal, and what 
 
 Before you panic, verify that a blacklist is actually the problem. Some network issues look like blocks but have nothing to do with IP reputation.
 
-Start with a **blacklist check tool**. Our free [IP blacklist check](/blog/ip-address-blacklist-check) queries the major DNS-based blacklists (DNSBLs) and real-time block lists (RBLs) to see if your IP appears on any of them. You can also use the command line with a tool like `dig` to query individual lists directly. For example, to check the Spamhaus block list, you reverse your IP octets and query their DNS zone.
+Start with a **blacklist check tool**. [MXToolbox](https://mxtoolbox.com/blacklists.aspx) queries the major DNS-based blacklists (DNSBLs) and real-time block lists (RBLs) to see if your IP appears on any of them. Our [IP blacklist check guide](/blog/ip-address-blacklist-check) explains how these checks work. You can also use the command line with a tool like `dig` to query individual lists directly. For example, to check the Spamhaus block list, you reverse your IP octets and query their DNS zone.
 
 If multiple blacklists show your IP, the problem is broad. If only one niche list shows a hit, the impact is limited to networks that subscribe to that specific list. Either way, you now know where you stand.
 
-You can also verify your current IP address and its associated reputation data through our [IP lookup tool](/ip-lookup). This gives you a baseline before you start the cleanup.
+You can also verify your current IP address, its ISP and its network through our [IP lookup tool](/ip-lookup). It does not show blacklists or reputation, but it confirms which address you need to check.
 
 ## The Major Blacklists You Should Know
 
