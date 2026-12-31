@@ -41,7 +41,8 @@ export function useIPData() {
         const [geoData, dnsData, securityData] = await Promise.all([
           apiFetch<GeoResponse>(API_CONFIG.endpoints.geo(displayIP)),
           apiFetch<DNSResponse>(API_CONFIG.endpoints.dns(displayIP)),
-          apiFetch<SecurityResponse>(API_CONFIG.endpoints.security(displayIP)),
+          // A security outage must not hide the IP: its signals become unknown instead
+          apiFetch<SecurityResponse>(API_CONFIG.endpoints.security(displayIP)).catch(() => null),
         ]);
 
         if (!isMounted) return;
@@ -67,11 +68,11 @@ export function useIPData() {
           hostname: dnsData.hostname,
           ptrRecords: dnsData.ptrRecords,
           
-          // Security
-          isVPN: securityData.isVPN,
-          isProxy: securityData.isProxy,
-          isTor: securityData.isTor,
-          isHosting: securityData.isHosting,
+          // Security (null = not checked, never false)
+          isVPN: securityData?.isVPN ?? null,
+          isProxy: securityData?.isProxy ?? null,
+          isTor: securityData?.isTor ?? null,
+          isHosting: securityData?.isHosting ?? null,
         };
 
         setData(combinedData);
@@ -102,8 +103,5 @@ export function useIPData() {
     error,
     // Helper computed values
     locationString: data ? `${data.city}, ${data.country}` : null,
-    hasSecurityConcerns: data 
-      ? data.isVPN || data.isProxy || data.isTor || data.isHosting
-      : false,
   };
 }

@@ -26,10 +26,10 @@ export interface DNSResponse {
 
 export interface SecurityResponse {
   ip: string;
-  isVPN: boolean;
-  isProxy: boolean;
-  isTor: boolean;
-  isHosting: boolean;
+  isVPN: boolean | null;
+  isProxy: boolean | null;
+  isTor: boolean | null;
+  isHosting: boolean | null;
   asn?: string;
   org?: string;
 }
@@ -98,6 +98,9 @@ export const validateDNSResponse = (data: unknown): data is DNSResponse => {
   );
 };
 
+// A signal is null when the API could not check it
+const isSignal = (value: unknown): value is boolean | null => value === null || typeof value === 'boolean';
+
 // Validate Security Response
 export const validateSecurityResponse = (data: unknown): data is SecurityResponse => {
   if (typeof data !== 'object' || data === null) return false;
@@ -106,10 +109,10 @@ export const validateSecurityResponse = (data: unknown): data is SecurityRespons
   return (
     typeof response.ip === 'string' &&
     isValidIP(response.ip) &&
-    typeof response.isVPN === 'boolean' &&
-    typeof response.isProxy === 'boolean' &&
-    typeof response.isTor === 'boolean' &&
-    typeof response.isHosting === 'boolean' &&
+    isSignal(response.isVPN) &&
+    isSignal(response.isProxy) &&
+    isSignal(response.isTor) &&
+    isSignal(response.isHosting) &&
     (response.asn === undefined || typeof response.asn === 'string') &&
     (response.org === undefined || typeof response.org === 'string')
   );
