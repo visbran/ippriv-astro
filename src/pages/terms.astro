@@ -22,15 +22,15 @@ import LegalPage from '../components/LegalPage.astro';
     <section id="agreement">
       <h2>1. Agreement</h2>
       <p>
-        These terms govern your use of www.ippriv.com and api.ippriv.com, operated by LMF Solutions (see the
-        <a href="/legal">Legal Notice</a>). By using the site, the IP lookup tool or the API, you accept them.
+        These terms govern your use of www.ippriv.com and api.ippriv.com, operated by LMF Solutions (see
+        the <a href="/legal">Legal Notice</a>). By using the site, the IP lookup tool or the API, you accept them.
       </p>
     </section>
 
     <section id="the-service">
       <h2>2. The service</h2>
       <p>
-        IPPriv provides free IP lookup, geolocation, reverse DNS and VPN, proxy and Tor detection, through the
+        IPPriv provides free IP lookup, geolocation, reverse DNS, and Tor and hosting signals, through the
         website and a public API. No account is needed. We may change, suspend or stop any part of the service at
         any time.
       </p>
@@ -58,8 +58,8 @@ import LegalPage from '../components/LegalPage.astro';
       <h2>4. Accuracy of results</h2>
       <p>
         IP data comes from third-party sources and is an estimate. Location is often accurate at country level and
-        much less precise at city level, and VPN or proxy detection can produce false positives or negatives. VPN and Tor
-        flags are based on words in the network name. Do not rely on results alone for decisions that affect people's rights.
+        much less precise at city level. Location and network data is updated monthly, so it can be out of date. The Tor and
+        hosting signals can miss an address, and we do not check for VPNs or proxies. Do not rely on results alone for decisions that affect people's rights.
       </p>
     </section>
 
@@ -68,6 +68,12 @@ import LegalPage from '../components/LegalPage.astro';
       <p>
         The site's content, design and code belong to LMF Solutions or its licensors. API responses may be used in
         your own projects in line with these terms.
+      </p>
+      <p>
+        Location and network data is <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>,
+        and time zones are based on <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. Both are
+        licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>,
+        which applies to that data. If you show it to others, keep this credit.
       </p>
     </section>
 

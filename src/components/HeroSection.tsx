@@ -1,30 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Copy, Check, ShieldCheck, ShieldAlert, ShieldQuestionMark, ArrowRight, RotateCw } from 'lucide-react';
+import { Copy, Check, ArrowRight, RotateCw } from 'lucide-react';
 import { useState } from 'react';
+import DataAttribution from './DataAttribution';
 import LocationMap from './LocationMap';
+import SecurityVerdict from './SecurityVerdict';
 import { useIPData } from '@/hooks/useIPData';
-import type { IPData } from '@/types/api';
 
 const ease = [0.16, 1, 0.3, 1] as const;
-
-function signalsWith(data: IPData, value: true | null) {
-  return [
-    data.isVPN === value && 'VPN',
-    data.isProxy === value && 'Proxy',
-    data.isTor === value && 'Tor',
-    data.isHosting === value && 'Hosting',
-  ].filter(Boolean) as string[];
-}
-
-function securityMessage(flags: string[], unchecked: string[]) {
-  const notChecked = unchecked.length ? ` Not checked: ${unchecked.join(', ')}.` : '';
-  if (flags.length) {
-    return `Detected: ${flags.join(', ')}. Sites see this IP as a shared or masked connection.${notChecked}`;
-  }
-  if (unchecked.length === 4) return `Security data unavailable.${notChecked}`;
-  if (unchecked.length) return `Security data incomplete.${notChecked}`;
-  return 'No VPN, proxy or Tor detected. Sites see this as a direct connection.';
-}
 
 const ReadoutSkeleton = () => (
   <div className="animate-pulse" aria-hidden="true">
@@ -42,7 +24,7 @@ const ReadoutSkeleton = () => (
 
 const HeroSection = () => {
   const [copied, setCopied] = useState(false);
-  const { data, isLoading, error, locationString } = useIPData();
+  const { data, isLoading, error } = useIPData();
   const reduce = useReducedMotion();
 
   // Always animate to the visible state: SSR renders the initial style,
@@ -54,15 +36,15 @@ const HeroSection = () => {
   });
 
   const handleCopy = () => {
-    if (!data?.ipv4) return;
-    navigator.clipboard.writeText(data.ipv4);
+    if (!data) return;
+    navigator.clipboard.writeText(data.ip);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const flags = data ? signalsWith(data, true) : [];
-  const unchecked = data ? signalsWith(data, null) : [];
-  const isLongIP = data?.ipv4.includes(':');
+  const geo = data?.geo.data;
+  const location = geo ? [geo.city, geo.country].filter(Boolean).join(', ') : null;
+  const isLongIP = data?.ip.includes(':');
 
   return (
     <section className="pt-28 pb-12 md:pt-36 md:pb-16">
@@ -80,7 +62,7 @@ const HeroSection = () => {
             <p
               className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-[46ch]"
             >
-              Your public IP, location, ISP and VPN status, detected the moment this page loads. No account, no ads.
+              Your public IP, location and network, detected the moment this page loads. No account, no ads.
             </p>
 
             <div className="mt-9 flex flex-col sm:flex-row gap-3">
@@ -144,57 +126,50 @@ const HeroSection = () => {
                         isLongIP ? 'text-lg sm:text-xl' : 'text-3xl sm:text-4xl'
                       }`}
                     >
-                      {data.ipv4}
+                      {data.ip}
                     </p>
 
-                    <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
-                      <div>
-                        <dt className="text-muted-foreground">Location</dt>
-                        <dd className="mt-0.5 text-foreground">{locationString}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-muted-foreground">ISP</dt>
-                        <dd className="mt-0.5 text-foreground truncate" title={data.isp}>{data.isp || 'Unknown'}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-muted-foreground">Timezone</dt>
-                        <dd className="mt-0.5 font-mono text-[13px] text-foreground">{data.timezone}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-muted-foreground">Coordinates</dt>
-                        <dd className="mt-0.5 font-mono text-[13px] text-foreground">
-                          {data.lat.toFixed(2)}, {data.lon.toFixed(2)}
-                        </dd>
-                      </div>
-                    </dl>
+                    {geo ? (
+                      <dl className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                        <div>
+                          <dt className="text-muted-foreground">Location</dt>
+                          <dd className="mt-0.5 text-foreground">{location || 'Unknown'}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">ISP or network</dt>
+                          <dd className="mt-0.5 text-foreground truncate" title={geo.isp ?? undefined}>{geo.isp || 'Unknown'}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">Timezone</dt>
+                          <dd className="mt-0.5 font-mono text-[13px] text-foreground">{geo.timezone || 'Unknown'}</dd>
+                        </div>
+                        <div>
+                          <dt className="text-muted-foreground">Coordinates</dt>
+                          <dd className="mt-0.5 font-mono text-[13px] text-foreground">
+                            {geo.lat.toFixed(2)}, {geo.lon.toFixed(2)}
+                          </dd>
+                        </div>
+                      </dl>
+                    ) : (
+                      <p className="mt-6 text-sm text-muted-foreground">
+                        {data.geo.errorStatus === 404
+                          ? 'This address is not in our location database.'
+                          : 'Location data is temporarily unavailable. Try again later.'}
+                      </p>
+                    )}
 
-                    <div
-                      className={`mt-6 flex items-start gap-2.5 rounded-md px-3 py-2.5 text-sm ${
-                        flags.length
-                          ? 'bg-destructive/10 text-destructive'
-                          : unchecked.length
-                            ? 'bg-secondary text-foreground'
-                            : 'bg-accent text-accent-foreground'
-                      }`}
-                    >
-                      {flags.length ? (
-                        <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-                      ) : unchecked.length ? (
-                        <ShieldQuestionMark className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                      ) : (
-                        <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-                      )}
-                      <span>{securityMessage(flags, unchecked)}</span>
+
+                    <div className="mt-6">
+                      <SecurityVerdict security={data.security} />
                     </div>
+                    <DataAttribution className="mt-4" />
                   </>
                 )}
               </div>
             </div>
 
             <div className="h-40 sm:h-44 border-t border-border bg-muted">
-              {data && !isLoading && (
-                <LocationMap lat={data.lat} lng={data.lon} location={locationString || undefined} embedded />
-              )}
+              {geo && !isLoading && <LocationMap lat={geo.lat} lng={geo.lon} location={location || undefined} embedded />}
             </div>
           </motion.div>
         </div>

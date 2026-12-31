@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Download, Link2, Check } from 'lucide-react';
+import { ATTRIBUTION } from './DataAttribution';
 import type { GeoResponse, DNSResponse, SecurityResponse, SecuritySignal } from '@/types/api';
+
+// The API never says false for hosting: a small provider can be missing from its list
+export const HOSTING_UNKNOWN = 'Not on our list';
 
 interface ExportActionsProps {
   ip: string;
@@ -19,6 +23,7 @@ export default function ExportActions({ ip, geo, dns, security }: ExportActionsP
       geolocation: geo,
       dns,
       security,
+      attribution: ATTRIBUTION,
       timestamp: new Date().toISOString(),
     };
 
@@ -37,7 +42,7 @@ export default function ExportActions({ ip, geo, dns, security }: ExportActionsP
   const cell = (value: unknown) => `"${String(value ?? 'N/A').replace(/"/g, '""')}"`;
   const row = (...values: unknown[]) => values.map(cell).join(',') + '\n';
 
-  const signal = (value: SecuritySignal) => value ?? 'Not checked';
+  const signal = (value: SecuritySignal, unknown = 'Not checked') => value ?? unknown;
 
   // Export CSV
   const exportCSV = () => {
@@ -45,12 +50,13 @@ export default function ExportActions({ ip, geo, dns, security }: ExportActionsP
 
     // Header
     csv += `IPPriv Lookup Results\n`;
-    csv += `Generated: ${new Date().toLocaleString()}\n\n`;
+    csv += `Generated: ${new Date().toLocaleString()}\n`;
+    csv += `${ATTRIBUTION}\n\n`;
 
     // Geolocation Section
     csv += `GEOLOCATION\n`;
     if (geo) {
-      csv += `IP,Country,Country Code,Region,City,Latitude,Longitude,Timezone,ISP\n`;
+      csv += `IP,Country,Country Code,Region,City,Latitude,Longitude,Timezone,ISP or network\n`;
       csv += row(ip, geo.country, geo.countryCode, geo.region, geo.city, geo.lat, geo.lon, geo.timezone, geo.isp);
     } else {
       csv += `No geolocation data available\n`;
@@ -75,7 +81,7 @@ export default function ExportActions({ ip, geo, dns, security }: ExportActionsP
         signal(security.isVPN),
         signal(security.isProxy),
         signal(security.isTor),
-        signal(security.isHosting),
+        signal(security.isHosting, HOSTING_UNKNOWN),
         security.asn,
         security.org
       );

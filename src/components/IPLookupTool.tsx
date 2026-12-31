@@ -1,16 +1,18 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Search, Loader2, Copy, Check, ShieldCheck, ShieldAlert, ShieldQuestionMark, Server, RotateCw } from 'lucide-react';
+import { Search, Loader2, Copy, Check, RotateCw } from 'lucide-react';
+import DataAttribution from './DataAttribution';
+import ExportActions, { HOSTING_UNKNOWN } from './ExportActions';
 import LocationMap from './LocationMap';
-import ExportActions from './ExportActions';
-import { API_CONFIG, apiFetch } from '@/config/api';
+import SecurityVerdict from './SecurityVerdict';
+import { API_CONFIG, apiFetch, tryFetch, type Outcome } from '@/config/api';
 import type { IPResponse, GeoResponse, DNSResponse, SecurityResponse, SecuritySignal } from '@/types/api';
 
 interface LookupResult {
   ip: string;
   isOwnIP: boolean;
-  geo: GeoResponse | null;
+  geo: Outcome<GeoResponse>;
   dns: DNSResponse | null;
-  security: SecurityResponse | null;
+  security: Outcome<SecurityResponse>;
 }
 
 function isValidIP(value: string): boolean {
@@ -43,84 +45,14 @@ const Row = ({ label, children, mono = false }: { label: string; children: React
   </div>
 );
 
-const Signal = ({ label, detected }: { label: string; detected: SecuritySignal }) => (
+const Signal = ({ label, value, unknown = 'Not checked' }: { label: string; value?: SecuritySignal; unknown?: string }) => (
   <li className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2.5">
     <span className="text-sm text-foreground">{label}</span>
-    <span className={`text-xs font-medium ${detected ? 'text-destructive' : 'text-muted-foreground'}`}>
-      {detected === null ? 'Not checked' : detected ? 'Detected' : 'Not detected'}
+    <span className={`text-xs font-medium ${value ? 'text-foreground' : 'text-muted-foreground'}`}>
+      {value == null ? unknown : value ? 'Detected' : 'Not detected'}
     </span>
   </li>
 );
-
-function Verdict({ security }: { security: LookupResult['security'] }) {
-  if (!security) {
-    return (
-      <div className="flex items-start gap-2.5 rounded-md bg-secondary px-3.5 py-3 text-sm text-foreground">
-        <ShieldQuestionMark className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span>Security data unavailable. VPN, proxy, Tor and hosting were not checked.</span>
-      </div>
-    );
-  }
-
-  const unchecked = [
-    security.isVPN == null && 'VPN',
-    security.isProxy == null && 'proxy',
-    security.isTor == null && 'Tor',
-    security.isHosting == null && 'hosting',
-  ].filter(Boolean) as string[];
-  const notChecked = unchecked.length ? ` Not checked: ${unchecked.join(', ')}.` : '';
-
-  // Datacenter ranges are often also tagged as proxies (public resolvers, cloud hosts): treat
-  // proxy + hosting as a hosting verdict unless VPN or Tor is also detected.
-  const proxyIsHosting = security.isProxy && security.isHosting;
-  const masked = [
-    security.isVPN && 'VPN',
-    security.isProxy && !proxyIsHosting && 'proxy',
-    security.isTor && 'Tor exit node',
-  ].filter(Boolean) as string[];
-
-  if (masked.length) {
-    return (
-      <div className="flex items-start gap-2.5 rounded-md bg-destructive/10 px-3.5 py-3 text-sm text-destructive">
-        <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-        <span>
-          Flagged as {masked.join(', ')}. The real user behind this IP is likely somewhere else.
-          {security.isHosting && ' It also belongs to a hosting or datacenter network.'}
-          {notChecked}
-        </span>
-      </div>
-    );
-  }
-  if (security.isHosting) {
-    return (
-      <div className="flex items-start gap-2.5 rounded-md bg-secondary px-3.5 py-3 text-sm text-foreground">
-        <Server className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span>
-          Hosting or datacenter network. Typical for servers, cloud services and public resolvers, and for many VPNs.
-          {proxyIsHosting && ' Also flagged as a proxy, which is common for datacenter addresses.'}
-          {notChecked}
-        </span>
-      </div>
-    );
-  }
-  if (notChecked) {
-    return (
-      <div className="flex items-start gap-2.5 rounded-md bg-secondary px-3.5 py-3 text-sm text-foreground">
-        <ShieldQuestionMark className="w-4 h-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span>
-          {unchecked.length === 4 ? 'Security data unavailable.' : 'Security data incomplete.'}
-          {notChecked}
-        </span>
-      </div>
-    );
-  }
-  return (
-    <div className="flex items-start gap-2.5 rounded-md bg-accent px-3.5 py-3 text-sm text-accent-foreground">
-      <ShieldCheck className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-      <span>No VPN, proxy, Tor or hosting signal detected.</span>
-    </div>
-  );
-}
 
 const ResultSkeleton = () => (
   <div className="rounded-lg border border-border bg-card p-6 sm:p-8 animate-pulse" aria-hidden="true">
@@ -150,18 +82,22 @@ export default function IPLookupTool() {
     setError(null);
 
     const [geo, dns, security] = await Promise.all([
-      apiFetch<GeoResponse>(API_CONFIG.endpoints.geo(ip)).catch(() => null),
-      apiFetch<DNSResponse>(API_CONFIG.endpoints.dns(ip)).catch(() => null),
-      apiFetch<SecurityResponse>(API_CONFIG.endpoints.security(ip)).catch(() => null),
+      tryFetch<GeoResponse>(API_CONFIG.endpoints.geo(ip)),
+      tryFetch<DNSResponse>(API_CONFIG.endpoints.dns(ip)),
+      tryFetch<SecurityResponse>(API_CONFIG.endpoints.security(ip)),
     ]);
+    const answeredWith = (status: number) => geo.errorStatus === status || security.errorStatus === status;
 
-    if (!geo && !dns && !security) {
+    if (answeredWith(400)) {
+      setResult(null);
+      setError(`${ip} is a private or reserved address, so there is nothing to look up. Enter a public IP address.`);
+    } else if (!geo.data && !dns.data && !security.data && !answeredWith(404)) {
       setResult(null);
       setError(
         'The lookup failed. The API may be rate limited (100 requests per hour) or unreachable. Try again in a moment.'
       );
     } else {
-      setResult({ ip, isOwnIP, geo, dns, security });
+      setResult({ ip, isOwnIP, geo, dns: dns.data, security });
       if (!isOwnIP) setIpParam(ip);
     }
     setIsLoading(false);
@@ -222,7 +158,8 @@ export default function IPLookupTool() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const geo = result?.geo;
+  const geo = result?.geo.data;
+  const security = result?.security.data;
   const location = geo ? [geo.city, geo.region, geo.country].filter(Boolean).join(', ') : null;
 
   return (
@@ -230,7 +167,7 @@ export default function IPLookupTool() {
       <header className="max-w-2xl">
         <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">IP Address Lookup</h1>
         <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-          Geolocation, ISP, reverse DNS and VPN or proxy status for any IPv4 or IPv6 address.
+          Location, network, reverse DNS, and Tor or hosting signals for any public IPv4 or IPv6 address.
         </p>
       </header>
 
@@ -313,12 +250,12 @@ export default function IPLookupTool() {
                     {copied ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'Copied' : 'Copy IP'}
                   </button>
-                  <ExportActions ip={result.ip} geo={result.geo} dns={result.dns} security={result.security} />
+                  <ExportActions ip={result.ip} geo={result.geo.data} dns={result.dns} security={result.security.data} />
                 </div>
               </div>
 
               <div className="mt-6">
-                <Verdict security={result.security} />
+                <SecurityVerdict security={result.security} />
               </div>
             </div>
 
@@ -329,33 +266,38 @@ export default function IPLookupTool() {
                   {geo ? (
                     <>
                       <Row label="Location">
-                        {location}
+                        {location || 'Unknown'}
                         {geo.countryCode && <span className="text-muted-foreground"> ({geo.countryCode})</span>}
                       </Row>
                       <Row label="Coordinates" mono>
                         {geo.lat.toFixed(4)}, {geo.lon.toFixed(4)}
                       </Row>
-                      <Row label="Timezone" mono>{geo.timezone}</Row>
-                      <Row label="ISP">{geo.isp || 'Unknown'}</Row>
+                      <Row label="Timezone" mono>{geo.timezone || 'Unknown'}</Row>
+                      <Row label="ISP or network">{geo.isp || 'Unknown'}</Row>
                     </>
                   ) : (
-                    <Row label="Location">Geolocation unavailable for this IP</Row>
+                    <Row label="Location">
+                      {result.geo.errorStatus === 404
+                        ? 'This address is not in our location database'
+                        : 'Location data is temporarily unavailable'}
+                    </Row>
                   )}
-                  {result.security?.asn && <Row label="ASN" mono>{result.security.asn}</Row>}
-                  {result.security?.org && <Row label="Organization">{result.security.org}</Row>}
-                  <Row label="Hostname" mono>{result.dns?.hostname || 'No PTR record'}</Row>
+                  {security?.asn && <Row label="ASN" mono>{security.asn}</Row>}
+                  {security?.org && security.org !== geo?.isp && <Row label="Organization">{security.org}</Row>}
+                  <Row label="Hostname" mono>{result.dns ? result.dns.hostname || 'No PTR record' : 'Unavailable'}</Row>
                   {result.dns?.ptrRecords && result.dns.ptrRecords.length > 1 && (
                     <Row label="PTR records" mono>{result.dns.ptrRecords.join(', ')}</Row>
                   )}
                 </dl>
 
                 <h3 className="mt-8 text-sm font-medium text-foreground mb-3">Privacy signals</h3>
-                <ul className="grid grid-cols-2 gap-2">
-                  <Signal label="VPN" detected={result.security?.isVPN ?? null} />
-                  <Signal label="Proxy" detected={result.security?.isProxy ?? null} />
-                  <Signal label="Tor" detected={result.security?.isTor ?? null} />
-                  <Signal label="Hosting" detected={result.security?.isHosting ?? null} />
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  <Signal label="VPN" value={security?.isVPN} />
+                  <Signal label="Proxy" value={security?.isProxy} />
+                  <Signal label="Tor" value={security?.isTor} />
+                  <Signal label="Hosting" value={security?.isHosting} unknown={security ? HOSTING_UNKNOWN : undefined} />
                 </ul>
+                <DataAttribution className="mt-6" />
               </div>
 
               <div className="relative min-h-[280px] border-t border-border bg-muted lg:border-t-0">

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Code, Lock, MapPin } from 'lucide-react';
+import { ATTRIBUTION } from './DataAttribution';
 
 // Same request and response as the /api/geo example on /api-docs.
 const sampleRequest = 'curl https://api.ippriv.com/api/geo/8.8.8.8';
@@ -7,12 +8,13 @@ const sampleResponse = `{
   "ip": "8.8.8.8",
   "country": "United States",
   "countryCode": "US",
-  "region": "Virginia",
-  "city": "Ashburn",
-  "lat": 39.03,
-  "lon": -77.5,
-  "timezone": "America/New_York",
-  "isp": "Google LLC"
+  "region": "California",
+  "city": "Mountain View",
+  "lat": 37.422,
+  "lon": -122.085,
+  "timezone": "America/Los_Angeles",
+  "isp": "Google LLC",
+  "attribution": "${ATTRIBUTION}"
 }`;
 
 const lookupFields = [
@@ -21,11 +23,10 @@ const lookupFields = [
   'City',
   'Coordinates',
   'Timezone',
-  'ISP',
-  'Hostname',
-  'VPN',
-  'Proxy',
-  'Tor',
+  'ISP or network',
+  'ASN',
+  'Hostname (IPv4)',
+  'Tor (IPv4)',
   'Hosting',
 ];
 
@@ -48,7 +49,7 @@ const FeaturesSection = () => {
             Everything You Need for IP Lookup
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            One lookup returns location, network and privacy signals. The same data is open through a free API.
+            One lookup returns location, network, and Tor and hosting signals. The same data is open through a free API.
           </p>
         </div>
 
@@ -82,7 +83,7 @@ const FeaturesSection = () => {
             <Lock className="w-5 h-5" aria-hidden="true" />
             <h3 className="mt-4 text-xl font-semibold tracking-tight">Privacy First</h3>
             <p className="mt-2 leading-relaxed opacity-90">
-              No account, no ads, no tracking cookies. API request logs are deleted after 30 days.
+              No account, no ads, no tracking cookies. We do not store API request logs.
             </p>
             <a href="/privacy" className="mt-4 inline-block text-sm font-medium underline underline-offset-4">
               Read the privacy policy
@@ -96,7 +97,7 @@ const FeaturesSection = () => {
           >
             <MapPin className="w-5 h-5 text-primary" aria-hidden="true" />
             <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground">Instant IP Lookup</h3>
-            <p className="mt-2 text-muted-foreground leading-relaxed">IPv4 and IPv6. Every lookup returns:</p>
+            <p className="mt-2 text-muted-foreground leading-relaxed">IPv4 and IPv6. What a lookup can return:</p>
             <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Fields returned by a lookup">
               {lookupFields.map((field) => (
                 <li

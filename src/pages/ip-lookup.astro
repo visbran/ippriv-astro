@@ -8,7 +8,7 @@ import FAQSection from '../components/FAQSection.astro';
 const ipLookupFAQs = [
   {
     question: "How do I look up an IP address?",
-    answer: "Enter any IPv4 or IPv6 address in the search field and click Look up. IPPriv will instantly return the geolocation, ISP and security status for that IP, plus the DNS hostname for IPv4 addresses.",
+    answer: "Enter any public IPv4 or IPv6 address in the search field and click Look up. IPPriv returns the location, the network, and a hosting signal for that IP, plus the Tor check and the DNS hostname for IPv4 addresses.",
   },
   {
     question: "How accurate is IP geolocation?",
@@ -19,12 +19,12 @@ const ipLookupFAQs = [
     answer: "A reverse DNS lookup queries the PTR record of an IP address to find the hostname associated with it. This helps identify the owner or purpose of an IP: for example, a datacenter, ISP, or corporate network.",
   },
   {
-    question: "What does it mean if an IP is flagged as a VPN?",
-    answer: "It means the name of the network suggests a VPN or a similar service. IPPriv sets the VPN flag from words in the network name. The separate proxy flag relies on a signal from ip-api.com. Results can be wrong in both directions.",
+    question: "Can IPPriv tell me if an IP address is a VPN or a proxy?",
+    answer: "No. IPPriv does not check for VPNs or proxies. If an address belongs to a known hosting network, the result says so. Many VPNs use these networks, but so do servers and cloud services, so treat it as a hint, not proof.",
   },
   {
     question: "Can I look up my own IP address?",
-    answer: "Yes. When you open the IP Lookup tool, IPPriv automatically detects your current public IP address and shows its location, ISP and VPN or proxy status.",
+    answer: "Yes. When you open the IP Lookup tool, IPPriv automatically detects your current public IP address and shows its location and network.",
   },
   {
     question: "What is the difference between IPv4 and IPv6?",
@@ -35,8 +35,8 @@ const ipLookupFAQs = [
 
 <Layout
   title="IP Lookup: Free IP Address Information Tool | IPPriv"
-  description="Free IP lookup tool. Enter any IP address for instant geolocation, ISP, DNS records, and VPN/proxy detection. No account required."
-  keywords="ip lookup, ip address, ip, ip address information, ip address lookup, free ip lookup, ip geolocation, DNS lookup, VPN detection, proxy check"
+  description="Free IP lookup tool. Enter any IP address for instant geolocation, ISP or network, ASN, and reverse DNS. No account required."
+  keywords="ip lookup, ip address, ip, ip address information, ip address lookup, free ip lookup, ip geolocation, DNS lookup, ASN lookup"
 >
   <FAQSchema faqs={ipLookupFAQs} />
   <BreadcrumbSchema items={[
@@ -65,16 +65,16 @@ const ipLookupFAQs = [
           <p>A single IP lookup can return a wide range of information about an IP address:</p>
           <ul>
             <li><strong>Geolocation</strong>: country, region, city, latitude and longitude</li>
-            <li><strong>Network information</strong>: ISP, organization, ASN and timezone</li>
+            <li><strong>Network information</strong>: ISP or network name, ASN and timezone</li>
             <li><strong>DNS records</strong>: hostname and PTR records via reverse DNS lookup (IPv4 only)</li>
-            <li><strong>Privacy signals</strong>: VPN, proxy, Tor exit node, or hosting/datacenter detection</li>
+            <li><strong>Privacy signals</strong>: known Tor exit node (IPv4 only) and known hosting or datacenter network. VPN and proxy use is not checked</li>
           </ul>
         </section>
         <section>
           <h2>Why Use a Free IP Lookup Tool?</h2>
           <p>
             IP address information is essential for developers debugging network issues, security analysts
-            investigating suspicious traffic, and businesses verifying user locations. IPPriv provides real-time IP
+            investigating suspicious traffic, and businesses verifying user locations. IPPriv provides IP
             lookup data through a clean interface and a <a href="/api-docs">free API</a>: no API key, no account,
             and 100 requests per hour per IP.
           </p>

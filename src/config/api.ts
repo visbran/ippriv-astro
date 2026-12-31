@@ -61,6 +61,14 @@ export class ValidationError extends Error {
   }
 }
 
+/** The API answered with an error status: 400 for an address it refuses, 404 for one it does not know. */
+export class ApiError extends Error {
+  constructor(public status: number) {
+    super(`API Error: ${status}`);
+    this.name = 'ApiError';
+  }
+}
+
 /**
  * Fetch wrapper with error handling and validation
  */
@@ -91,7 +99,7 @@ export async function apiFetch<T>(
     clearTimeout(timeoutId);
     
     if (!response.ok) {
-      throw new Error(`API Error: ${response.status} ${response.statusText}`);
+      throw new ApiError(response.status);
     }
     
     const data = await response.json();
@@ -108,6 +116,21 @@ export async function apiFetch<T>(
     }
     console.error(`Failed to fetch ${url}:`, error);
     throw error;
+  }
+}
+
+export interface Outcome<T> {
+  data: T | null;
+  /** HTTP status of the error, when the API gave one */
+  errorStatus?: number;
+}
+
+/** Like apiFetch, for data the page can do without: never throws. */
+export async function tryFetch<T>(endpoint: string): Promise<Outcome<T>> {
+  try {
+    return { data: await apiFetch<T>(endpoint) };
+  } catch (error) {
+    return { data: null, errorStatus: error instanceof ApiError ? error.status : undefined };
   }
 }
 
