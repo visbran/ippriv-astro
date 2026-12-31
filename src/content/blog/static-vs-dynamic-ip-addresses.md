@@ -17,7 +17,7 @@ The alternative (a dynamic IP address) changes automatically, typically on a sch
 
 ## How Dynamic IP Addresses Work
 
-Most residential internet connections are assigned dynamic IP addresses. When your router connects to your ISP, it receives an IP address from a pool of available addresses. This process is managed by a protocol called **DHCP** (Dynamic Host Configuration Protocol). Your ISP's DHCP server maintains a pool of IP addresses and leases one to your connection for a set period: commonly 24 hours, though this varies by provider.
+Most home connections get a dynamic [residential IP address](/blog/what-is-a-residential-ip-address). When your router connects to your ISP, it receives an IP address from a pool of available addresses. This process is managed by a protocol called **DHCP** (Dynamic Host Configuration Protocol). Your ISP's DHCP server maintains a pool of IP addresses and leases one to your connection for a set period: commonly 24 hours, though this varies by provider.
 
 When the lease expires, your router requests a renewal. In most cases, it receives the same IP address again. However, if the address has been reassigned to another customer (due to high demand in your area, for example) your router receives a different address from the pool.
 

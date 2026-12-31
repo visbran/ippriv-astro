@@ -11,7 +11,7 @@ draft: false
 
 ## What is a Datacenter IP Address?
 
-Not all IP addresses are created equal. When you connect to the internet from your home, your Internet Service Provider (ISP) assigns you a residential IP address: one tied to a real household location. But when traffic comes from a cloud server, a VPS (Virtual Private Server), or a hosting provider, it carries a datacenter IP address instead.
+Not all IP addresses are created equal. When you connect to the internet from your home, your Internet Service Provider (ISP) assigns you a [residential IP address](/blog/what-is-a-residential-ip-address): one tied to a real household location. But when traffic comes from a cloud server, a VPS (Virtual Private Server), or a hosting provider, it carries a datacenter IP address instead.
 
 A datacenter IP address is any IP address that originates from a commercial datacenter, cloud provider, or hosting company rather than a residential or business ISP. These IP addresses are assigned in large blocks to companies like Amazon Web Services, Google Cloud, DigitalOcean, Linode, and hundreds of other hosting providers. Any server running on their infrastructure will have a datacenter IP address.
 
