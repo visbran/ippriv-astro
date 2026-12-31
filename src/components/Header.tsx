@@ -56,7 +56,7 @@ const Header = ({ currentPath = '' }: HeaderProps) => {
             </button>
             <a
               href="/ip-lookup"
-              className="hidden sm:inline-flex items-center px-3.5 py-2 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/90 active:translate-y-px transition-colors"
+              className="hidden sm:inline-flex items-center px-3.5 py-2 text-sm font-medium rounded-md bg-primary text-primary-foreground hover:bg-primary/95 active:translate-y-px transition-colors"
             >
               Try IP Lookup
             </a>

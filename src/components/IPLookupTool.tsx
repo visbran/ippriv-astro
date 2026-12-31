@@ -231,9 +231,9 @@ export default function IPLookupTool() {
           <button
             type="submit"
             disabled={isLoading}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:bg-primary/90 active:translate-y-px disabled:opacity-60 transition-colors"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:bg-primary/95 active:translate-y-px disabled:opacity-60 transition-colors"
           >
-            {isLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {isLoading && <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />}
             Look up
           </button>
         </div>
