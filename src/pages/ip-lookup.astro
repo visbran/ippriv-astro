@@ -8,7 +8,7 @@ import FAQSection from '../components/FAQSection.astro';
 const ipLookupFAQs = [
   {
     question: "How do I look up an IP address?",
-    answer: "Enter any IPv4 or IPv6 address in the search field and click Look up. IPPriv will instantly return the geolocation, ISP, DNS hostname, and security status for that IP.",
+    answer: "Enter any IPv4 or IPv6 address in the search field and click Look up. IPPriv will instantly return the geolocation, ISP and security status for that IP, plus the DNS hostname for IPv4 addresses.",
   },
   {
     question: "How accurate is IP geolocation?",
@@ -66,7 +66,7 @@ const ipLookupFAQs = [
           <ul>
             <li><strong>Geolocation</strong>: country, region, city, latitude and longitude</li>
             <li><strong>Network information</strong>: ISP, organization, ASN and timezone</li>
-            <li><strong>DNS records</strong>: hostname and PTR records via reverse DNS lookup</li>
+            <li><strong>DNS records</strong>: hostname and PTR records via reverse DNS lookup (IPv4 only)</li>
             <li><strong>Privacy signals</strong>: VPN, proxy, Tor exit node, or hosting/datacenter detection</li>
           </ul>
         </section>

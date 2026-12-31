@@ -76,9 +76,9 @@ Checking individual blacklists manually is inefficient. Use aggregate checkers t
 **Example: Using MXToolbox via API**
 
 ```bash
-# Check blacklist status via MXToolbox API
-curl -s "https://api.mxtoolbox.com/api/v1/Blacklist/https://api.mxtoolbox.com/api/v1/Blacklist?hostname=YOUR_IP&format=json" \
-  -H "Authorization: Bearer YOUR_API_KEY"
+# Check blacklist status via MXToolbox API (blacklist lookups need a paid plan)
+curl -s "https://api.mxtoolbox.com/api/v1/Lookup/blacklist?argument=YOUR_IP" \
+  -H "Authorization: YOUR_API_KEY"
 ```
 
 ### Step 3: Check Individual Major Blacklists Manually
