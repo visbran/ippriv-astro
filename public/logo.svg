@@ -1,32 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-  <!-- Background Circle -->
-  <circle cx="100" cy="100" r="95" fill="#0066FF" />
-  
-  <!-- IP Icon - Network Node -->
-  <g fill="white">
-    <!-- Central Node -->
-    <circle cx="100" cy="100" r="16" />
-    
-    <!-- Top Node -->
-    <circle cx="100" cy="50" r="10" />
-    <line x1="100" y1="60" x2="100" y2="84" stroke="white" stroke-width="6" stroke-linecap="round" />
-    
-    <!-- Right Node -->
-    <circle cx="140" cy="100" r="10" />
-    <line x1="116" y1="100" x2="130" y2="100" stroke="white" stroke-width="6" stroke-linecap="round" />
-    
-    <!-- Bottom Node -->
-    <circle cx="100" cy="150" r="10" />
-    <line x1="100" y1="116" x2="100" y2="140" stroke="white" stroke-width="6" stroke-linecap="round" />
-    
-    <!-- Left Node -->
-    <circle cx="60" cy="100" r="10" />
-    <line x1="70" y1="100" x2="84" y2="100" stroke="white" stroke-width="6" stroke-linecap="round" />
-  </g>
-  
-  <!-- Privacy Shield Overlay -->
-  <g opacity="0.3">
-    <path d="M 130 70 L 100 60 L 70 70 L 70 90 Q 70 120 100 140 Q 130 120 130 90 Z" 
-          fill="white" stroke="white" stroke-width="2" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 24 24">
+  <!-- Lucide "shield" (same icon as the site header) on the light-theme primary colour -->
+  <rect width="24" height="24" rx="5" fill="#0b7a6f" />
+  <path transform="translate(12 12) scale(0.7) translate(-12 -12)" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
