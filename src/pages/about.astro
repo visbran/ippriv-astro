@@ -16,8 +16,8 @@ const personSchema = {
 
 const sources = [
   { what: 'Geolocation', how: 'ip-api.com, with ipapi.co as a fallback' },
-  { what: 'VPN, proxy, Tor and hosting detection', how: 'IPQualityScore' },
-  { what: 'Reverse DNS (PTR records)', how: 'DNS over HTTPS through Cloudflare, with Google as a fallback' },
+  { what: 'VPN, proxy, Tor and hosting detection', how: 'ip-api.com for proxy and hosting signals. VPN, Tor and some hosting flags come from words in the network name, so they can be wrong' },
+  { what: 'Reverse DNS (PTR records)', how: 'DNS over HTTPS through Cloudflare (IPv4 addresses)' },
   { what: 'API hosting', how: 'Cloudflare Workers, rate limited to 100 requests per hour per IP' },
 ];
 ---
@@ -76,7 +76,8 @@ const sources = [
           <h2>What we keep</h2>
           <p>
             No accounts, no cookies, no advertising. API logs are deleted after 30 days at most, and rate-limit counters
-            after one hour. The <a href="/privacy">privacy policy</a> lists every provider involved.
+            after one hour. Geolocation results are cached for up to one hour. The <a href="/privacy">privacy policy</a>
+            lists every provider involved.
           </p>
         </section>
       </div>
