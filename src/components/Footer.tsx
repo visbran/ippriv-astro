@@ -6,6 +6,7 @@ const linkGroups = [
     links: [
       { href: '/ip-lookup', label: 'IP Lookup' },
       { href: '/webrtc-leak-test', label: 'WebRTC Leak Test' },
+      { href: '/suspicious-link-checker', label: 'Link Checker' },
       { href: '/api-docs', label: 'API Docs' },
       { href: '/blog', label: 'Blog' },
     ],

@@ -28,6 +28,7 @@ export const API_CONFIG = {
     geo: (ip: string) => `/api/geo/${ip}`,
     dns: (ip: string) => `/api/dns/${ip}`,
     security: (ip: string) => `/api/security/${ip}`,
+    checkLink: '/api/check-link',
   },
   
   // Timeout

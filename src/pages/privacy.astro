@@ -80,6 +80,14 @@ import LegalPage from '../components/LegalPage.astro';
         not cover WebRTC, the STUN server sees your real one. The addresses found through WebRTC are shown in your
         browser and are not sent to us, unless you choose to look one up with the IP lookup tool.
       </p>
+
+      <h3>3.6 The link checker</h3>
+      <p>
+        When you submit a link to the <a href="/suspicious-link-checker">link checker</a>, our API opens it and follows
+        its redirects. The sites on the way receive the link and a visit from our server, not your IP address. We do
+        not store the link or the result, and our request logs do not contain them. To limit use to 20 checks per
+        hour, we keep a counter keyed by your IP address (for IPv6, the first half of it) for up to one hour.
+      </p>
     </section>
 
     <section id="purposes-and-legal-bases">
@@ -102,7 +110,7 @@ import LegalPage from '../components/LegalPage.astro';
           </thead>
           <tbody>
             <tr><td>Vercel Inc. (US)</td><td>Website hosting</td><td>Technical request data</td></tr>
-            <tr><td>Cloudflare Inc. (US)</td><td>API hosting, DNS resolution, STUN server for the WebRTC leak test</td><td>Caller IP, looked-up IP</td></tr>
+            <tr><td>Cloudflare Inc. (US)</td><td>API hosting, DNS resolution, STUN server for the WebRTC leak test</td><td>Caller IP, looked-up IP, link to check</td></tr>
             <tr><td>Upstash Inc. (US)</td><td>Rate-limit counters</td><td>Caller IP, one hour</td></tr>
             <tr><td>ip-api.com, ipapi.co</td><td>Geolocation data</td><td>Looked-up IP</td></tr>
             <tr><td>IPQualityScore (US)</td><td>VPN, proxy and Tor detection</td><td>Looked-up IP</td></tr>

@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LinkChecker from '../components/LinkChecker';
+import FAQSchema from '../components/FAQSchema.astro';
+import BreadcrumbSchema from '../components/BreadcrumbSchema.astro';
+import FAQSection from '../components/FAQSection.astro';
+
+const linkFAQs = [
+  {
+    question: "Does a result without a warning mean the link is safe?",
+    answer: "No. We only look at the addresses, not at the content of the page. A new phishing site on an ordinary domain name gives no warning here. Use the result to check that the final site is the one you expected.",
+  },
+  {
+    question: "Will the owner of the link know that I checked it?",
+    answer: "The site receives a visit from our server, not from your device, so it does not get your IP address. If the link was made only for you, its owner can still see that someone opened it.",
+  },
+  {
+    question: "Can I check a password reset or an unsubscribe link?",
+    answer: "Do not do it. Our server opens the link for real, so a link that works only once could be used up, and an unsubscribe link could take effect.",
+  },
+  {
+    question: "Why does the tool show a different page from my browser?",
+    answer: "We follow the redirects sent by the server. We do not run JavaScript, and a site can send phones, countries or automated visits to different pages. Your browser may therefore be taken further than our result.",
+  },
+  {
+    question: "Is a short link always suspicious?",
+    answer: "No. Many companies use them to count clicks or save space. The problem is that a short link hides where it goes, which is why it is worth checking first.",
+  },
+];
+---
+
+<Layout
+  title="Suspicious Link Checker: See Where a Link Goes | IPPriv"
+  description="Paste a suspicious link to see where it really goes before you open it. Free tool that follows redirects and flags known IP loggers and misleading addresses."
+  keywords="suspicious link checker, link checker, check a link, short link expander, ip logger checker, redirect checker"
+>
+  <FAQSchema faqs={linkFAQs} />
+  <BreadcrumbSchema items={[
+    { name: 'Home', url: 'https://www.ippriv.com/' },
+    { name: 'Suspicious Link Checker', url: 'https://www.ippriv.com/suspicious-link-checker' },
+  ]} />
+
+  <div class="pt-28 pb-16 md:pt-32">
+    <LinkChecker client:load />
+  </div>
+
+  <section class="py-16 md:py-20 border-t border-border">
+    <div class="section-container">
+      <div class="max-w-3xl content-body">
+        <section>
+          <h2>How to Read the Address of a Link</h2>
+          <p>
+            The site name is the part between <code>https://</code> and the next slash. Read it from the right: the
+            last two parts usually tell you who owns the site.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Address</th><th>Where it really goes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>https://login.example.com/</code></td><td>example.com</td></tr>
+                <tr><td><code>https://example.com.account-check.net/</code></td><td>account-check.net, not example.com</td></tr>
+                <tr><td><code>https://example.com@account-check.net/</code></td><td>account-check.net. The text before the @ is ignored.</td></tr>
+                <tr><td><code>https://examp1e.com/</code></td><td>A different site: the letter l is a number 1.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Some endings have two parts, such as <code>.co.uk</code>. In that case, read the last three.</p>
+        </section>
+
+        <section>
+          <h2>What the Warnings Mean</h2>
+          <h3>Known IP logger</h3>
+          <p>
+            The link passes through a service made to record the IP address of visitors. It then sends them to a
+            normal page, so nothing looks wrong. Our list is short and checked by hand, so a logger we do not know
+            can go unnoticed. Read more about <a href="/blog/what-is-an-ip-logger">what an IP logger can see</a>.
+          </p>
+          <h3>Link shortener</h3>
+          <p>
+            The link hides its destination behind a short address. This is common and often harmless. Look at the
+            final site.
+          </p>
+          <h3>Special characters in the name</h3>
+          <p>
+            The name contains letters from outside the basic English alphabet. This is normal for many languages, but
+            it also lets a fake name look the same as a real one.
+          </p>
+          <h3>Not encrypted</h3>
+          <p>
+            At least one address uses <code>http</code> instead of <code>https</code>. Others on the network can read
+            or change what is sent. Never type a password or card number on such a page.
+          </p>
+        </section>
+
+        <section>
+          <h2>What This Tool Does Not Check</h2>
+          <ul>
+            <li>The content of the page, including fake sign-in forms and malicious downloads.</li>
+            <li>Redirects made with JavaScript or inside the page itself.</li>
+            <li>Lists of reported phishing sites.</li>
+          </ul>
+          <p class="mt-4">
+            If a message asks you to act quickly, do not use its link at all. Open the site yourself, from a bookmark
+            or by typing its address.
+          </p>
+        </section>
+
+        <section>
+          <h2>If You Already Opened the Link</h2>
+          <ul>
+            <li>
+              <strong>You only opened the page.</strong> The site saw your IP address, which gives an approximate
+              location, and basic details about your browser. See <a href="/ip-lookup">what your IP address shows</a>.
+            </li>
+            <li>
+              <strong>You typed a password.</strong> Change it now on the real site, and everywhere else you use it.
+              Turn on two-step verification.
+            </li>
+            <li><strong>You entered card details.</strong> Call your bank and ask it to block the card.</li>
+            <li><strong>You opened a downloaded file.</strong> Disconnect the device and scan it with your security software.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <FAQSection faqs={linkFAQs} />
+</Layout>
