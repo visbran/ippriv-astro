@@ -21,7 +21,7 @@ The rotation can be controlled at the level of individual HTTP requests, TCP con
 
 The two primary categories differ in the type of IP addresses they use:
 
-**Residential rotating proxies** use IP addresses assigned to real consumer ISPs. Because they belong to real people's home internet connections, these addresses are less likely to be immediately blocked by websites that maintain aggressive IP-based rate limits. A request appearing to come from a home connection in Chicago looks like normal browsing behavior. Residential proxies are significantly more expensive because sourcing and maintaining that many residential IP addresses requires agreements with ISP partners or participation in peer-to-peer networks.
+**Residential rotating proxies** use [residential IP addresses](/blog/what-is-a-residential-ip-address), which belong to consumer ISPs. Because they belong to real people's home internet connections, these addresses are less likely to be immediately blocked by websites that maintain aggressive IP-based rate limits. A request appearing to come from a home connection in Chicago looks like normal browsing behavior. Residential proxies are significantly more expensive because sourcing and maintaining that many residential IP addresses requires agreements with ISP partners or participation in peer-to-peer networks.
 
 **Datacenter rotating proxies** use IP addresses from cloud providers like AWS, DigitalOcean, and Hetzner. They are much cheaper and easier to provision at scale, but they are also more easily detected: cloud provider IP ranges are well-documented and many sites actively block them. Datacenter rotation is useful for internal testing, load testing, and low-sensitivity automation where blocking is not a major concern.
 

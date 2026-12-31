@@ -1,107 +1,137 @@
 ---
-title: 'What is a Residential IP Address? How They Work and Why They Matter'
-description: 'Learn what residential IP addresses are, how they differ from datacenter IPs, and why they are harder to detect and block online.'
+title: 'Residential IP Address: What It Is and How to Check Yours'
+description: 'A residential IP address is one an internet provider gives to a home connection. See how to check yours, how static residential IPs work, and the proxy risks.'
 publishedAt: 2026-03-12
+updatedAt: 2026-12-31
 author: 'Brandon Visca'
 heroImage: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&h=600&fit=crop'
 tags: ['ip address', 'networking', 'privacy']
 draft: false
 ---
 
-## What is a Residential IP Address?
+A residential IP address is an address that an internet service provider (ISP) gives to a home connection. If you browse from home without a VPN, websites most likely see a residential IP address.
 
-A residential IP address is an IP address assigned by an Internet Service Provider (ISP) to a home user. When you connect to the internet through a standard broadband, fiber, or cable subscription, your ISP assigns your router an IP address from their allocated pool. That address is a residential IP.
+The other common types are datacenter addresses, used by servers and many VPNs, and mobile addresses, used by phone carriers. Websites often trust a residential address more, because it usually means a person at home rather than a program on a server.
 
-Unlike datacenter IPs (which come from cloud providers and hosting companies) residential IPs are tied to physical households and appear, to every other system on the internet, as belonging to a real person at a real location.
+## Is My IP Address Residential?
 
-## How Residential IPs Differ from Datacenter IPs
+You can get a good idea in a minute:
 
-The fundamental difference is origin. Every IP address block in the world is registered with a Regional Internet Registry (ARIN, RIPE, APNIC, etc.) and attributed to an organization. That organization is either a consumer ISP (Comcast, Orange, BT, Jio) or a commercial entity (Amazon Web Services, Google Cloud, DigitalOcean).
+1. Turn off your VPN or proxy, if you use one.
+2. Open our [IP lookup tool](/ip-lookup). It shows your public address and what is known about it.
+3. Look at **ISP** and **Organization**. The name of the company you pay for home internet points to a residential address. A cloud or hosting company points to a datacenter.
+4. Look at **Hosting** under Privacy signals. "Detected" means the address belongs to a hosting or datacenter network.
+5. Look at **Hostname**. Home connections often have a long name that contains your provider's domain.
 
-IP intelligence databases like those powering the [IPPriv API](/api-docs) categorize addresses accordingly:
+Our tool does not label an address "residential", because no public register does. IP address registries record which organization holds a block of addresses, not whether a home uses each one. Every tool that shows this label is making an estimate, and two tools can disagree.
 
-| Property | Residential IP | Datacenter IP |
-|----------|---------------|---------------|
-| Assigned by | Consumer ISP | Cloud/hosting provider |
-| Physical location | Home address | Data center |
-| Trust level (by websites) | High | Low to medium |
-| Associated with proxies/VPNs | Rarely | Frequently |
-| Stability | Often dynamic | Usually static |
+## Residential, Datacenter and Mobile IPs Compared
 
-When a website sees traffic from a datacenter IP, it raises a flag: the request likely comes from a bot, a VPN, or an automated script. When it sees a residential IP, it treats the request as coming from a real user.
+| Type | Comes from | Used by | Trust |
+|---|---|---|---|
+| Residential | Home internet provider | Homes | High |
+| Datacenter | Cloud or hosting company | Servers, many VPNs | Low |
+| Mobile | Phone carrier | Phones on mobile data | High |
+| Static residential (ISP proxy) | Provider's address block, rented out | Proxy services | Medium |
 
-## Why Residential IPs Are Harder to Block
+"Trust" is how websites tend to treat each type. Every website sets its own rules.
 
-Anti-bot systems, fraud detection engines, and geo-restriction enforcement all rely heavily on IP classification. Blocking a datacenter IP range is trivial: AWS publishes its IP ranges publicly, and most major cloud providers do the same. A few hundred CIDR blocks cover the vast majority of datacenter traffic.
+Datacenter addresses are easier to block, partly because large cloud companies publish their address ranges. Amazon, for example, [publishes the ranges used by AWS](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html). Blocking home providers the same way would also block real visitors.
 
-Residential IPs are a different problem. There are billions of them, they are distributed across every ISP in every country, and they are constantly being reassigned as customers connect and disconnect. Blocking residential IP ranges would mean blocking real users: the very people the service is trying to reach.
+For more detail, read [what a datacenter IP address is](/blog/what-is-a-datacenter-ip-address) or our [comparison of datacenter and residential IPs](/blog/datacenter-ip-vs-residential-ip).
 
-This is why residential IPs are significantly more trusted by default, and why they are also the target of sophisticated misuse.
+## What Is a Static Residential IP Address?
 
-## Residential IP Proxies
+The term is used for two different things.
 
-A residential proxy routes traffic through a real residential IP address, making requests appear to originate from a home user rather than a server. These proxies are built from networks of real devices: usually through agreements (sometimes questionable ones) with device owners, or through malware that co-opts devices without consent.
+**A fixed address on your home connection.** Most home addresses are dynamic, which means your provider can change them. A static one stays the same. This helps if you run a server at home or need remote access. Some providers offer it as an option, others only sell it with a business plan, so ask yours. See [static and dynamic IP addresses compared](/blog/static-vs-dynamic-ip-addresses).
 
-From the receiving server's perspective, a residential proxy is indistinguishable from a genuine home user. The IP belongs to a real ISP, maps to a real location, and has none of the signatures associated with datacenter traffic.
+**A product sold by proxy companies.** These are also called ISP proxies. The address is registered to an internet provider, but the machine using it is often a server in a datacenter, not a home. It stays the same for as long as you rent it. A website can still spot it from the way it is used, or because a detection service has already listed it.
 
-Legitimate uses of residential proxies include:
-- Ad verification (checking how ads appear in different regions)
-- Price and availability monitoring for travel or retail
-- Localized content testing
+If you only want remote access to your home, you may not need either. A dynamic DNS service gives your connection a name that follows your address when it changes.
 
-Illegitimate uses include credential stuffing attacks, scraping behind paywalls, and bypassing geographic restrictions on content or services.
+## What Is a Residential Proxy?
 
-## How to Detect Residential vs. Datacenter IPs
+A residential proxy sends someone's traffic through another person's home connection. The website sees the address of that home, not the address of the real user.
 
-IP classification is the primary method. By querying an IP intelligence API, you can determine whether an address belongs to a residential ISP or a commercial hosting provider. The [IPPriv API](/api-docs) returns this information directly:
+Companies use these services to check how ads or prices appear in different regions. Criminals also use them to hide where an attack comes from.
+
+### Your own connection can become one
+
+In March 2026, the FBI [published a warning about residential proxy networks](https://www.ic3.gov/PSA/2026/PSA260312). It describes several ways a home device can end up in one:
+
+- a free VPN app that adds your device to the network without asking;
+- an app that includes code from a proxy company;
+- pirated software, games or streaming apps that contain malware;
+- a hacked connected device, such as a TV box or a router;
+- an app that pays you to share your internet connection.
+
+Other people's activity then appears to come from your address. You may see more CAPTCHAs, or find your address on a blocklist.
+
+To lower the risk, use official app stores, avoid TV boxes that promise free paid content, keep your router and devices up to date, and remove apps you do not recognize. You can also [check whether your IP address is blacklisted](/blog/how-to-check-ip-blacklist-status).
+
+### Can websites detect a residential proxy?
+
+Sometimes. The address alone looks normal, so websites look for other signs: too many requests, behavior that does not look human, or an address already listed as part of a proxy network. None of these signs is proof on its own.
+
+## What a Residential IP Address Reveals
+
+Anyone who sees your address can usually look up:
+
+- your internet provider;
+- your country, and often an approximate city or region;
+- sometimes a hostname set by your provider.
+
+It does not reveal your name or street address. Your provider can link the address to your account, but websites cannot look that up. The city can also be wrong: see [how accurate IP location is](/blog/ip-address-location-accuracy).
+
+If you do not want websites to see it, here is [how to hide your IP address](/blog/hide-your-ip-address).
+
+## For Developers: Check an Address With an API
+
+Our free API returns the hosting, VPN, proxy and Tor signals, with the network number (ASN) and the organization:
 
 ```javascript
-const response = await fetch('https://api.ippriv.com/api/geo/203.0.113.42');
-const data = await response.json();
+async function checkNetwork(ip) {
+  const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 
-console.log(data.connection_type); // "residential", "datacenter", "mobile", etc.
-console.log(data.isp);             // "Comcast Cable Communications"
-console.log(data.is_hosting);      // false for residential IPs
+  const data = await response.json();
+  if (!data.asn) return 'unknown'; // no network data: do not trust the signals
+  if (data.isHosting) return 'hosting';
+  if (data.isVPN || data.isProxy || data.isTor) return 'masked';
+  return 'no signal'; // may be residential, mobile or business
+}
 ```
 
-Beyond raw classification, signals that may indicate a residential proxy (rather than a genuine home user) include:
+There is no "residential" field. "No signal" also covers mobile and office networks, so do not treat it as proof of a home connection. The [API documentation](/api-docs) lists every field and the request limit.
 
-- **High request velocity**: Real home users rarely send hundreds of requests per minute
-- **Unusual geographic patterns**: An IP geolocating to a small town generating traffic patterns typical of a data center
-- **Mismatched reverse DNS**: The PTR record for the IP does not match a consumer ISP hostname format
-- **ASN reputation**: Some ASNs are known to operate residential proxy networks
+Two rules avoid most mistakes:
 
-No single signal is definitive. Layering multiple signals (IP classification, behavioral analysis, device fingerprinting) produces more reliable results.
+- **Do not use an IP address as a user ID.** A home address can move to another customer, and people in the same home often share one.
+- **Do not block on network type alone.** Real people use VPNs, and abuse also comes from home connections. Combine it with other signs, such as request rate and failed logins.
 
-## Static vs. Dynamic Residential IPs
+## Frequently Asked Questions
 
-Most residential IP addresses are dynamic: your ISP reassigns them periodically, often when your router reconnects. This is why IP geolocation for residential addresses should never be treated as a permanent identifier for a specific household.
+### What does residential IP mean?
 
-Some ISPs offer static residential IPs as a paid add-on, primarily for users who need to run servers or maintain consistent remote access. Static residential IPs behave like residential addresses in every other respect but remain assigned to the same customer indefinitely.
+It means the address belongs to a home internet connection, as opposed to a server, a phone network or an office.
 
-For developers doing IP lookups, this means:
-- A residential IP maps to an ISP and approximate location, not a specific person
-- The same IP may belong to a different household next month
-- Treating a residential IP as a persistent user identifier is both inaccurate and a privacy concern
+### Is a residential IP address safe?
 
-## Mobile IPs: A Related Category
+It is a normal address, neither safe nor dangerous by itself. It does not hide you: websites see your real provider and approximate location.
 
-Mobile carrier IP addresses occupy a similar trust tier to residential IPs but have their own characteristics. Mobile IPs are assigned by carriers (Verizon, T-Mobile, Vodafone) and are shared among many users through Carrier-Grade NAT (CGNAT). A single mobile IP may represent thousands of different users at any given moment.
+### Is my home Wi-Fi a residential IP address?
 
-This is why IP-based rate limiting for mobile traffic requires careful calibration: aggressive limits on a CGNAT address will block many real users who happen to share that IP.
+Your Wi-Fi network normally uses one residential IPv4 address on the internet, shared by all your devices. Addresses such as `192.168.1.10` are different: they are private and only work inside your home.
 
-## Practical Implications for Developers
+### Does a VPN give me a residential IP address?
 
-Understanding IP type informs several common development decisions:
+Usually not. Most VPN servers run in datacenters, so websites see a datacenter address. That is one reason [some websites block VPNs](/blog/how-websites-detect-and-block-vpns).
 
-**Rate limiting**: Apply more lenient rate limits to residential IPs than to datacenter IPs. A residential IP generating 10 requests per second is suspicious; a datacenter IP doing the same is a near-certainty of automation.
+### Can I change my residential IP address?
 
-**Fraud scoring**: Incorporate IP type into risk scoring for financial transactions. A payment attempt from a datacenter IP warrants additional verification; one from a residential IP is lower baseline risk (though not zero: residential proxies exist).
+Often, yes. Turning your router off for a while may be enough if your address is dynamic, but some providers keep the same address for a long time. Otherwise, ask your provider.
 
-**Geolocation confidence**: Residential IP geolocation is accurate to city level in most cases, but treat it as probabilistic. A datacenter IP may geolocate to the data center rather than the end user's actual location.
+### Are residential proxies legal?
 
-**Access control**: If you block based on geography, residential IPs are the most reliable signal for a user's actual location. Datacenter IPs may belong to VPN users who could be anywhere.
-
-## Next Steps
-
-Use our [IP lookup tool](/ip-lookup) to check the type of any IP address instantly, or explore the [IPPriv API documentation](/api-docs) to integrate IP classification into your application. For a deeper look at the datacenter side of this equation, read our guide on [what is a datacenter IP address](/blog/what-is-a-datacenter-ip-address).
+It depends on the country, how the addresses were obtained and what you do with them. Using one does not make an illegal activity legal, and it can break a website's terms of use.

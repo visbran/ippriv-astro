@@ -132,7 +132,7 @@ Companies that rely on web data (price monitoring, competitor analysis, ad verif
 
 ## How to Check an IP Type
 
-You can use ippriv.com's IP lookup tool to check whether an IP is datacenter or residential. The lookup returns the IP's geolocation, ISP, and network type classification, giving you an instant answer without manual WHOIS research.
+Our [IP lookup tool](/ip-lookup) shows the ISP, the organization and whether the address belongs to a hosting or datacenter network. No tool can confirm for certain that an address is residential: here is [how to check if an IP is residential](/blog/what-is-a-residential-ip-address).
 
 ## Which One to Use
 
