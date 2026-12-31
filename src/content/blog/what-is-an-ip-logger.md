@@ -62,7 +62,7 @@ Prevention is easier than cleanup. Here are practical ways to identify a tracked
 
 **Hover and inspect the URL.** On desktop, hover over the link with your mouse. The real destination appears in the corner of your browser. If the domain is a URL shortener you do not recognize, treat it with suspicion. On mobile, press and hold the link to reveal the full URL.
 
-**Use a link expander.** Services like CheckShortURL or Unshorten.it let you paste a shortened link and see the final destination without visiting it. If the final URL contains known logger domains, do not proceed.
+**Use a link expander.** Our [link checker](/suspicious-link-checker) follows the redirects from our server, shows the final destination and flags known loggers. Services like CheckShortURL or Unshorten.it also reveal where a shortened link goes. If the final URL contains known logger domains, do not proceed.
 
 **Check for tracking pixels in emails.** Most email clients load images automatically. Disable this behavior. In Gmail, go to Settings > Images and select "Ask before displaying external images." In Apple Mail, disable "Load remote content in messages." This prevents tracking pixels from phoning home when you open an email.
 
