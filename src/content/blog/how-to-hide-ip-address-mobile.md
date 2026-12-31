@@ -1,164 +1,155 @@
 ---
-title: "How to Hide Your IP Address on Mobile Devices"
-description: "Learn practical methods to hide, mask, or change your IP address on Android and iOS devices to protect your privacy and bypass geo-restrictions."
+title: "How to Hide Your IP Address on Android and iPhone"
+description: "Hide your IP address on your phone, step by step: VPN and always-on settings on Android, Private Relay and Safari on iPhone, free options, and how to check it."
 publishedAt: 2026-06-06
+updatedAt: 2026-12-31
 author: "Brandon Visca"
 heroImage: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&h=600&fit=crop"
 tags: ["privacy", "mobile", "Android", "iOS", "IP address"]
 ---
 
-Your smartphone knows more about you than your computer does. It carries your location data, connects to multiple networks daily, and sends your IP address with every request you make. Whether you are on cellular data or Wi-Fi, your real IP address is visible to websites, apps, and network operators.
+To hide your IP address on a phone, use a VPN app. It is the simplest option that covers your browser and your other apps, on both Android and iPhone. Websites then see the address of the VPN server instead of yours.
 
-Hiding your IP address on mobile is just as important as on a desktop, and in many ways more urgent, given how much mobile traffic bypasses traditional security tools. This guide covers the main methods available for Android and iOS, with practical steps you can apply today.
+You cannot turn off, remove or delete your IP address. Your phone needs one to receive anything from the internet. You can only show a different one.
 
-## Why Your Mobile IP Matters
+| Method | Works on | What it covers | Cost |
+|---|---|---|---|
+| VPN app | Android, iPhone | Browser and most apps | Usually paid |
+| Tor Browser | Android | That browser only | Free |
+| Onion Browser | iPhone | That browser only | Free |
+| Safari, "Trackers Only" | iPhone | Known trackers in Safari | Free |
+| iCloud Private Relay | iPhone | Safari browsing | Included with iCloud+ |
+| Incognito mode | Android, iPhone | Nothing: it does not hide your IP | Free |
 
-Every time your phone connects to the internet, it uses an IP address assigned by your mobile carrier or the Wi-Fi network you are on. This address can be used to:
+## How to Hide Your IP Address on Android
 
-- Track your approximate location (city, neighborhood, sometimes street)
-- Identify your ISP and network type
-- Link your activity across apps and websites
-- Bypass this and you break one of the primary identifiers used to follow you across the web
+Android has no built-in switch that hides your IP address. You need a VPN app or a browser that uses Tor.
 
-Unlike a desktop browser, mobile apps handle their own networking. They can expose your IP in ways that browser-based privacy tools cannot address. Understanding the attack surface on mobile is the first step to reducing it.
+### Use a VPN app
 
-## Methods to Hide Your IP on Mobile
+1. Check your current address with our [IP lookup tool](/ip-lookup) and write it down.
+2. Install a VPN app from Google Play or from the provider's own website.
+3. Open it, choose a server and connect. Android asks for permission the first time.
+4. Look for the key icon or the VPN notification, then check your address again.
 
-### 1. Use a VPN App
+Not sure which service to trust? Read [how to choose a VPN for IP privacy](/blog/how-to-choose-a-vpn-for-ip-privacy) first.
 
-A VPN is the most straightforward solution. It encrypts your traffic and routes it through a server operated by the VPN provider, replacing your real IP with one from the VPN's network.
+### Stop your real IP from showing when the VPN drops
 
-**On Android:**
-1. Download a reputable VPN app from the Google Play Store or the provider's website.
-2. Open the app and sign in.
-3. Select a server location and connect.
-4. Verify your IP has changed using a site like [WhatIsMyIP.com](https://whatismyip.com) or the [ippriv.com IP lookup tool](/).
+A VPN connection can stop when your phone changes network. Android has two settings for this, [available since Android 7.0](https://support.google.com/work/android/answer/9213914?hl=en):
 
-**On iOS:**
-1. Download a VPN app from the App Store.
-2. Allow the VPN configuration to be added when prompted (this is required by iOS).
-3. Connect to your preferred server.
-4. Confirm your new IP address.
+1. Open **Settings > Network & internet > VPN**. On Samsung phones, look under **Connections > More connection settings > VPN**.
+2. Tap the gear icon next to your VPN.
+3. Turn on **Always-on VPN**.
+4. Turn on **Block connections without VPN**.
 
-**Things to check:**
-- Does the VPN app include a kill switch? Without one, your real IP can leak if the connection drops.
-- Does it route DNS through the VPN tunnel? Many mobile VPN apps do not handle DNS properly on iOS due to OS restrictions.
-- Does it support the VPN protocol you want (WireGuard, OpenVPN, IKEv2)?
+Menu names change between brands and versions, and some VPN apps do not offer these options. If yours has its own kill switch, turn that on. Here is [how a kill switch works](/blog/what-is-a-vpn-kill-switch).
 
-### 2. Use a Proxy App
+These settings are not perfect. In 2022, the VPN provider Mullvad reported that Android still sends [connectivity checks outside the VPN](https://mullvad.net/en/blog/2022/10/10/android-leaks-connectivity-check-traffic/) when it joins a Wi-Fi network, even with the block turned on.
 
-Proxies work differently from VPNs. A VPN intercepts all network traffic at the OS level. A proxy routes traffic through an intermediary server at the application level. For mobile, this means you configure proxy settings per-app or per-network.
+### Hide your IP in one browser only
 
-**HTTP/HTTPS proxies** work for browser traffic and some apps. **SOCKS5 proxies** handle a broader range of traffic but require app-level support.
+[Tor Browser for Android](https://www.torproject.org/download/#android) sends its traffic through several relays run by volunteers. It is free, but slower, and some sites block it. Your other apps keep using your normal address.
 
-To configure a proxy on Android:
-1. Go to **Settings > Wi-Fi**.
-2. Tap and hold your connected network.
-3. Select **Modify network > Advanced options**.
-4. Set the proxy to **Manual**.
-5. Enter the proxy server address and port.
+### Can Android limit IP address tracking?
 
-On iOS:
-1. Go to **Settings > Wi-Fi**.
-2. Tap the info icon next to your connected network.
-3. Scroll to **HTTP Proxy** and select **Manual**.
-4. Enter the proxy server address and port.
+Not in the way an iPhone can. "Limit IP Address Tracking" is an Apple setting, and we found no equivalent in Android's own settings.
 
-Proxy configuration on iOS is network-wide and not enforced for all apps: many apps ignore system proxy settings.
+Chrome was going to offer something close, called IP Protection, for Incognito mode. Google has since [discontinued it and removed it from Chrome](https://privacysandbox.google.com/protections/ip-protection). Guides that still tell you to turn it on are out of date.
 
-### 3. Use Tor on Mobile
+## How to Hide Your IP Address on iPhone
 
-Tor routes your traffic through multiple volunteer relays, making it difficult to trace your connection back to you. On mobile, the Tor Project offers **Orbot** for Android and **Onion Browser** for iOS.
+### Use a VPN app
 
-**On Android (Orbot):**
-1. Install Orbot from Google Play or F-Droid.
-2. Open the app and tap **Start**.
-3. Configure app-specific proxying if you only want certain apps to use Tor.
-4. Verify your IP address using the built-in test or an external checker.
+1. Check your current address with our [IP lookup tool](/ip-lookup) and write it down.
+2. Install a VPN app from the App Store.
+3. Open it and allow it to add a VPN configuration when iOS asks.
+4. Connect, then check your address again.
 
-**On iOS (Onion Browser):**
-1. Install Onion Browser from the App Store.
-2. Open the app: it automatically routes traffic through Tor.
-3. Your IP will appear as one from the Tor exit node network.
+### Hide your IP from trackers in Safari, for free
 
-Tor is slower than VPN but offers stronger anonymity. It is best suited for situations where maximum privacy is required, not for everyday browsing.
+This works without a subscription. Open **Settings > Apps > Safari > Hide IP Address** and choose **Trackers Only**. Apple then sends traffic to [known trackers through its relays](https://www.apple.com/legal/privacy/data/en/safari/).
 
-### 4. Switch Between Wi-Fi and Mobile Data
+The websites you open still see your real address. Only the trackers on those pages do not.
 
-This is not a true privacy solution, but it does change your IP address. Your Wi-Fi IP is assigned by your router and ISP. Your mobile data IP is assigned by your cellular carrier. They are different addresses from different networks.
+### Turn on iCloud Private Relay
 
-This method is limited:
-- Both IPs can still be traced to you.
-- You expose one or the other, not neither.
-- Some networks have tracking that links both IPs to your device.
+[Private Relay](https://support.apple.com/en-us/102602) is part of iCloud+, the paid iCloud plans. It hides your address from the websites you open in Safari.
 
-Use this only as a quick workaround, not as a primary privacy strategy.
+1. Open **Settings**, tap your name, then **iCloud**.
+2. Tap **Private Relay** and turn it on.
 
-### 5. Use a Cellular Carrier That Offers NAT or Shared IPs
+It does not replace a VPN. It is made for Safari, not for your other apps, and it is not available in every country. We compare the two in [what is Apple Private Relay](/blog/what-is-apple-private-relay).
 
-Some mobile carriers use carrier-grade NAT (CGNAT), which means multiple users share a single public IP address. This makes individual tracking harder because your traffic is mixed with that of many other subscribers.
+### What "Limit IP Address Tracking" does
 
-You can check if you are behind CGNAT by comparing your apparent public IP across different devices on the same network. If they all show the same IP, you are likely behind CGNAT.
+This switch turns Private Relay on or off for one network. If Private Relay does not seem to work, check it in both places:
 
-CGNAT is not a privacy feature: the carrier still knows which user made which request. It merely complicates external tracking.
+- **Wi-Fi:** Settings > Wi-Fi, then the info button next to the network.
+- **Cellular:** Settings > Cellular, then your number. On iOS 18 or earlier, tap **Cellular Data Options**.
 
-### 6. Disable Wi-Fi and Use a Different Network
+Apple explains both in [its support article](https://support.apple.com/en-us/102022).
 
-If you need a different IP urgently and do not have a VPN, connecting to a different Wi-Fi network gives you a different IP address. Coffee shops, libraries, and public hotspots each have their own IP allocations.
+### Use Tor on an iPhone
 
-Be aware of the risks of open Wi-Fi networks: they do not encrypt your traffic, and the network operator can see your activity. Combine this with HTTPS-only browsing or a VPN when on any public network.
+There is no Tor Browser for iPhone. The Tor Project [recommends Onion Browser](https://support.torproject.org/tormobile/tormobile-3/) instead. Apple's rules for browsers mean it cannot offer the same protection as Tor Browser on other devices.
 
-## Mobile-Specific Privacy Risks
+## How to Hide Your IP Address for Free
 
-### App Permissions and IP Exposure
+These options cost nothing:
 
-Many apps request network access and can send your real IP to third parties even when you are using a VPN. Some apps bypass VPN tunnels using bundled HTTP libraries or persistent socket connections that the VPN app cannot intercept.
+- **On Android:** Tor Browser, for that browser only.
+- **On iPhone:** Safari's "Trackers Only" setting, or Onion Browser.
+- **On both:** the free plan of a VPN service that also sells a paid one. Expect slower speeds, data limits or fewer locations.
 
-**Mitigation:**
-- Review app permissions regularly. Revoke network access for apps that do not need it.
-- Use a firewall app (Android only) to control which apps can access the network.
-- On iOS, use Screen Time restrictions to limit app network access.
+Be careful with VPN apps that are only free. Running servers costs money, and some of these apps earn it by collecting or selling data about their users. That defeats the purpose. We explain it in [the hidden cost of free VPNs](/blog/hidden-cost-of-free-vpn-services).
 
-### GPS and Location vs. IP Location
+## What Does Not Really Hide Your IP
 
-Your IP-based location is often less accurate than your GPS location, but websites can combine both. Even if you hide your IP, granting location permission to an app exposes your real coordinates directly.
+- **Incognito mode.** It keeps your history off your phone. Websites [still see the same address](/blog/does-incognito-mode-hide-your-ip-address).
+- **Switching between Wi-Fi and mobile data.** You get a different address, but it still belongs to your internet provider or your carrier. The same goes for public Wi-Fi.
+- **Airplane mode.** Turning it on and off may give you a new mobile address. The new one still points to your carrier.
+- **Your carrier's shared address.** Many carriers put many customers behind one public address. A website may not be able to tell you apart by address alone, but your carrier can.
+- **A Wi-Fi proxy.** Android and iPhone let you set a proxy for a Wi-Fi network, but it does not apply to mobile data, and apps can ignore it. A proxy also does not encrypt your traffic by itself. See [Tor, VPN and proxy compared](/blog/tor-vs-vpn-vs-proxy).
 
-**Mitigation:**
-- Deny location permissions for apps that do not need them.
-- Use "Approximate location" on iOS instead of "Precise location" when possible.
-- On Android, review location permissions in Settings > Location > Permissions.
+## Check That It Worked
 
-### Wi-Fi Probe Requests
+1. With your VPN off, open our [IP lookup tool](/ip-lookup) and write down the address and the provider name.
+2. Turn the VPN on, then close your browser completely and open it again. A browser can keep using a connection it opened before the VPN.
+3. Look up your address again. Both the address and the provider should be different.
+4. Run the [WebRTC leak test](/webrtc-leak-test). It shows whether your browser reveals another address.
+5. If you see your real provider, especially with an IPv6 address, your VPN may [not cover IPv6](/blog/ipv6-leaks-why-your-real-ip-escapes-vpn).
 
-When your phone searches for known Wi-Fi networks, it broadcasts probe requests containing your device name and, in some cases, a history of networks you have connected to. This is a passive tracking vector that IP hiding does not address.
+Do the test on Wi-Fi and again on mobile data. The result can be different.
 
-**Mitigation:**
-- Turn off Wi-Fi when not in use.
-- Use a random MAC address (iOS randomizes MAC by default in recent versions; Android requires per-network setting or a custom ROM).
-- Do not enable "Auto-join" for networks you do not control.
+## What Hiding Your IP Does Not Do
 
-## How to Check Your Mobile IP
+Apps and websites have other ways to know you:
 
-Before and after applying any method above, verify your IP address:
+- **Your account.** If you are signed in, the service knows who you are.
+- **Your location permission.** An app allowed to use GPS gets your real position. Remove the permission or allow only an approximate location.
+- **Cookies and device details.** They can link your visits even when your address changes.
 
-1. Disconnect from VPN/proxy and note your current IP ( Settings > check a site like [iplocation.net](https://iplocation.net) ).
-2. Apply your chosen method (connect VPN, configure proxy, etc.).
-3. Revisit the IP check site.
-4. Confirm the IP has changed and does not match your original address.
+Your VPN provider can also see the address you connect from. You are moving your trust from your carrier to that company, so choose it with care. Read more on [whether you can be tracked with a VPN](/blog/can-you-be-tracked-with-a-vpn).
 
-Use a site that shows your ISP and approximate location. If the location shown still matches your real city, your IP may not be fully hidden.
+## Frequently Asked Questions
 
-## Which Method Should You Use?
+### Can I turn off my IP address on my phone?
 
-| Method | Ease of Use | Privacy Level | Speed Impact | Best For |
-|---|---|---|---|---|
-| VPN | High | High | Moderate | Everyday privacy, streaming |
-| Proxy | Moderate | Medium | Low to Moderate | App-specific routing |
-| Tor | Moderate | Very High | High | Maximum anonymity |
-| Network switching | High | Low | None | Quick IP change, not real privacy |
+No. Without an IP address, your phone could not load a page or receive a message over the internet. You can only hide it behind another one, with a VPN for example.
 
-## Beyond Hiding Your IP
+### Can I hide my IP address in Chrome on my phone?
 
-Beyond hiding your IP, review app permissions, disable Wi-Fi when not needed, and be aware that GPS and location services can expose your real position in ways IP hiding cannot prevent. Privacy on mobile is layered: no single tool makes you anonymous, but combining good practices significantly reduces your attack surface.
+Not with a Chrome setting. Incognito mode does not do it, and Google removed its IP Protection feature. Use a VPN app, which also covers Chrome.
 
-Explore more privacy tools and guides at [ippriv.com](/).
+### Does my phone have the same IP address as my computer?
+
+Usually, yes, when both use the same Wi-Fi: websites often see one shared IPv4 address for the whole home. With IPv6, each device normally has its own. On mobile data, your phone uses an address from your carrier. See [mobile and desktop IP addresses compared](/blog/mobile-vs-desktop-ip-addresses).
+
+### How do I block an IP address on my phone?
+
+That is a different task: it means stopping someone else's address from reaching you. Phones have no simple setting for it. If someone bothers you, block their number or account in the app they use. To block an address for your whole home, use your router's settings.
+
+### Does a VPN hide my IP address from my carrier?
+
+No. Your carrier gives your phone its address, so it always knows it. With a VPN, it can see that you are connected to a VPN server, but not which websites you open through it.

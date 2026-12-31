@@ -124,7 +124,7 @@ Switching from Wi-Fi to your smartphone's mobile data connection changes your pu
 - Mobile IP addresses have their own geolocation profiles: accurate to the carrier's regional hub
 - Not a strong anonymization technique on its own; more of an incidental benefit
 
-**Best for:** Casual browsing when you want to avoid associating traffic with your home IP address. Not suitable as a primary privacy method.
+**Best for:** Casual browsing when you want to avoid associating traffic with your home IP address. Not suitable as a primary privacy method. For settings that work better, see [how to hide your IP address on Android and iPhone](/blog/how-to-hide-ip-address-mobile).
 
 ## Comparison Table
 

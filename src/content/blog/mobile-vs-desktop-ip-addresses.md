@@ -37,7 +37,7 @@ Modern smartphones constantly switch between Wi-Fi and cellular connections. Eac
 - **Wi-Fi connected:** Behaves like a desktop. Shares the router's public IP. More stable.
 - **Cellular connected:** Subject to CGNAT and dynamic allocation. IP changes more frequently.
 
-This means the same device can have a completely different IP address depending on which network it uses at any given moment.
+This means the same device can have a completely different IP address depending on which network it uses at any given moment. Neither one is private: here is [how to hide your IP address on Android and iPhone](/blog/how-to-hide-ip-address-mobile).
 
 ## Geolocation Accuracy: Mobile vs. Desktop
 

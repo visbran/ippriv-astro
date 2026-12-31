@@ -43,7 +43,7 @@ Here is what happens when you visit a website in incognito mode:
 
 The server cannot tell whether you are in incognito mode or not. It sees the same IP address, the same browser user agent, and the same request headers. From the server's perspective, there is no functional difference.
 
-This means that any tracking or identification that happens at the IP level continues unchanged. Advertisers can still correlate your visits across multiple sites using your IP address. Your ISP can still log the domains you connect to. Websites can still block or restrict content based on your apparent location.
+This means that any tracking or identification that happens at the IP level continues unchanged. Advertisers can still correlate your visits across multiple sites using your IP address. Your ISP can still log the domains you connect to. Websites can still block or restrict content based on your apparent location. The same is true on a phone, where you need [another way to hide your IP address](/blog/how-to-hide-ip-address-mobile).
 
 ## What Incognito Mode Does Hide
 
