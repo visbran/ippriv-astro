@@ -253,3 +253,15 @@
 .prose pre {
   @apply relative;
 }
+
+/* Wide tables scroll on their own instead of widening the page on phones */
+@media (max-width: 640px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose table :is(th, td) {
+    padding: 0.625rem 0.75rem;
+  }
+}
