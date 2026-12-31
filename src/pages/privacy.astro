@@ -9,7 +9,7 @@ import LegalPage from '../components/LegalPage.astro';
   keywords="privacy policy, data protection, IPPriv privacy, GDPR"
   type="article"
 >
-  <LegalPage title="Privacy Policy" updated="October 6, 2026" toc={[
+  <LegalPage title="Privacy Policy" updated="December 31, 2026" toc={[
     { id: 'who-is-responsible', label: '1. Who is responsible' },
     { id: 'what-we-do-not-do', label: '2. What we do not do' },
     { id: 'data-we-process', label: '3. Data we process' },
@@ -72,6 +72,14 @@ import LegalPage from '../components/LegalPage.astro';
         We receive your name, email address, subject and message so we can reply. The message is sent by email
         through Resend and kept for up to 12 months after the conversation ends, then deleted.
       </p>
+
+      <h3>3.5 The WebRTC leak test</h3>
+      <p>
+        When you start the <a href="/webrtc-leak-test">WebRTC leak test</a>, and only then, your browser contacts our
+        API and a STUN server run by Cloudflare (stun.cloudflare.com). Both see your IP address. If your VPN does
+        not cover WebRTC, the STUN server sees your real one. The addresses found through WebRTC are shown in your
+        browser and are not sent to us, unless you choose to look one up with the IP lookup tool.
+      </p>
     </section>
 
     <section id="purposes-and-legal-bases">
@@ -94,7 +102,7 @@ import LegalPage from '../components/LegalPage.astro';
           </thead>
           <tbody>
             <tr><td>Vercel Inc. (US)</td><td>Website hosting</td><td>Technical request data</td></tr>
-            <tr><td>Cloudflare Inc. (US)</td><td>API hosting, DNS resolution</td><td>Caller IP, looked-up IP</td></tr>
+            <tr><td>Cloudflare Inc. (US)</td><td>API hosting, DNS resolution, STUN server for the WebRTC leak test</td><td>Caller IP, looked-up IP</td></tr>
             <tr><td>Upstash Inc. (US)</td><td>Rate-limit counters</td><td>Caller IP, one hour</td></tr>
             <tr><td>ip-api.com, ipapi.co</td><td>Geolocation data</td><td>Looked-up IP</td></tr>
             <tr><td>IPQualityScore (US)</td><td>VPN, proxy and Tor detection</td><td>Looked-up IP</td></tr>
