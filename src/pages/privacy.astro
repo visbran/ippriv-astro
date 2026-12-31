@@ -52,9 +52,9 @@ import LegalPage from '../components/LegalPage.astro';
       <h3>3.2 The IP lookup tool and the homepage readout</h3>
       <p>
         To show your own IP address, your browser calls our API, which sees your IP address. When you or the page
-        look up an IP address (yours or one you enter), that IP is sent to the geolocation, reputation and DNS
-        providers listed below to build the result. Geolocation results, including the looked-up IP address,
-        are cached for up to one hour. Other results are not stored by us.
+        look up an IP address (yours or one you enter), our API finds its location and network in databases hosted
+        with it, and compares it with a list of Tor exit nodes. The address is not sent to a geolocation or
+        reputation provider. For the hostname, it is sent to Cloudflare's DNS service. We do not store the results.
       </p>
       <p>
         The location map loads tiles from OpenStreetMap servers, which receive your IP address as part of each
@@ -64,8 +64,9 @@ import LegalPage from '../components/LegalPage.astro';
       <h3>3.3 The API</h3>
       <p>
         To enforce the limit of 100 requests per hour, the API keeps a counter keyed by the caller's IP address for
-        a sliding window of one hour. Request logs record the method, path, status and time. Because the path
-        contains the IP address being looked up, logs can include it. They are deleted after 30 days at most.
+        a sliding window of one hour. For each request, our code writes a log line with the method, path, status and
+        time. The path can contain the IP address being looked up. Log storage is not turned on for our API, so we
+        keep no history of these lines. We can only see them live, while we are investigating a problem.
       </p>
 
       <h3>3.4 The contact form</h3>
@@ -114,9 +115,7 @@ import LegalPage from '../components/LegalPage.astro';
           <tbody>
             <tr><td>Vercel Inc. (US)</td><td>Website hosting</td><td>Technical request data</td></tr>
             <tr><td>Cloudflare Inc. (US)</td><td>API hosting, DNS resolution, STUN server for the WebRTC leak test</td><td>Caller IP, looked-up IP, link to check</td></tr>
-            <tr><td>Upstash Inc. (US)</td><td>Rate-limit counters and geolocation cache</td><td>Caller IP, looked-up IP, up to one hour</td></tr>
-            <tr><td>ip-api.com</td><td>Geolocation, proxy and hosting detection</td><td>Looked-up IP</td></tr>
-            <tr><td>ipapi.co</td><td>Fallback geolocation</td><td>Looked-up IP</td></tr>
+            <tr><td>Upstash Inc. (US)</td><td>Rate-limit counters, list of Tor exit nodes</td><td>Caller IP, up to one hour</td></tr>
             <tr><td>OpenStreetMap Foundation (UK)</td><td>Map tiles</td><td>Visitor IP</td></tr>
             <tr><td>Plausible Insights OÜ (EU)</td><td>Anonymous statistics</td><td>No personal data stored</td></tr>
             <tr><td>Resend Inc. (US)</td><td>Contact form email delivery</td><td>Form content</td></tr>
@@ -127,6 +126,10 @@ import LegalPage from '../components/LegalPage.astro';
       <p>
         Some providers are located outside the European Union. Where required, transfers rely on the EU-US Data
         Privacy Framework or the European Commission's Standard Contractual Clauses.
+      </p>
+      <p>
+        Location and network data comes from DB-IP, time zones from GeoNames and the Tor list from the Tor Project. We
+        download their data and do not send them any IP address.
       </p>
     </section>
 

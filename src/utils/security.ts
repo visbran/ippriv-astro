@@ -14,8 +14,9 @@ export interface GeoResponse {
   city: string;
   lat: number;
   lon: number;
-  timezone: string;
-  isp: string;
+  timezone: string | null;
+  isp: string | null;
+  attribution?: string;
 }
 
 export interface DNSResponse {
@@ -30,8 +31,9 @@ export interface SecurityResponse {
   isProxy: boolean | null;
   isTor: boolean | null;
   isHosting: boolean | null;
-  asn?: string;
-  org?: string;
+  asn?: string | null;
+  org?: string | null;
+  attribution?: string;
 }
 
 // IP Address Validation (IPv4 and IPv6)
@@ -65,6 +67,8 @@ export const validateIPResponse = (data: unknown): data is IPResponse => {
   );
 };
 
+const isTextOrNull = (value: unknown): value is string | null => value === null || typeof value === 'string';
+
 // Validate Geo Response
 export const validateGeoResponse = (data: unknown): data is GeoResponse => {
   if (typeof data !== 'object' || data === null) return false;
@@ -79,8 +83,8 @@ export const validateGeoResponse = (data: unknown): data is GeoResponse => {
     typeof response.city === 'string' &&
     typeof response.lat === 'number' &&
     typeof response.lon === 'number' &&
-    typeof response.timezone === 'string' &&
-    typeof response.isp === 'string'
+    isTextOrNull(response.timezone) &&
+    isTextOrNull(response.isp)
   );
 };
 
@@ -113,8 +117,8 @@ export const validateSecurityResponse = (data: unknown): data is SecurityRespons
     isSignal(response.isProxy) &&
     isSignal(response.isTor) &&
     isSignal(response.isHosting) &&
-    (response.asn === undefined || typeof response.asn === 'string') &&
-    (response.org === undefined || typeof response.org === 'string')
+    (response.asn === undefined || isTextOrNull(response.asn)) &&
+    (response.org === undefined || isTextOrNull(response.org))
   );
 };
 

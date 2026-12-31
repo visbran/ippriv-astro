@@ -12,7 +12,7 @@ import FAQSchema from '../components/FAQSchema.astro';
 const homeFAQs = [
   {
     question: "What is IPPriv?",
-    answer: "IPPriv is a free IP geolocation and privacy tool that lets you instantly look up any IP address to get its location, ISP, DNS records, and security status including VPN, proxy, and Tor detection: no account or API key required.",
+    answer: "IPPriv is a free IP geolocation and privacy tool that lets you instantly look up any IP address to see its location, network, reverse DNS, and whether it is a known Tor exit node or hosting network: no account or API key required.",
   },
   {
     question: "Is IPPriv free to use?",
@@ -20,11 +20,11 @@ const homeFAQs = [
   },
   {
     question: "What information can I get from an IP address?",
-    answer: "With IPPriv you can retrieve the country, region, city, latitude/longitude, timezone, ISP, hostname via reverse DNS lookup, and security flags such as whether the IP is a VPN, proxy, Tor exit node, or hosting provider.",
+    answer: "With IPPriv you can retrieve the country, region, city, latitude/longitude, timezone, ISP or network name, ASN, hostname via reverse DNS lookup (IPv4 only), and two signals: whether the IP is a known Tor exit node (IPv4 only) and whether it belongs to a known hosting network.",
   },
   {
     question: "Can IPPriv detect VPNs and proxies?",
-    answer: "Yes. IPPriv's security check analyzes each IP address and returns flags for VPN usage, proxy servers, Tor exit nodes, and hosting/datacenter IPs in real time.",
+    answer: "No. IPPriv does not check for VPNs or proxies. It can tell you when an address belongs to a known hosting network. Many VPNs use these networks, but so do servers and cloud services, so it is a hint, not proof. Tor exit nodes are checked against the Tor Project's data, for IPv4 addresses.",
   },
   {
     question: "Do I need an API key to use the IPPriv API?",
@@ -36,15 +36,15 @@ const homeFAQs = [
   },
   {
     question: "Can I look up my own IP address with IPPriv?",
-    answer: "Yes. Visit ippriv.com and the tool automatically detects and displays your current public IP address, geolocation, ISP, and security flags.",
+    answer: "Yes. Visit ippriv.com and the tool automatically detects and displays your current public IP address, geolocation, and ISP or network.",
   },
 ];
 ---
 
 <Layout
   title="IP Lookup Tool: Free IP Address Information | IPPriv"
-  description="Free IP lookup tool. Instantly get information on any IP address: geolocation, ISP, VPN detection, and more. No account required."
-  keywords="ip lookup, ip address, ip, ip address information, ip address lookup, free ip lookup, ip geolocation, VPN detection, proxy detection, ISP lookup"
+  description="Free IP lookup tool. Instantly get information on any IP address: geolocation, ISP or network, reverse DNS, and more. No account required."
+  keywords="ip lookup, ip address, ip, ip address information, ip address lookup, free ip lookup, ip geolocation, ISP lookup"
 >
   <OrganizationSchema />
   <WebSiteSchema />

@@ -33,7 +33,7 @@ IP blocks are expressed using CIDR notation. For example, `203.0.113.0/24` repre
 
 ### Using the IPpriv API
 
-The simplest integration is through IPpriv's lookup API, which gets its data from ip-api.com, with ipapi.co as a fallback. It needs no key and allows 100 requests per hour per IP address:
+The simplest integration is through IPpriv's lookup API, which uses the DB-IP Lite database. It needs no key and allows 100 requests per hour per IP address:
 
 ```bash
 curl https://api.ippriv.com/api/geo/8.8.8.8
@@ -46,12 +46,13 @@ A successful response looks like:
   "ip": "8.8.8.8",
   "country": "United States",
   "countryCode": "US",
-  "region": "Virginia",
-  "city": "Ashburn",
-  "lat": 39.03,
-  "lon": -77.5,
-  "timezone": "America/New_York",
-  "isp": "Google LLC"
+  "region": "California",
+  "city": "Mountain View",
+  "lat": 37.422,
+  "lon": -122.085,
+  "timezone": "America/Los_Angeles",
+  "isp": "Google LLC",
+  "attribution": "IP Geolocation by DB-IP (https://db-ip.com). Time zones based on GeoNames (https://www.geonames.org)."
 }
 ```
 
@@ -66,8 +67,9 @@ interface GeoResult {
   city: string;
   lat: number;
   lon: number;
-  timezone: string;
-  isp?: string;
+  timezone: string | null;
+  isp: string | null; // name of the network
+  attribution: string;
 }
 
 async function traceIP(ip: string): Promise<GeoResult> {
@@ -85,7 +87,7 @@ async function traceIP(ip: string): Promise<GeoResult> {
 // Usage
 const result = await traceIP('8.8.8.8');
 console.log(`${result.city}, ${result.region}, ${result.country}`);
-// → "Ashburn, Virginia, United States"
+// → "Mountain View, California, United States"
 ```
 
 ### Using MaxMind GeoIP2 in Python
@@ -132,7 +134,7 @@ With dozens of geolocation services available, choosing the right one depends on
 
 | Provider | Free Tier | Accuracy (City) | Database Format | IPv6 Support | Update Frequency |
 |---|---|---|---|---|---|
-| **IPpriv API** | Yes (100 req/hour) | Depends on ip-api.com | JSON API | Yes | Depends on ip-api.com |
+| **IPpriv API** | Yes (100 req/hour) | Same data as DB-IP Lite | JSON API | Yes | Monthly |
 | **MaxMind GeoLite2** | Yes (Creative Commons) | ~85% city | MMDB file | Yes | Weekly |
 | **MaxMind GeoIP2 Precision** | No | ~99% city | MMDB file + API | Yes | Daily |
 | **IP-API** | Yes (45 req/min) | ~85% city | JSON API | Yes | Monthly |

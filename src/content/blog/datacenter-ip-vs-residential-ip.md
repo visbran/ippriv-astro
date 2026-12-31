@@ -132,7 +132,7 @@ Companies that rely on web data (price monitoring, competitor analysis, ad verif
 
 ## How to Check an IP Type
 
-Our [IP lookup tool](/ip-lookup) shows the ISP, the organization and whether the address belongs to a hosting or datacenter network. No tool can confirm for certain that an address is residential: here is [how to check if an IP is residential](/blog/what-is-a-residential-ip-address).
+Our [IP lookup tool](/ip-lookup) shows the ISP or network name and whether the address belongs to a known hosting or datacenter network. No tool can confirm for certain that an address is residential: here is [how to check if an IP is residential](/blog/what-is-a-residential-ip-address).
 
 ## Which One to Use
 

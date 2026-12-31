@@ -23,14 +23,14 @@ When most people ask "what is my IP address," they are asking about their public
 
 The simplest way to find your public IP address is to visit [ippriv.com](https://ippriv.com). The tool detects your IP address automatically the moment you load the page: no input, no registration, no setup required.
 
-For a more detailed analysis of your connection, including VPN, proxy, and Tor detection, check out our [IP lookup tool](/ip-lookup).
+For a more detailed analysis of your connection, including the ASN, the hostname, and Tor and hosting signals, check out our [IP lookup tool](/ip-lookup).
 
 IPPriv displays your current public IP address along with additional information about your connection:
 
 - The IPv4 or IPv6 address your browser used to connect
 - Your approximate geographic location (city, region, country)
-- The name of your ISP
-- VPN, proxy, Tor and hosting signals, which are hints and can be wrong
+- The name of your ISP or network
+- Whether the address is a known Tor exit node or belongs to a known hosting network
 
 This method works on any device with a browser: desktop, laptop, tablet, or smartphone. It is also the most accurate method because it shows exactly what external servers see when you connect.
 

@@ -47,7 +47,7 @@ IP geolocation databases typically include a timezone field derived from the est
 
 This is a significant piece of information that is often overlooked. IP reputation databases track which addresses are known exit nodes for VPN services, public proxy servers, or the Tor anonymity network. If you are using one of these services, a lookup may flag your IP as a VPN or proxy, even if it does not reveal your real IP or location.
 
-This is why many streaming services can detect and block VPN usage: they check the IP address against these databases. Services like [IPPriv](https://ippriv.com) also show VPN, proxy, and Tor flags. IPPriv does not use such a database: its VPN and Tor flags are based on words in the network name, so they can be wrong.
+This is why many streaming services can detect and block VPN usage: they check the IP address against these databases. [IPPriv](https://ippriv.com) does not use such a database and does not check for VPNs or proxies. It shows known Tor exit nodes and known hosting networks. Many VPNs use hosting networks, so this is a hint, not proof.
 
 ### 6. Your Connection Type (in Some Cases)
 
@@ -91,7 +91,7 @@ Finally, databases get stale. IP blocks are reassigned, ISPs merge, and people m
 
 ## How to Check What Your IP Address Reveals
 
-The best way to understand your own digital footprint from an IP perspective is to check it directly. Visit the [IPPriv lookup tool](/ip-lookup) to see your current public IP address and the information associated with it: geolocation, ISP, ASN, VPN and proxy flags, timezone, and hostname (IPv4 only).
+The best way to understand your own digital footprint from an IP perspective is to check it directly. Visit the [IPPriv lookup tool](/ip-lookup) to see your current public IP address and the information associated with it: geolocation, ISP, ASN, Tor and hosting signals, timezone, and hostname (IPv4 only).
 
 This is useful for several reasons:
 

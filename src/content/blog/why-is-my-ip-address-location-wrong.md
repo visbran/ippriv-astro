@@ -48,7 +48,7 @@ No single company owns the ground truth about every IP address. Geolocation prov
 
 Databases also age. An ISP may reallocate a block from one region to another without updating every downstream service. A data center may open in a new location and inherit addresses previously mapped elsewhere. It can take weeks or months for commercial databases to catch up, and some free or low-cost services update even less frequently.
 
-[IPPriv](https://ippriv.com) has the same limits. It takes its location data from ip-api.com, with ipapi.co as a fallback, and shows one estimate without a confidence level. Compare it with another lookup service if the result looks wrong.
+[IPPriv](https://ippriv.com) has the same limits. It takes its location data from DB-IP Lite, a database updated monthly, and shows one estimate without a confidence level. Compare it with another lookup service if the result looks wrong.
 
 ## What the Law of Precision Looks Like in Practice
 

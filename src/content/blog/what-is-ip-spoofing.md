@@ -154,4 +154,4 @@ IP spoofing is a reminder that the internet trusts more than it verifies. An IP 
 
 You cannot stop spoofing at the global level, but you can reduce your personal exposure. Keep your router firmware updated, disable unnecessary services that could be used for amplification, use a reputable VPN for everyday browsing, and check whether your IP address has an unexpected reputation.
 
-Start by looking up your current public IP address to see what the internet knows about your connection. Use our [free IP lookup tool](/ip-lookup) to check your location, ISP, ASN, and any security flags attached to your address today.
+Start by looking up your current public IP address to see what the internet knows about your connection. Use our [free IP lookup tool](/ip-lookup) to check your location, ISP, and ASN today.

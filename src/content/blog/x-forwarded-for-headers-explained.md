@@ -125,7 +125,7 @@ Different infrastructure layers handle X-Forwarded-For differently.
 
 Beyond X-Forwarded-For, other headers can reveal proxy or VPN usage. **Via** and **Proxy-Connection** are sometimes present. Unusual or mismatched combinations of X-Forwarded-Proto and the actual connection scheme can indicate a misconfigured proxy or a deliberate attempt to hide the traffic path.
 
-For a deeper look at how platforms identify proxies and VPNs, see our article on [proxy detection techniques](/blog/proxy-detection-techniques). For a first hint about an IP address, [IPPriv's security API](/api-docs) returns `isProxy`, `isVPN`, and `isHosting` flags in a single call. The VPN flag is based on words in the network name, so it can be wrong.
+For a deeper look at how platforms identify proxies and VPNs, see our article on [proxy detection techniques](/blog/proxy-detection-techniques). For a first hint about an IP address, [IPPriv's security API](/api-docs) tells you whether it belongs to a known hosting network or is a known Tor exit node. It does not check for VPNs or proxies.
 
 ## Practical Configuration Examples
 

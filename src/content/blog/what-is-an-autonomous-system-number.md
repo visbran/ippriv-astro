@@ -66,7 +66,7 @@ Security teams use ASN data as a risk signal. Not all ASNs carry the same reputa
 
 **VPN and proxy ASNs** are often registered to hosting companies that specialize in privacy services. While not all traffic from these ASNs is malicious, the concentration of anonymized exit points makes them a signal that fraud detection systems weigh carefully.
 
-When you use our [free IP lookup tool](/ip-lookup), the response includes the ASN, the organization name, and a flag for hosting networks. The names help you judge whether the IP you are examining belongs to an internet provider or a cloud provider. The tool does not label networks as residential or mobile.
+When you use our [free IP lookup tool](/ip-lookup), the response includes the ASN, the organization name, and a signal for known hosting networks. The names help you judge whether the IP you are examining belongs to an internet provider or a cloud provider. The tool does not label networks as residential or mobile.
 
 ## How to Look Up an ASN
 

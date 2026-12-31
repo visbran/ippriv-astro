@@ -48,7 +48,7 @@ Understanding the sources of inaccuracy helps set realistic expectations for any
 
 When a user connects through a VPN or proxy server, their apparent IP address is replaced with one belonging to the VPN provider or proxy service. The geolocation of that IP address reflects the location of the VPN server, not the user's actual location. A user in Tokyo connecting through a VPN server in London will appear to be in London.
 
-This is intentional for users seeking privacy, but it means that geolocation data for VPN IP addresses is systematically inaccurate with respect to the user's true location. IPPriv and other ip lookup tools can sometimes detect VPN and proxy usage, which at least flags that the displayed location may not reflect physical reality.
+This is intentional for users seeking privacy, but it means that geolocation data for VPN IP addresses is systematically inaccurate with respect to the user's true location. Some ip lookup tools try to detect VPN and proxy usage, which at least flags that the displayed location may not reflect physical reality. IPPriv does not, but it shows when an address belongs to a known hosting network, which many VPNs use.
 
 ### Mobile Carriers and CGNAT
 
@@ -101,7 +101,7 @@ When you perform an ip lookup and see location information, keep the following i
 
 **City may be off by 50-200 km.** The city shown is the geolocation database's best estimate, not a verified location. For a residential connection, the city may be accurate or may point to the nearest major hub in the ISP's network.
 
-**Location flags VPNs and proxies.** If a lookup shows a city that seems inconsistent with other information you have, check whether the IP address is flagged as a VPN, proxy, or hosting provider. IPPriv surfaces this information alongside location data.
+**Location flags VPNs and proxies.** If a lookup shows a city that seems inconsistent with other information you have, check whether the IP address is flagged as a VPN, proxy, or hosting provider. IPPriv shows known hosting networks and Tor exit nodes alongside location data, but does not check for VPNs or proxies.
 
 **Coordinates are derived, not precise.** The latitude and longitude shown in geolocation results represent a centroid or estimated point within the identified region: not the physical location of a device or user. Treat them as region-level estimates.
 
@@ -109,4 +109,4 @@ When you perform an ip lookup and see location information, keep the following i
 
 The most effective approach to IP geolocation is to use it as one layer of information among several, rather than as a standalone truth. Combined with user-provided information, device signals, and behavioral data, IP-derived location becomes a useful and reliable input for a wide range of applications.
 
-[IPPriv](https://ippriv.com) takes its location data from ip-api.com, with ipapi.co as a fallback. It shows one estimate without a confidence level, so compare it with another lookup service when the location matters. To understand how IP lookup data is collected and what sources inform it, read our guide on [understanding IP geolocation](/blog/understanding-ip-geolocation).
+[IPPriv](https://ippriv.com) takes its location data from DB-IP Lite, a database updated monthly. It shows one estimate without a confidence level, so compare it with another lookup service when the location matters. To understand how IP lookup data is collected and what sources inform it, read our guide on [understanding IP geolocation](/blog/understanding-ip-geolocation).

@@ -104,7 +104,7 @@ This is why privacy-conscious users separate their browsing contexts. One browse
 
 ## What to Do Now
 
-If you are concerned about IP-based tracking, start with a practical check. Visit our [IP lookup tool](/ip-lookup) and see what your current IP reveals about your location, ISP, and any VPN, proxy or hosting signals. If the location is too close to home for your comfort, consider a VPN.
+If you are concerned about IP-based tracking, start with a practical check. Visit our [IP lookup tool](/ip-lookup) and see what your current IP reveals about your location and ISP. If the location is too close to home for your comfort, consider a VPN.
 
 Next, audit your browser setup. Check for WebRTC leaks, review your installed extensions, and consider whether you are logging into personal accounts on the same browser you use for general browsing.
 

@@ -164,7 +164,7 @@ Rather than checking each blacklist individually, you can use aggregator service
 - **Blacklistalert.org**: Quick checks against major email bls
 - **AbuseIPDB**: Security-focused blacklist with reporting features
 
-For automated monitoring, use a service that offers an API for this purpose, such as the [AbuseIPDB API](https://docs.abuseipdb.com/). The IPPriv API does not check blacklists. It returns the ASN, the organization and hosting, VPN, proxy and Tor flags, which can help you understand which network an address belongs to.
+For automated monitoring, use a service that offers an API for this purpose, such as the [AbuseIPDB API](https://docs.abuseipdb.com/). The IPPriv API does not check blacklists. It returns the ASN, the organization, and Tor and hosting signals, which can help you understand which network an address belongs to.
 
 ---
 

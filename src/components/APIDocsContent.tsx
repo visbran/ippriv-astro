@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
+import { ATTRIBUTION } from './DataAttribution';
 
 const BASE_URL = 'https://api.ippriv.com';
 
@@ -13,18 +14,20 @@ const endpoints = [
   {
     id: 'geo',
     path: '/api/geo/:ip',
-    description: 'Geolocation and ISP for an IPv4 or IPv6 address.',
+    description: 'Geolocation and network name for a public IPv4 or IPv6 address.',
     tryIp: '8.8.8.8',
+    note: 'isp is the name of the network that announces the address. It is often the provider, but not always. isp and timezone can be null when unknown. Location data comes from DB-IP and is updated monthly.',
     response: {
       ip: '8.8.8.8',
       country: 'United States',
       countryCode: 'US',
-      region: 'Virginia',
-      city: 'Ashburn',
-      lat: 39.03,
-      lon: -77.5,
-      timezone: 'America/New_York',
+      region: 'California',
+      city: 'Mountain View',
+      lat: 37.422,
+      lon: -122.085,
+      timezone: 'America/Los_Angeles',
       isp: 'Google LLC',
+      attribution: ATTRIBUTION,
     },
   },
   {
@@ -37,17 +40,18 @@ const endpoints = [
   {
     id: 'security',
     path: '/api/security/:ip',
-    description: 'VPN, proxy, Tor and hosting detection, with ASN and organization.',
+    description: 'Tor exit node and hosting network signals, with ASN and organization.',
     tryIp: '8.8.8.8',
-    note: 'A signal can be null when it was not checked. Do not read null as false. The endpoint answers 400 for an invalid, private or reserved address, and 503 when security data is temporarily unavailable.',
+    note: 'null means unknown. Do not read null as false. isVPN and isProxy are always null: we have no source for them. isTor is null for IPv6 addresses, and when our copy of the Tor list is too old. isHosting is true for networks on our list of hosting providers and null for all others, because a small provider can be missing. Many VPNs use hosting networks, so true is a hint, not proof of a VPN.',
     response: {
       ip: '8.8.8.8',
-      isVPN: false,
-      isProxy: true,
+      isVPN: null,
+      isProxy: null,
       isTor: false,
-      isHosting: true,
+      isHosting: null,
       asn: 'AS15169 Google LLC',
-      org: 'Google Public DNS',
+      org: 'Google LLC',
+      attribution: ATTRIBUTION,
     },
   },
   {
@@ -75,7 +79,7 @@ curl ${BASE_URL}/api/geo/8.8.8.8
 # Reverse DNS
 curl ${BASE_URL}/api/dns/1.1.1.1
 
-# VPN, proxy and Tor detection
+# Tor and hosting signals
 curl --fail-with-body ${BASE_URL}/api/security/8.8.8.8`,
   },
   {
@@ -119,23 +123,24 @@ ipv4 = get("/api/ip")["ipv4"]
 geo = get(f"/api/geo/{ipv4}")
 
 try:
-    vpn = get(f"/api/security/{ipv4}")["isVPN"]
+    tor = get(f"/api/security/{ipv4}")["isTor"]
 except requests.RequestException:
-    vpn = None  # unknown, not safe
+    tor = None  # unknown, not safe
 
 print(f"IP: {ipv4}")
 print(f"Location: {geo['city']}, {geo['country']}")
-print(f"ISP: {geo['isp']}")
-print(f"VPN: {'not checked' if vpn is None else vpn}")`,
+print(f"Network: {geo['isp'] or 'unknown'}")
+print(f"Tor exit node: {'unknown' if tor is None else tor}")`,
   },
 ];
 
 const statuses = [
   { code: '200', text: 'Success' },
-  { code: '400', text: 'Missing or invalid IP address. For /api/security, also a private or reserved address' },
+  { code: '400', text: 'Invalid, private or reserved IP address' },
+  { code: '404', text: 'The address is not in the database' },
   { code: '429', text: 'Rate limit exceeded (see Retry-After)' },
-  { code: '500', text: 'Upstream or server error' },
-  { code: '503', text: 'Security data is temporarily unavailable. The address was not checked, try again later' },
+  { code: '500', text: 'Server error' },
+  { code: '503', text: 'Data is temporarily unavailable. The address was not checked, try again later' },
 ];
 
 const nav = [
@@ -144,6 +149,7 @@ const nav = [
   ...endpoints.map((e) => ({ href: `#endpoint-${e.id}`, label: e.path })),
   { href: '#examples', label: 'Code examples' },
   { href: '#errors', label: 'Errors' },
+  { href: '#data-sources', label: 'Data sources' },
 ];
 
 function CodeBlock({ code, id, copied, onCopy }: { code: string; id: string; copied: boolean; onCopy: (code: string, id: string) => void }) {
@@ -303,7 +309,7 @@ export default function APIDocsContent() {
               <CodeBlock code={`{\n  "error": {\n    "message": "Security data is temporarily unavailable",\n    "status": 503\n  }\n}`} id="err" copied={copiedCode === 'err'} onCopy={copyCode} />
             </div>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              On <code className="font-mono text-[13px]">/api/geo</code> and <code className="font-mono text-[13px]">/api/dns</code>,{' '}
+              On <code className="font-mono text-[13px]">/api/dns</code>,{' '}
               <code className="font-mono text-[13px]">error</code> can be a plain string.
             </p>
             <dl className="mt-5 divide-y divide-border rounded-lg border border-border">
@@ -314,6 +320,24 @@ export default function APIDocsContent() {
                 </div>
               ))}
             </dl>
+          </section>
+
+          <section id="data-sources" className="scroll-mt-24">
+            <h2 className="text-2xl font-semibold tracking-tight text-foreground">Data sources</h2>
+            <p className="mt-3 text-foreground/85 leading-relaxed">
+              <a href="https://db-ip.com" target="_blank" rel="noopener" className="text-primary underline underline-offset-4">IP Geolocation by DB-IP</a>
+              , with time zones based on{' '}
+              <a href="https://www.geonames.org" target="_blank" rel="noopener" className="text-primary underline underline-offset-4">GeoNames</a>
+              . Both are licensed under{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" className="text-primary underline underline-offset-4">CC BY 4.0</a>
+              . If you show this data to your users, keep the credit from the{' '}
+              <code className="font-mono text-[13px]">attribution</code> field.
+            </p>
+            <p className="mt-3 text-foreground/85 leading-relaxed">
+              Tor exit addresses come from the Tor Project's{' '}
+              <a href="https://metrics.torproject.org/collector.html" target="_blank" rel="noopener" className="text-primary underline underline-offset-4">CollecTor</a>{' '}
+              archive, refreshed every hour.
+            </p>
           </section>
         </div>
       </div>

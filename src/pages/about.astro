@@ -15,8 +15,11 @@ const personSchema = {
 };
 
 const sources = [
-  { what: 'Geolocation', how: 'ip-api.com, with ipapi.co as a fallback' },
-  { what: 'VPN, proxy, Tor and hosting detection', how: 'ip-api.com for proxy and hosting signals. VPN, Tor and some hosting flags come from words in the network name, so they can be wrong' },
+  { what: 'Location, network name and ASN', how: 'DB-IP Lite databases, updated monthly and hosted with our API' },
+  { what: 'Time zone', how: 'Based on the nearest place listed by GeoNames' },
+  { what: 'Tor exit nodes', how: 'The list published by the Tor Project, refreshed every hour (IPv4 addresses)' },
+  { what: 'Hosting networks', how: 'Our own list of hosting providers, matched by ASN. Small providers can be missing' },
+  { what: 'VPN and proxy use', how: 'Not checked' },
   { what: 'Reverse DNS (PTR records)', how: 'DNS over HTTPS through Cloudflare (IPv4 addresses)' },
   { what: 'API hosting', how: 'Cloudflare Workers, rate limited to 100 requests per hour per IP' },
 ];
@@ -39,7 +42,7 @@ const sources = [
         <h1 class="text-4xl md:text-5xl font-semibold tracking-tight text-foreground">About IPPriv</h1>
         <p class="mt-4 text-lg text-muted-foreground leading-relaxed">
           IPPriv is a free IP lookup tool and API. It shows what an IP address reveals: location, network, reverse
-          DNS, and whether it belongs to a VPN, proxy, Tor or hosting network.
+          DNS, and whether it is a known Tor exit node or hosting network.
         </p>
       </header>
 
@@ -67,17 +70,22 @@ const sources = [
             </table>
           </div>
           <p>
-            Country is usually right; city-level location is often off by tens of kilometers, and detection signals
-            can be wrong. Public resolvers such as 8.8.8.8, for example, show up as hosting and proxy addresses.
+            Country is usually right; city-level location is often off by tens of kilometers. A hosting network is only
+            a hint that someone may be using a VPN: many VPNs use these networks, and so do servers and cloud services.
+          </p>
+          <p>
+            <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>. Time zones based
+            on <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>. Both are licensed
+            under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
           </p>
         </section>
 
         <section>
           <h2>What we keep</h2>
           <p>
-            No accounts, no cookies, no advertising. API logs are deleted after 30 days at most, and rate-limit counters
-            after one hour. Geolocation results are cached for up to one hour. The <a href="/privacy">privacy policy</a>
-            lists every provider involved.
+            No accounts, no cookies, no advertising. We do not store API request logs. Rate-limit counters are deleted
+            after one hour. The <a href="/privacy">privacy policy</a> lists
+            every provider involved.
           </p>
         </section>
       </div>

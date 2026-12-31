@@ -74,7 +74,7 @@ Understanding how ISPs assign IP addresses explains a lot about why IP lookup re
 
 Despite these limitations, IP lookup reliably identifies your ISP regardless of whether your address is dynamic, static, or behind CGNAT. The ISP information comes from the ASN record associated with the IP block, which changes only when ownership of the block changes: not when individual addresses within the block are reassigned.
 
-IPPriv's geolocation endpoint (`/api/geo/:ip`) returns the ISP alongside location information. The ASN comes from a second endpoint, `/api/security/:ip`:
+IPPriv's geolocation endpoint (`/api/geo/:ip`) returns the name of the network, usually the ISP, alongside location information. The ASN comes from a second endpoint, `/api/security/:ip`:
 
 ```javascript
 async function get(path) {
@@ -87,9 +87,9 @@ const ip = '8.8.8.8'; // replace with your own address
 const geo = await get(`/api/geo/${ip}`);
 const network = await get(`/api/security/${ip}`);
 
-console.log(geo.isp);     // "Google LLC"
+console.log(geo.isp ?? 'unknown'); // "Google LLC"
 console.log(network.asn ?? 'unknown'); // "AS15169 Google LLC"
-console.log(geo.city);    // "Ashburn" (network location, not necessarily the user's city)
+console.log(geo.city);    // "Mountain View" (network location, not necessarily the user's city)
 console.log(geo.country); // "United States"
 ```
 

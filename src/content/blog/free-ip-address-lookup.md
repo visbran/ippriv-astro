@@ -14,7 +14,7 @@ A free IP address lookup is a service that lets you query detailed information a
 
 These tools exist because IP address information is inherently public at the network level: it is registered through Regional Internet Registries (RIRs), published in WHOIS databases, and embedded in every network packet that traverses the internet. Free IP lookup services aggregate this information and present it in a structured, queryable format that is easy to use without any networking expertise.
 
-[IPPriv](https://ippriv.com) is a free IP lookup tool that provides geolocation, ISP data, DNS records, ASN information, and security flags for any IP address, with no account required. The API is limited to 100 requests per hour per IP address.
+[IPPriv](https://ippriv.com) is a free IP lookup tool that provides geolocation, ISP data, reverse DNS, ASN information, and Tor and hosting signals for any public IP address, with no account required. The API is limited to 100 requests per hour per IP address.
 
 ## What Information Does a Free IP Lookup Return?
 
@@ -40,6 +40,8 @@ A comprehensive free IP lookup returns several categories of information. Unders
 - **Hostname / rDNS**: The reverse DNS record, if configured. This maps the IP address back to a domain name. For example, `8.8.8.8` resolves to `dns.google`. rDNS records can reveal the organization behind an IP or give geographic hints.
 
 ### Security and Anonymity Data
+
+Some tools return the flags below. IPPriv only checks for Tor exit nodes and hosting networks.
 
 - **VPN flag**: Whether the IP is associated with a known VPN service.
 - **Proxy flag**: Whether the IP is a known public proxy server.
@@ -82,16 +84,17 @@ curl https://api.ippriv.com/api/ip
   "ip": "1.1.1.1",
   "country": "Australia",
   "countryCode": "AU",
-  "region": "Queensland",
-  "city": "South Brisbane",
-  "lat": -27.4766,
-  "lon": 153.0166,
-  "timezone": "Australia/Brisbane",
-  "isp": "Cloudflare, Inc"
+  "region": "New South Wales",
+  "city": "Sydney",
+  "lat": -33.8688,
+  "lon": 151.209,
+  "timezone": "Australia/Sydney",
+  "isp": "Cloudflare, Inc.",
+  "attribution": "IP Geolocation by DB-IP (https://db-ip.com). Time zones based on GeoNames (https://www.geonames.org)."
 }
 ```
 
-This is the response for a specific address. The caller endpoint returns only your address and a timestamp. For the ASN, the organization and the VPN, proxy, Tor and hosting flags, call `/api/security/1.1.1.1`. For the hostname of an IPv4 address, call `/api/dns/1.1.1.1`.
+This is the response for a specific address. The caller endpoint returns only your address and a timestamp. For the ASN, the organization and the Tor and hosting signals, call `/api/security/1.1.1.1`. That endpoint does not check for VPNs or proxies: `isVPN` and `isProxy` are always `null`. For the hostname of an IPv4 address, call `/api/dns/1.1.1.1`.
 
 The API is suitable for tests and small server-side projects. With 100 requests per hour, it cannot look up every visitor of a busy site.
 
@@ -186,11 +189,11 @@ No. A passive IP lookup through a geolocation database is a one-way query agains
 
 ### How often is the IP data updated?
 
-Quality IP geolocation databases are updated regularly: typically weekly or monthly for geolocation data, and more frequently for security flags like VPN and proxy lists. IPPriv does not keep its own database. It asks an outside provider when you look up an address, and caches geolocation results for up to one hour.
+Quality IP geolocation databases are updated regularly: typically weekly or monthly for geolocation data, and more frequently for security flags like VPN and proxy lists. IPPriv uses DB-IP Lite data, which is updated monthly, and a list of Tor exit nodes refreshed every hour. It has no VPN or proxy list.
 
 ### Can I look up private IP addresses?
 
-Private IP addresses (such as `192.168.x.x` or `10.x.x.x`) are internal network addresses that do not appear on the public internet. A public IP lookup service will not return meaningful results for private addresses, as they have no public registration data.
+Private IP addresses (such as `192.168.x.x` or `10.x.x.x`) are internal network addresses that do not appear on the public internet. A public IP lookup service will not return meaningful results for private addresses, as they have no public registration data. The IPPriv API answers with a 400 error.
 
 ### What is the difference between an IP lookup and a WHOIS lookup?
 
@@ -198,6 +201,6 @@ A WHOIS lookup queries official IP registration databases for ownership and admi
 
 ## Where to Start
 
-[IPPriv](https://ippriv.com) provides geolocation, ISP, ASN, reverse DNS, and security flags for free, with no account required. Use the web tool at [ippriv.com/ip-lookup](https://ippriv.com/ip-lookup) for quick lookups, or use the free API in your application, up to 100 requests per hour.
+[IPPriv](https://ippriv.com) provides geolocation, ISP, ASN, reverse DNS, and Tor and hosting signals for free, with no account required. Use the web tool at [ippriv.com/ip-lookup](https://ippriv.com/ip-lookup) for quick lookups, or use the free API in your application, up to 100 requests per hour.
 
 To understand what an IP address actually reveals about you, read our guide on [what does an IP address reveal](/blog/what-does-an-ip-address-reveal).

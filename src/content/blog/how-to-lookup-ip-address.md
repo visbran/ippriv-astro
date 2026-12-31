@@ -43,14 +43,13 @@ The lookup results appear immediately and include:
 - **Region / State**: The region or state associated with the address
 - **City**: The approximate city location
 - **Latitude and Longitude**: Approximate geographic coordinates
-- **ISP (Internet Service Provider)**: The company that owns or operates this IP block
-- **Organization**: The organization the IP block is registered to (may differ from ISP)
+- **ISP or network**: The name of the network that announces this address, usually the internet provider or hosting company
 - **Timezone**: The timezone associated with the location
 - **ASN (Autonomous System Number)**: A unique identifier for the network block
-- **VPN / Proxy / Tor status**: Signs that the IP may belong to an anonymizing service. VPN and Tor rely on words in the network name, so they can be wrong
+- **Tor and hosting signals**: Whether the IP is a known Tor exit node (IPv4 only) or belongs to a known hosting network. VPN and proxy use is not checked
 - **Hostname / rDNS**: The reverse DNS hostname, if one exists (IPv4 addresses only)
 
-You get geolocation, network and security data on one page, without an account.
+You get location and network data on one page, without an account.
 
 ## Method 2: Look Up an IP Address Using the IPPriv API
 
@@ -100,16 +99,17 @@ lookup_ip('8.8.8.8')
   "ip": "8.8.8.8",
   "country": "United States",
   "countryCode": "US",
-  "region": "Virginia",
-  "city": "Ashburn",
-  "lat": 39.03,
-  "lon": -77.5,
-  "timezone": "America/New_York",
-  "isp": "Google LLC"
+  "region": "California",
+  "city": "Mountain View",
+  "lat": 37.422,
+  "lon": -122.085,
+  "timezone": "America/Los_Angeles",
+  "isp": "Google LLC",
+  "attribution": "IP Geolocation by DB-IP (https://db-ip.com). Time zones based on GeoNames (https://www.geonames.org)."
 }
 ```
 
-Two other endpoints complete the picture. `/api/security/{ip}` returns the ASN, the organization and the VPN, proxy, Tor and hosting flags. `/api/dns/{ip}` returns the hostname of an IPv4 address.
+Two other endpoints complete the picture. `/api/security/{ip}` returns the ASN, the organization, and the Tor and hosting signals. `/api/dns/{ip}` returns the hostname of an IPv4 address.
 
 The API also works from a backend server, for example to add a country to a suspicious login. All requests from your server share the same limit of 100 per hour, so store the results you need often.
 

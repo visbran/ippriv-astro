@@ -140,4 +140,4 @@ Building this kind of tiered proxy infrastructure requires more engineering, but
 
 Before you buy a single proxy, map your target platform's detection posture, your required volume, and your budget ceiling. That framework will tell you exactly which IP type you need.
 
-Not sure which type an address belongs to? Our [free IP lookup tool](/ip-lookup) shows its ISP and whether it looks like a hosting network. It does not label addresses as residential or mobile.
+Not sure which type an address belongs to? Our [free IP lookup tool](/ip-lookup) shows its ISP or network name and whether it belongs to a known hosting network. It does not label addresses as residential or mobile.

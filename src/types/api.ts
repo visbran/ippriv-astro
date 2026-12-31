@@ -26,8 +26,11 @@ export interface GeoResponse {
   city: string;
   lat: number;
   lon: number;
-  timezone: string;
-  isp?: string;
+  /** null when unknown */
+  timezone: string | null;
+  /** Name of the network that announces the address, null when unknown */
+  isp?: string | null;
+  attribution?: string;
 }
 
 /**
@@ -40,7 +43,10 @@ export interface DNSResponse {
   ptrRecords?: string[];
 }
 
-/** null means the signal was not checked. Never read it as "not detected". */
+/**
+ * null means the signal is unknown. Never read it as "not detected".
+ * For isHosting, it means the network is not on our list of hosting networks.
+ */
 export type SecuritySignal = boolean | null;
 
 /**
@@ -53,57 +59,7 @@ export interface SecurityResponse {
   isProxy: SecuritySignal;
   isTor: SecuritySignal;
   isHosting: SecuritySignal;
-  asn?: string;
-  org?: string;
-}
-
-/**
- * Combined IP Data
- * Used in the UI
- */
-export interface IPData {
-  // IP Info
-  ipv4: string;
-  ipv6?: string;
-  timestamp: string;
-  
-  // Geolocation
-  country: string;
-  countryCode: string;
-  region: string;
-  city: string;
-  lat: number;
-  lon: number;
-  timezone: string;
-  isp?: string;
-  
-  // DNS
-  hostname: string;
-  ptrRecords?: string[];
-  
-  // Security
-  isVPN: SecuritySignal;
-  isProxy: SecuritySignal;
-  isTor: SecuritySignal;
-  isHosting: SecuritySignal;
-}
-
-/**
- * Loading states for each data type
- */
-export interface IPDataLoadingState {
-  ip: boolean;
-  geo: boolean;
-  dns: boolean;
-  security: boolean;
-}
-
-/**
- * Error states for each data type
- */
-export interface IPDataErrorState {
-  ip: Error | null;
-  geo: Error | null;
-  dns: Error | null;
-  security: Error | null;
+  asn?: string | null;
+  org?: string | null;
+  attribution?: string;
 }

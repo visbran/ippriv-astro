@@ -92,8 +92,8 @@ If you want to see exactly what information is publicly associated with your cur
 
 - Your current IP address (IPv4 or IPv6)
 - Approximate geographic location (country, region, city)
-- Your ISP and organization name
-- Whether your connection is flagged as a VPN, proxy, or hosting service (these flags can be wrong)
+- The name of your ISP or network
+- Whether your address belongs to a known hosting network, which many VPNs use, or is a known Tor exit node
 - The hostname of your address, for IPv4
 
 This is the same category of information that every website you visit can access about you: instantly, without any action on your part. Seeing it for yourself is a useful way to understand your current digital footprint.

@@ -38,7 +38,7 @@ Several methods are used to identify Tor exit node IP addresses:
 
 **Tor Project's public exit node list.** The most reliable detection method is querying the Tor Project's own directory of exit nodes at `check.torproject.org` or via the DNS-based exit list at `exitlist.torproject.org`. This list is updated every 30 minutes and reflects the currently active exit nodes. Providing the destination IP and port, the DNS query returns whether a given IP is a Tor exit node capable of reaching that destination.
 
-**IP reputation databases.** Commercial threat intelligence providers maintain databases of Tor exit node IP addresses. IPPriv does not have one. These databases aggregate the Tor Project's official list with additional intelligence about Tor-adjacent infrastructure and historically known exit IPs.
+**IP reputation databases.** Commercial threat intelligence providers maintain databases of Tor exit node IP addresses. These databases aggregate the Tor Project's official list with additional intelligence about Tor-adjacent infrastructure and historically known exit IPs.
 
 **Behavioral analysis.** Tor traffic exhibits certain characteristics: unusual connection patterns, access from many different geographic Tor exit IPs over short periods, and common Tor browser fingerprints. These signals complement IP lookup when building a detection pipeline.
 
@@ -66,7 +66,7 @@ Blanket blocking of all Tor exit nodes will affect these users as well as bad ac
 
 ## Detecting Tor IPs with IPPriv
 
-IPPriv can only give you a hint. A GET request to `/api/security/:ip` returns an `isTor` flag, which is set when the name of the network contains a word linked to Tor. Most exit nodes run on ordinary hosting networks, so `false` does not mean that an address is not an exit node. For a reliable answer, compare the address with the [Tor Project's list of exit addresses](https://check.torproject.org/torbulkexitlist).
+A GET request to `/api/security/:ip` returns an `isTor` flag. IPPriv compares the address with the exit addresses published by the Tor Project, and refreshes its copy every hour. An exit node that has just started can be missing. The list covers IPv4 only, so `isTor` is `null` for every IPv6 address. It is also `null` when our copy is more than 24 hours old. To check an address yourself, use the [Tor Project's list of exit addresses](https://check.torproject.org/torbulkexitlist).
 
 ```javascript
 async function checkTorExitNode(ip) {
@@ -79,20 +79,17 @@ async function checkTorExitNode(ip) {
   if (data.isTor === null) {
     console.log(`${ip}: Tor status unknown.`);
   } else if (data.isTor) {
-    console.log(`${ip}: the network name suggests Tor.`);
-    // Confirm with the Tor Project's list before you block
+    console.log(`${ip}: known Tor exit node.`);
   }
 
   return {
     isTor: data.isTor,
-    isVPN: data.isVPN,
-    isProxy: data.isProxy,
-    isHosting: data.isHosting
+    isHosting: data.isHosting // true or null
   };
 }
 ```
 
-Because the API also returns `isVPN`, `isProxy`, and `isHosting` in the same response, you can read all four hints in a single lookup call. The `isVPN` flag also relies on words in the network name. Use these flags as small inputs to a risk score, not as proof.
+The same response includes `isHosting`, which is `true` for known hosting networks and `null` for all others. The `isVPN` and `isProxy` fields are always `null`, because IPPriv does not check them.
 
 ## Implications for Developers
 
@@ -108,4 +105,4 @@ If you are building an application that needs to handle Tor traffic, here are pr
 
 ## Why Detection Works
 
-Tor exit node detection works because exit node IP addresses are publicly documented and visible to destination servers. The Tor Project's own exit list, combined with commercial IP lookup databases, makes it reliable to identify when a connection is coming through the Tor network. Whether to block that traffic depends on your use case, risk tolerance, and the needs of your user base. The IPPriv `isTor` flag is only a hint, so use the Tor Project's list for decisions that affect users. See the [IPPriv API documentation](/api-docs) for the full security endpoint reference, or read [how to hide your IP address](/blog/hide-your-ip-address) to understand Tor from the user's perspective.
+Tor exit node detection works because exit node IP addresses are publicly documented and visible to destination servers. The Tor Project's own exit list, combined with commercial IP lookup databases, makes it reliable to identify when a connection is coming through the Tor network. Whether to block that traffic depends on your use case, risk tolerance, and the needs of your user base. The IPPriv `isTor` flag can be up to a day behind if a refresh fails, so check the Tor Project's list before decisions that affect users. See the [IPPriv API documentation](/api-docs) for the full security endpoint reference, or read [how to hide your IP address](/blog/hide-your-ip-address) to understand Tor from the user's perspective.
