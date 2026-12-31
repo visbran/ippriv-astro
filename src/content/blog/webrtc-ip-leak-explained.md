@@ -67,7 +67,7 @@ This code pattern is actively used.
 
 ## How to Test for a WebRTC IP Leak
 
-The fastest way to check is to use our [WebRTC Leak Test](/webrtc-leak-test) tool. It runs entirely in your browser and displays any IP addresses discovered through WebRTC.
+The fastest way to check is to use our [WebRTC Leak Test](/webrtc-leak-test) tool. It lists the IP addresses your browser reveals through WebRTC and compares them with the address our site sees. Run it once without your VPN and once with it.
 
 Manual test steps:
 
@@ -76,7 +76,7 @@ Manual test steps:
 3. Connect to your VPN.
 4. Visit `whatismyip.com` again: it should show the VPN IP.
 5. Open the browser console (F12) and run the WebRTC detection code above.
-6. If the IP from step 5 matches your real IP from step 2, you have a WebRTC leak.
+6. If the console shows your real IP from step 2 while the VPN is on, you have a WebRTC leak.
 
 ## How to Prevent WebRTC IP Leaks
 
@@ -87,19 +87,22 @@ Manual test steps:
 2. Search for `media.peerconnection.enabled`.
 3. Set it to `false`. This disables WebRTC entirely.
 
-**Chrome (Desktop):**
-WebRTC cannot be fully disabled in Chrome settings, but these options help:
+**Chrome and Edge (Desktop):**
+Neither browser has a simple WebRTC switch in its settings, but these options help:
 
-1. Install a WebRTC leak protection extension like **WebRTC Leak Prevent**.
-2. Use **uBlock Origin** with the "Prevent WebRTC leak" setting enabled.
-3. Alternatively, switch to **Firefox** for more granular control.
+1. Install an extension that changes the WebRTC policy, such as Google's [WebRTC Network Limiter](https://chromewebstore.google.com/detail/webrtc-network-limiter/npeicpdbkakmehahjeeohfdhnlpdklia). Open its options and choose the one that sends WebRTC through your proxy server. It was last updated in 2023, so test again to confirm that it works.
+2. Alternatively, use **Firefox**, where you can turn WebRTC off completely.
 
-** Brave Browser:**
-Brave blocks WebRTC leaks by default. You can verify in `Settings → Privacy and Security → WebRTC IP handling policy` set to "Disable non-proxied UDP".
+uBlock Origin is not a fix for this leak. Its WebRTC option only hid local addresses, never your public IP, and it was [removed from desktop browsers in version 1.38](https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address).
 
-**Safari:**
-1. Go to **Preferences → Advanced → Privacy**.
-2. Check "Hide IP address from trackers".
+**Brave:**
+1. Open Settings and search for "WebRTC".
+2. Set the WebRTC IP handling policy to "Disable non-proxied UDP".
+
+The default depends on Brave's fingerprinting protection, so check the setting instead of assuming you are covered.
+
+**Safari, and Chrome on phones:**
+We found no documented setting that turns WebRTC off for normal browsing. Apple does not describe Safari's "Hide IP address" option as a WebRTC setting. Use a VPN app that covers the whole device, then test again.
 
 ### For Website and App Developers
 
@@ -114,14 +117,14 @@ If you are building a real-time application:
 
 For most users: no. WebRTC is primarily used for video calling apps (Google Meet, Discord, Facebook Messenger), browser-based file transfers, and live streaming. If you do not use any of these features, you can safely disable it.
 
-If you rely on real-time communication, use a VPN with built-in WebRTC leak protection, or use browser extensions that block only the leak while allowing legitimate WebRTC traffic.
+If you rely on real-time communication, use a VPN with built-in WebRTC leak protection, and test it before you rely on it. You can also keep a second browser for calls.
 
 ## Quick Checklist: WebRTC Leak Protection
 
 - [ ] Test your current browser for WebRTC leaks
 - [ ] Disable WebRTC in Firefox via `about:config`
-- [ ] Use uBlock Origin or WebRTC Leak Prevent in Chrome
-- [ ] Use Brave (defaults to leak protection)
+- [ ] In Chrome or Edge, use an extension that changes the WebRTC policy
+- [ ] In Brave, set the policy to "Disable non-proxied UDP"
 - [ ] Verify your VPN has a built-in WebRTC leak blocker
 - [ ] Test again after making changes
 

@@ -161,15 +161,16 @@ nameserver 9.9.9.9
 3. Set it to `false`.
 
 **Chrome / Edge (Desktop):**
-WebRTC cannot be fully disabled in Chrome settings, but you can use extensions like **WebRTC Leak Prevent** or **uBlock Origin** with appropriate rules.
+Neither browser has a simple WebRTC switch in its settings. An extension can change the policy, such as Google's [WebRTC Network Limiter](https://chromewebstore.google.com/detail/webrtc-network-limiter/npeicpdbkakmehahjeeohfdhnlpdklia): open its options and choose the one that sends WebRTC through your proxy server. uBlock Origin does not hide your public IP from WebRTC.
 
-**Chrome on Android:**
-1. Go to `chrome://flags/#disable-webrtc`.
-2. Enable the flag.
+**Brave:**
+1. Open Settings and search for "WebRTC".
+2. Set the WebRTC IP handling policy to "Disable non-proxied UDP".
 
-**Safari:**
-1. Go to Safari → Preferences → Advanced → Privacy.
-2. Check "Disable proxies for WebRTC" (available in newer Safari versions).
+**Safari, and Chrome on phones:**
+We found no documented setting that turns WebRTC off for normal browsing. Use a VPN app that covers the whole device.
+
+After any change, run the [WebRTC leak test](/webrtc-leak-test) again with your VPN on.
 
 ### Method 4: Disable IPv6
 
@@ -240,7 +241,7 @@ VPN + Tor combinations can reduce speed significantly and are not necessary for 
 | Leak Type | Detection | Fix |
 |---|---|---|
 | DNS Leak | dnsleaktest.com | Use VPN DNS or manual DNS config |
-| WebRTC Leak | ipleak.net | Disable WebRTC in browser |
+| WebRTC Leak | [WebRTC leak test](/webrtc-leak-test) | Restrict or disable WebRTC, or use a device-wide VPN app |
 | IPv6 Leak | test-ipv6.com | Disable IPv6 or use IPv6-capable VPN |
 | Split Tunnel | Audit VPN app settings | Route sensitive apps through VPN |
 | Connection Drop | Monitor connection logs | Enable kill switch |
