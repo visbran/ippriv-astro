@@ -192,4 +192,4 @@ Before installing any VPN (free or paid) read the privacy policy. Look for the b
 
 ---
 
-*Explore [ippriv.com](https://ippriv.com) for more guides on IP privacy, VPN reviews, and tools to test your connection security.*
+*Explore [ippriv.com](https://ippriv.com) for more guides on IP privacy and VPNs, and tools to look up your IP address and test for WebRTC leaks.*

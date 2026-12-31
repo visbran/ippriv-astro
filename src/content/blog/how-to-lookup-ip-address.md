@@ -47,18 +47,18 @@ The lookup results appear immediately and include:
 - **Organization**: The organization the IP block is registered to (may differ from ISP)
 - **Timezone**: The timezone associated with the location
 - **ASN (Autonomous System Number)**: A unique identifier for the network block
-- **VPN / Proxy / Tor status**: Whether the IP is associated with anonymizing services
-- **Hostname / rDNS**: The reverse DNS hostname for the address, if one exists
+- **VPN / Proxy / Tor status**: Signs that the IP may belong to an anonymizing service. VPN and Tor rely on words in the network name, so they can be wrong
+- **Hostname / rDNS**: The reverse DNS hostname, if one exists (IPv4 addresses only)
 
-This combination of geolocation and security data makes IPPriv one of the most comprehensive free IP lookup tools available.
+You get geolocation, network and security data on one page, without an account.
 
 ## Method 2: Look Up an IP Address Using the IPPriv API
 
-For developers who need to integrate IP lookup into an application, the IPPriv API provides programmatic access to the same data. The API is free to use and requires no authentication for standard lookups.
+For developers who need to integrate IP lookup into an application, the IPPriv API provides programmatic access to the same data. The API is free to use and requires no authentication. The limit is 100 requests per hour per IP address.
 
 ### Basic API Request
 
-To look up a specific IP address, send a GET request to the following endpoint:
+To get the location and ISP of a specific IP address, send a GET request to the following endpoint:
 
 ```
 https://api.ippriv.com/api/geo/{ip}
@@ -71,6 +71,7 @@ Replace `{ip}` with the IP address you want to look up.
 ```javascript
 async function lookupIP(ip) {
   const response = await fetch(`https://api.ippriv.com/api/geo/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
   const data = await response.json();
   console.log(data);
 }
@@ -84,7 +85,8 @@ lookupIP('8.8.8.8');
 import requests
 
 def lookup_ip(ip):
-    response = requests.get(f'https://api.ippriv.com/api/geo/{ip}')
+    response = requests.get(f'https://api.ippriv.com/api/geo/{ip}', timeout=10)
+    response.raise_for_status()
     data = response.json()
     print(data)
 
@@ -100,29 +102,26 @@ lookup_ip('8.8.8.8')
   "countryCode": "US",
   "region": "Virginia",
   "city": "Ashburn",
-  "latitude": 39.03,
-  "longitude": -77.5,
-  "isp": "Google LLC",
-  "org": "Google Public DNS",
-  "asn": "AS15169",
+  "lat": 39.03,
+  "lon": -77.5,
   "timezone": "America/New_York",
-  "isVPN": false,
-  "isProxy": false,
-  "isTor": false,
-  "hostname": "dns.google"
+  "isp": "Google LLC"
 }
 ```
 
-The API is suitable for backend server use, where your server looks up the IP address of an incoming request and uses the data to make decisions: for example, blocking traffic from certain regions or flagging suspicious connections.
+Two other endpoints complete the picture. `/api/security/{ip}` returns the ASN, the organization and the VPN, proxy, Tor and hosting flags. `/api/dns/{ip}` returns the hostname of an IPv4 address.
+
+The API also works from a backend server, for example to add a country to a suspicious login. All requests from your server share the same limit of 100 per hour, so store the results you need often.
 
 ### Looking Up the Current User's IP
 
-To look up the IP address of the current visitor without specifying an IP address, use the base endpoint:
+To look up the IP address of the current visitor without specifying an IP address, use the `/api/ip` endpoint:
 
 ```javascript
 const response = await fetch('https://api.ippriv.com/api/ip');
+if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
 const data = await response.json();
-// data.ip contains the caller's public IP address
+// data.ipv4 contains the caller's public IP address (it can be an IPv6 address)
 ```
 
 ## Method 3: Look Up an IP Address Using Command-Line Tools
@@ -135,7 +134,7 @@ If you prefer working in the terminal, several built-in and commonly available t
 curl https://api.ippriv.com/api/geo/8.8.8.8
 ```
 
-This returns a JSON response directly in your terminal with full geolocation and security data.
+This returns a JSON response directly in your terminal with the location, timezone and ISP.
 
 ### Using `nslookup` for Reverse DNS
 

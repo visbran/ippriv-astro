@@ -40,16 +40,21 @@ export interface DNSResponse {
   ptrRecords?: string[];
 }
 
+/** null means the signal was not checked. Never read it as "not detected". */
+export type SecuritySignal = boolean | null;
+
 /**
  * Security Check Response
  * GET /api/security/:ip
  */
 export interface SecurityResponse {
   ip: string;
-  isVPN: boolean;
-  isProxy: boolean;
-  isTor: boolean;
-  isHosting: boolean;
+  isVPN: SecuritySignal;
+  isProxy: SecuritySignal;
+  isTor: SecuritySignal;
+  isHosting: SecuritySignal;
+  asn?: string;
+  org?: string;
 }
 
 /**
@@ -77,10 +82,10 @@ export interface IPData {
   ptrRecords?: string[];
   
   // Security
-  isVPN: boolean;
-  isProxy: boolean;
-  isTor: boolean;
-  isHosting: boolean;
+  isVPN: SecuritySignal;
+  isProxy: SecuritySignal;
+  isTor: SecuritySignal;
+  isHosting: SecuritySignal;
 }
 
 /**

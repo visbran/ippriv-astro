@@ -134,7 +134,7 @@ For a full comparison of IP types and their detection profiles, see our guide on
 
 You can determine whether your current IP is shared in a few ways.
 
-**Check your public IP.** Visit our [IP lookup tool](/ip-lookup) to see your current public address, your ISP, and whether it is flagged as residential, mobile, datacenter, or VPN.
+**Check your public IP.** Visit our [IP lookup tool](/ip-lookup) to see your current public address, your ISP, and whether it is flagged as a hosting, VPN or proxy address. The tool cannot tell whether an address is shared.
 
 **Compare your router's WAN IP.** Log into your router and check the WAN address. If it differs from the public IP shown by an external lookup tool, your ISP is using CGNAT and you are on a shared address.
 
@@ -150,7 +150,7 @@ For the foreseeable future, most internet users will continue to browse from sha
 
 ## What to Do Now
 
-Start by checking your current IP address with our [free IP lookup](/ip-lookup). Note whether it is flagged as residential, datacenter, or VPN, and whether it has any security alerts attached.
+Start by checking your current IP address with our [free IP lookup](/ip-lookup). Note the ISP and whether it is flagged as a hosting, VPN or proxy address.
 
 If you are choosing a VPN or hosting plan, ask yourself whether you need the anonymity of a shared IP or the control of a dedicated one. For personal privacy, shared is usually better. For business infrastructure, dedicated is often necessary. Most providers let you switch tiers without changing your entire setup, so you are not locked into the wrong choice permanently.
 

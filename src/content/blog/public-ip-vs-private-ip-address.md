@@ -68,7 +68,7 @@ Open a terminal and run `ip addr show` or `hostname -I`. The address starting wi
 **On Android or iOS:**
 Go to Settings, then Wi-Fi, tap the connected network, and look for the IP address field.
 
-Your public IP address is equally easy to find, but you need an external service because it is assigned to your router, not your device. Visit [ippriv.com](https://ippriv.com) to see your public IP, along with your estimated location, ISP, and ASN.
+Your public IP address is equally easy to find, but you need an external service because it is assigned to your router, not your device. Use the [IPPriv lookup tool](/ip-lookup) to see your public IP, along with your estimated location, ISP, and ASN.
 
 ## The Privacy Divide
 

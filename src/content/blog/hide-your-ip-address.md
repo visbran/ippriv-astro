@@ -148,7 +148,7 @@ After setting up any of the methods above, you should confirm that your visible 
 
 If the IP address shown has not changed, your privacy tool is not working correctly. Common causes include DNS leaks (where DNS queries bypass the VPN tunnel), WebRTC leaks (where your browser reveals your real IP through peer-to-peer connection protocols), or a misconfigured proxy.
 
-IPPriv also indicates whether the detected IP address belongs to a known VPN or proxy service, which can help you verify that your setup is functioning as intended.
+IPPriv also shows VPN, proxy and Tor flags, but they are hints. A working VPN may not be flagged, so rely on the change of address, not on the flag.
 
 ## Best Practices for IP Address Privacy
 

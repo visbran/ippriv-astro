@@ -84,11 +84,12 @@ async function detectProxy(ip) {
   const response = await fetch(
     `https://api.ippriv.com/api/security/${ip}`
   );
-  return await response.json();
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+  return await response.json(); // a null flag was not checked
 }
 ```
 
-The response includes an `isProxy` flag, along with `isVPN`, `isTor`, and `isHosting`, giving you a complete security profile in one API call.
+The response includes an `isProxy` flag, along with `isVPN`, `isTor`, and `isHosting`, in one API call. The proxy flag comes from ip-api.com. The VPN and Tor flags are based on words in the network name, so they can be wrong. IPPriv keeps no list of proxies or exit nodes.
 
 ### Port Scanning
 
@@ -134,15 +135,18 @@ Proxy detection results should be treated as a risk signal, not a binary allow/b
 
 ```javascript
 async function handleRequest(ip, action) {
-  const security = await detectProxy(ip);
+  const security = await detectProxy(ip).catch(() => null);
 
-  const riskScore = calculateRisk(security);
+  // A failed lookup or a null flag means unknown, not safe
+  const isUnknown = !security ||
+    [security.isProxy, security.isVPN, security.isTor, security.isHosting].includes(null);
+  const riskScore = calculateRisk(security ?? {});
 
   if (riskScore > 0.9) {
     // High confidence proxy: block or require strong verification
     return { action: 'block' };
-  } else if (riskScore > 0.5) {
-    // Moderate risk: add friction (CAPTCHA, email verification)
+  } else if (riskScore > 0.5 || isUnknown) {
+    // Moderate or unknown risk: add friction (CAPTCHA, email verification)
     return { action: 'challenge' };
   } else {
     // Low risk: allow with monitoring
@@ -162,4 +166,4 @@ function calculateRisk({ isProxy, isVPN, isTor, isHosting }) {
 
 ## Next Steps
 
-Use our [free IP lookup tool](/ip-lookup) to check proxy status on any IP address, or read about [VPN detection techniques](/blog/vpn-detection-explained) which complement proxy detection in a comprehensive security strategy. For a deeper look at the residential proxy problem specifically, understanding that not all non-datacenter IPs are trustworthy is a critical insight for modern fraud prevention.
+Use our [free IP lookup tool](/ip-lookup) to see the proxy flag of any IP address, or read about [VPN detection techniques](/blog/vpn-detection-explained) which complement proxy detection in a comprehensive security strategy. For a deeper look at the residential proxy problem specifically, understanding that not all non-datacenter IPs are trustworthy is a critical insight for modern fraud prevention.

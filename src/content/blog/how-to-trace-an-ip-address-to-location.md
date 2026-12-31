@@ -33,10 +33,10 @@ IP blocks are expressed using CIDR notation. For example, `203.0.113.0/24` repre
 
 ### Using the IPpriv API
 
-The simplest integration is through IPpriv's lookup API, which wraps multiple geolocation providers behind a single endpoint:
+The simplest integration is through IPpriv's lookup API, which gets its data from ip-api.com, with ipapi.co as a fallback. It needs no key and allows 100 requests per hour per IP address:
 
 ```bash
-curl "https://ippriv.com/api/lookup?ip=8.8.8.8"
+curl https://api.ippriv.com/api/geo/8.8.8.8
 ```
 
 A successful response looks like:
@@ -44,16 +44,14 @@ A successful response looks like:
 ```json
 {
   "ip": "8.8.8.8",
-  "city": "Mountain View",
-  "region": "California",
-  "country": "US",
-  "country_name": "United States",
-  "latitude": 37.4056,
-  "longitude": -122.0775,
-  "timezone": "America/Los_Angeles",
-  "isp": "Google LLC",
-  "org": "Google Public DNS",
-  "asn": "AS15169"
+  "country": "United States",
+  "countryCode": "US",
+  "region": "Virginia",
+  "city": "Ashburn",
+  "lat": 39.03,
+  "lon": -77.5,
+  "timezone": "America/New_York",
+  "isp": "Google LLC"
 }
 ```
 
@@ -62,23 +60,23 @@ A successful response looks like:
 ```typescript
 interface GeoResult {
   ip: string;
-  city: string;
-  region: string;
   country: string;
-  latitude: number;
-  longitude: number;
-  isp: string;
-  org: string;
-  asn: string;
+  countryCode: string;
+  region: string;
+  city: string;
+  lat: number;
+  lon: number;
+  timezone: string;
+  isp?: string;
 }
 
 async function traceIP(ip: string): Promise<GeoResult> {
   const response = await fetch(
-    `https://ippriv.com/api/lookup?ip=${encodeURIComponent(ip)}`
+    `https://api.ippriv.com/api/geo/${encodeURIComponent(ip)}`
   );
 
   if (!response.ok) {
-    throw new Error(`Lookup failed: ${response.statusText}`);
+    throw new Error(`Lookup failed: ${response.status}`);
   }
 
   return response.json() as Promise<GeoResult>;
@@ -87,7 +85,7 @@ async function traceIP(ip: string): Promise<GeoResult> {
 // Usage
 const result = await traceIP('8.8.8.8');
 console.log(`${result.city}, ${result.region}, ${result.country}`);
-// → "Mountain View, California, US"
+// → "Ashburn, Virginia, United States"
 ```
 
 ### Using MaxMind GeoIP2 in Python
@@ -134,7 +132,7 @@ With dozens of geolocation services available, choosing the right one depends on
 
 | Provider | Free Tier | Accuracy (City) | Database Format | IPv6 Support | Update Frequency |
 |---|---|---|---|---|---|
-| **IPpriv API** | Yes (rate limited) | ~85% city | JSON API | Yes | Daily |
+| **IPpriv API** | Yes (100 req/hour) | Depends on ip-api.com | JSON API | Yes | Depends on ip-api.com |
 | **MaxMind GeoLite2** | Yes (Creative Commons) | ~85% city | MMDB file | Yes | Weekly |
 | **MaxMind GeoIP2 Precision** | No | ~99% city | MMDB file + API | Yes | Daily |
 | **IP-API** | Yes (45 req/min) | ~85% city | JSON API | Yes | Monthly |
@@ -142,7 +140,7 @@ With dozens of geolocation services available, choosing the right one depends on
 | **IPinfo** | Yes (50k/month) | ~90% city | JSON API | Yes | Daily |
 | **AbstractAPI** | Yes (3k/month) | ~80% city | JSON API | Yes | Daily |
 
-For most developers, starting with IPpriv's free tier or MaxMind's GeoLite2 is the right move. If you need legally compliant, high-precision data for fraud prevention, GeoIP2 Precision is worth the investment.
+For most developers, starting with IPpriv's free API or MaxMind's GeoLite2 is the right move. If you need legally compliant, high-precision data for fraud prevention, GeoIP2 Precision is worth the investment.
 
 ## Common Use Cases for IP Location Lookup
 

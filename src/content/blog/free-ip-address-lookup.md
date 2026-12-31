@@ -14,7 +14,7 @@ A free IP address lookup is a service that lets you query detailed information a
 
 These tools exist because IP address information is inherently public at the network level: it is registered through Regional Internet Registries (RIRs), published in WHOIS databases, and embedded in every network packet that traverses the internet. Free IP lookup services aggregate this information and present it in a structured, queryable format that is easy to use without any networking expertise.
 
-[IPPriv](https://ippriv.com) is a free IP lookup tool that provides geolocation, ISP data, DNS records, ASN information, and security flags for any IP address, with no account required and no rate limits for standard use.
+[IPPriv](https://ippriv.com) is a free IP lookup tool that provides geolocation, ISP data, DNS records, ASN information, and security flags for any IP address, with no account required. The API is limited to 100 requests per hour per IP address.
 
 ## What Information Does a Free IP Lookup Return?
 
@@ -61,7 +61,7 @@ This is the fastest way to do a one-off IP address lookup and is suitable for an
 
 ### Option 2: Free API (For Developers)
 
-The IPPriv API is free to use and returns JSON-formatted data that can be integrated into any application. No API key is required for standard usage.
+The IPPriv API is free to use and returns JSON-formatted data that can be integrated into any application. No API key is required. The limit is 100 requests per hour per IP address.
 
 **Look up a specific IP address:**
 
@@ -84,21 +84,16 @@ curl https://api.ippriv.com/api/ip
   "countryCode": "AU",
   "region": "Queensland",
   "city": "South Brisbane",
-  "latitude": -27.4766,
-  "longitude": 153.0166,
-  "isp": "APNIC and Cloudflare DNS Resolver project",
-  "org": "APNIC Research",
-  "asn": "AS13335",
+  "lat": -27.4766,
+  "lon": 153.0166,
   "timezone": "Australia/Brisbane",
-  "hostname": "one.one.one.one",
-  "isVPN": false,
-  "isProxy": false,
-  "isTor": false,
-  "isDatacenter": true
+  "isp": "Cloudflare, Inc"
 }
 ```
 
-The API is suitable for server-side integration: for example, looking up the IP address of each incoming request and using the results to detect fraud, enforce access controls, or localize content.
+This is the response for a specific address. The caller endpoint returns only your address and a timestamp. For the ASN, the organization and the VPN, proxy, Tor and hosting flags, call `/api/security/1.1.1.1`. For the hostname of an IPv4 address, call `/api/dns/1.1.1.1`.
+
+The API is suitable for tests and small server-side projects. With 100 requests per hour, it cannot look up every visitor of a busy site.
 
 **JavaScript example:**
 
@@ -109,6 +104,7 @@ async function getIPInfo(ip) {
     : 'https://api.ippriv.com/api/ip';
 
   const response = await fetch(url);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
   return response.json();
 }
 ```
@@ -120,7 +116,9 @@ import requests
 
 def get_ip_info(ip=None):
     url = f'https://api.ippriv.com/api/geo/{ip}' if ip else 'https://api.ippriv.com/api/ip'
-    return requests.get(url).json()
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    return response.json()
 ```
 
 ## Common Use Cases for Free IP Lookup
@@ -176,7 +174,7 @@ For most use cases (country-level detection, ISP identification, and security fl
 
 ### Is a free IP lookup truly free?
 
-Yes. Tools like IPPriv provide free IP lookup with no account registration, no credit card, and no hidden fees for standard use. The API is also freely accessible for reasonable usage levels.
+Yes. Tools like IPPriv provide free IP lookup with no account registration, no credit card, and no hidden fees. The API is also free, with a limit of 100 requests per hour per IP address.
 
 ### Can I look up anyone's IP address?
 
@@ -188,7 +186,7 @@ No. A passive IP lookup through a geolocation database is a one-way query agains
 
 ### How often is the IP data updated?
 
-Quality IP geolocation databases are updated regularly: typically weekly or monthly for geolocation data, and more frequently for security flags like VPN and proxy lists. IPPriv uses current data sources to provide accurate results.
+Quality IP geolocation databases are updated regularly: typically weekly or monthly for geolocation data, and more frequently for security flags like VPN and proxy lists. IPPriv does not keep its own database. It asks an outside provider when you look up an address, and caches geolocation results for up to one hour.
 
 ### Can I look up private IP addresses?
 
@@ -196,10 +194,10 @@ Private IP addresses (such as `192.168.x.x` or `10.x.x.x`) are internal network 
 
 ### What is the difference between an IP lookup and a WHOIS lookup?
 
-A WHOIS lookup queries official IP registration databases for ownership and administrative contact information. An IP geolocation lookup uses geolocation databases to return location data. IPPriv combines both types of data in a single response.
+A WHOIS lookup queries official IP registration databases for ownership and administrative contact information. An IP geolocation lookup uses geolocation databases to return location data. IPPriv does not query WHOIS. It shows the ISP, organization and ASN, but no registration dates or contacts.
 
 ## Where to Start
 
-[IPPriv](https://ippriv.com) provides all of this (geolocation, ISP, ASN, DNS, and security flags) for free, with no account required. Use the web tool at [ippriv.com/ip-lookup](https://ippriv.com/ip-lookup) for quick lookups, or integrate the free API directly into your application for automated IP intelligence at scale.
+[IPPriv](https://ippriv.com) provides geolocation, ISP, ASN, reverse DNS, and security flags for free, with no account required. Use the web tool at [ippriv.com/ip-lookup](https://ippriv.com/ip-lookup) for quick lookups, or use the free API in your application, up to 100 requests per hour.
 
 To understand what an IP address actually reveals about you, read our guide on [what does an IP address reveal](/blog/what-does-an-ip-address-reveal).

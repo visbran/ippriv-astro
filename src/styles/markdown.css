@@ -1,6 +1,8 @@
 /* Markdown Content Styles */
 .prose {
   @apply text-foreground max-w-none;
+  /* Long URLs, addresses and setting names must wrap instead of widening the page */
+  overflow-wrap: break-word;
 }
 
 /* Headings */

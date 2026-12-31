@@ -74,12 +74,17 @@ print(f"Provider: {provider}")     # NordVPN
 
 ### Real-World Use
 
-ippriv's API maintains a continuously updated dataset of known VPN, proxy, and datacenter IP ranges. A single API call returns a confidence score indicating whether an IP is likely a VPN exit node:
+The free IPPriv API does not use a database of VPN ranges. It sets `isVPN` when the name of the network contains words such as "vpn", so it misses many VPNs and can be wrong. The `isProxy` flag comes from ip-api.com. There is no confidence score and no provider name:
 
 ```javascript
-// ippriv API usage example
-const response = await fetch('https://ippriv.com/api/v1/detect?ip=' + userIp);
-const { is_vpn, confidence, provider } = await response.json();
+// IPPriv API usage example
+async function getNetworkFlags(ip) {
+  const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+
+  const { isVPN, isProxy } = await response.json();
+  return { isVPN, isProxy }; // null means unknown, not safe
+}
 ```
 
 ---
@@ -127,8 +132,8 @@ A DNS leak test works by querying DNS servers you control, or by using a known t
 ```javascript
 // Simplified DNS leak test (browser-side)
 async function checkDnsLeak() {
-  const testDomain = 'dnsleaktest.ippriv.com';
-  const testIp = '203.0.113.50'; // Our test IP
+  const testDomain = 'dnsleaktest.example.com'; // Replace with a domain you control
+  const testIp = '203.0.113.50'; // The IP of your test server
 
   try {
     // Make a request that forces a DNS lookup
@@ -139,11 +144,11 @@ async function checkDnsLeak() {
     });
     const elapsed = performance.now() - start;
 
-    // If the request resolves quickly and reaches our server,
+    // If the request resolves quickly and reaches your server,
     // the DNS went through expected channels
     return { leaked: false, latency: elapsed };
   } catch (e) {
-    // If our server doesn't receive the request, DNS may have leaked
+    // If your server doesn't receive the request, DNS may have leaked
     return { leaked: true, error: e.message };
   }
 }
@@ -213,7 +218,7 @@ function detectWebRtcLeak() {
 
 ### When to Use
 
-Offer a [WebRTC leak test](/blog/webrtc-leak-test) page on your site to help users self-assess their privacy configuration. For automated detection during user sessions, you would need client-side JavaScript to report the findings back to your server.
+Offer a [WebRTC leak test](/webrtc-leak-test) page on your site to help users self-assess their privacy configuration. For automated detection during user sessions, you would need client-side JavaScript to report the findings back to your server.
 
 ---
 
@@ -332,31 +337,29 @@ Behavioral analysis is most appropriate in high-stakes environments (financial p
 
 ## Commercial VPN Detection APIs
 
-Building and maintaining all these detection methods is complex. Commercial APIs like ippriv provide unified endpoints that combine IP database lookups, ASN analysis, datacenter detection, and behavioral signals into a single confidence score.
+Building and maintaining all these detection methods is complex. Commercial APIs can combine IP database lookups, ASN analysis, datacenter detection, and behavioral signals into a single confidence score. IPPriv is not one of them: its API is free and returns simple flags, without a score.
 
 ### How It Works
 
-You send an IP address to the API and receive structured detection results:
+You send an IP address to the API and receive structured detection results. The fields differ between providers. As a simple example, this is what the free IPPriv endpoint `/api/security/8.8.8.8` returns:
 
-```javascript
-// ippriv VPN detection API
-const response = await fetch('https://ippriv.com/api/v1/detect', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ ip: '203.0.113.50', modes: ['vpn', 'proxy', 'datacenter'] })
-});
-
-const result = await response.json();
-// {
-//   "ip": "203.0.113.50",
-//   "vpn": { "detected": true, "confidence": 0.95, "provider": "ExpressVPN" },
-//   "proxy": { "detected": false, "confidence": 0.1 },
-//   "datacenter": { "detected": true, "confidence": 0.88 },
-//   "asn": { "asn": "AS12345", "org": "Akamai" }
-// }
+```json
+{
+  "ip": "8.8.8.8",
+  "isVPN": false,
+  "isProxy": true,
+  "isTor": false,
+  "isHosting": true,
+  "asn": "AS15169 Google LLC",
+  "org": "Google Public DNS"
+}
 ```
 
+This address is Google's public DNS service, yet it is flagged as a proxy. Never block a user on one flag alone.
+
 ### Advantages
+
+These points apply to commercial services:
 
 - No database maintenance required.
 - Continuous updates as VPN providers add new IP ranges.

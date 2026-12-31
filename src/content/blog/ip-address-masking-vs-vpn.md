@@ -94,8 +94,8 @@ Masking is essential for web scraping at scale. Rotating residential proxies ass
 import requests
 
 proxies = {
-    'http': 'http://username:password@proxy.ippriv.com:8080',
-    'https': 'http://username:password@proxy.ippriv.com:8080'
+    'http': 'http://username:password@proxy.example.com:8080',
+    'https': 'http://username:password@proxy.example.com:8080'
 }
 
 response = requests.get('https://target-site.com/api/data', proxies=proxies)

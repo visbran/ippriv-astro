@@ -132,7 +132,7 @@ In real-world testing, Smart DNS adds roughly 5-15ms of latency for the rerouted
 
 A VPN reduces speed by 10-30% depending on the protocol, server distance, and network conditions. WireGuard on a nearby server might only drop 5-10%. OpenVPN on a distant server can cut speeds by 40% or more. For most users with 50+ Mbps connections, this still leaves plenty of bandwidth for 4K streaming. But on marginal connections, the difference is noticeable.
 
-You can check your current connection speed and IP location with [ippriv.com](/ip-lookup) before and after enabling either tool to measure the impact.
+You can check your IP location with [ippriv.com](/ip-lookup) before and after enabling either tool. IPPriv does not measure speed, so use a separate speed test for that.
 
 ## Setup and Compatibility
 

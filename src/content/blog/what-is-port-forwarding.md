@@ -124,7 +124,7 @@ Port forwarding is not complicated, but the consequences of getting it wrong are
 - Change default passwords. If the device came with `admin/admin`, fix that before it touches the internet.
 - Use a non-standard external port when possible. If you must expose RDP, map external port `54321` to internal port `3389` instead of exposing `3389` directly. It will not stop a targeted scan, but it cuts out the automated background noise.
 - Disable UPnP unless you have a specific reason to keep it on. UPnP lets devices on your network create their own port forwards without asking you. Malware has abused UPnP for decades to punch holes through routers.
-- Monitor your public IP for unexpected open ports. If you suspect a device is leaking, you can check what your network looks like from the outside using our [IP lookup and network tools](/ip-lookup).
+- Monitor your public IP for unexpected open ports. Find your address with our [IP lookup tool](/ip-lookup), then scan it from another network with a port scanner such as [Nmap](https://nmap.org). IPPriv does not scan ports.
 
 If your goal is remote access to files or a desktop, a VPN mesh is almost always the better choice. It takes ten minutes to set up, requires no port forwarding, and does not expose your home devices to the public internet.
 

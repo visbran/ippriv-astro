@@ -74,16 +74,23 @@ Understanding how ISPs assign IP addresses explains a lot about why IP lookup re
 
 Despite these limitations, IP lookup reliably identifies your ISP regardless of whether your address is dynamic, static, or behind CGNAT. The ISP information comes from the ASN record associated with the IP block, which changes only when ownership of the block changes: not when individual addresses within the block are reassigned.
 
-IPPriv's geolocation endpoint (`/api/geo/:ip`) returns ISP and organization data alongside location information:
+IPPriv's geolocation endpoint (`/api/geo/:ip`) returns the ISP alongside location information. The ASN comes from a second endpoint, `/api/security/:ip`:
 
 ```javascript
-const response = await fetch('https://api.ippriv.com/api/geo/YOUR_IP_ADDRESS');
-const data = await response.json();
+async function get(path) {
+  const response = await fetch(`https://api.ippriv.com${path}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+  return response.json();
+}
 
-console.log(data.isp);    // e.g., "Comcast Cable Communications"
-console.log(data.asn);    // e.g., "AS7922"
-console.log(data.city);   // e.g., "Chicago" (ISP hub, not necessarily your city)
-console.log(data.country); // e.g., "United States"
+const ip = '8.8.8.8'; // replace with your own address
+const geo = await get(`/api/geo/${ip}`);
+const network = await get(`/api/security/${ip}`);
+
+console.log(geo.isp);     // "Google LLC"
+console.log(network.asn ?? 'unknown'); // "AS15169 Google LLC"
+console.log(geo.city);    // "Ashburn" (network location, not necessarily the user's city)
+console.log(geo.country); // "United States"
 ```
 
 The ISP field is highly reliable: it reflects who owns the IP block and therefore who is providing the internet service. The city field is a best-effort estimate based on network infrastructure location. For most use cases (country detection, ISP identification, and network categorization) IP lookup provides accurate and actionable information. For precise user location, it is better to request location permission through the browser's Geolocation API rather than inferring it from the IP address.

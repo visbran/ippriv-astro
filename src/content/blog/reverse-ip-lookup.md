@@ -66,7 +66,7 @@ This is perhaps the simplest command-line option and returns a clean one-line re
 
 ### Using IPPriv
 
-If you prefer a web-based tool, [IPPriv](https://ippriv.com) makes reverse IP lookup straightforward. Enter any IP address into the lookup tool and you will see the hostname returned alongside geolocation data, ISP information, and other network details. This is particularly useful when you want a full picture of an IP address without running multiple command-line tools.
+If you prefer a web-based tool, [IPPriv](https://ippriv.com) makes reverse IP lookup straightforward. Enter an IPv4 address into the lookup tool and you will see its hostname, if it has one, alongside geolocation data, ISP information, and other network details. This is particularly useful when you want a full picture of an IP address without running multiple command-line tools. For IPv6 addresses, the tool does not return a hostname, so use one of the commands above.
 
 ## Use Cases for Reverse IP Lookup
 
@@ -113,4 +113,4 @@ When you perform a reverse lookup on an IP address, here is how to read the resu
 
 Reverse IP lookup bridges the gap between raw IP address numbers and the human-readable hostnames that make networks easier to understand. Whether you are filtering spam, auditing server connections, or curious about who owns an IP address, PTR records and reverse DNS give you a critical layer of information that forward lookups alone cannot provide.
 
-Use [IPPriv](https://ippriv.com) to perform instant reverse IP lookups alongside full geolocation and ISP information for any IP address worldwide. For more on IP lookup tools, see our [free IP address lookup guide](/blog/free-ip-address-lookup).
+Use [IPPriv](https://ippriv.com) to perform reverse lookups of IPv4 addresses alongside geolocation and ISP information. For more on IP lookup tools, see our [free IP address lookup guide](/blog/free-ip-address-lookup).

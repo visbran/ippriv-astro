@@ -73,17 +73,19 @@ VPN server IP addresses often have reverse DNS entries that follow predictable p
 
 ### API Integration
 
-The most practical approach for most applications is to use a dedicated IP intelligence API that consolidates multiple detection signals. The [IPPriv API](/api-docs) provides a dedicated security endpoint for VPN detection with no authentication required:
+The most practical approach for most applications is to use a dedicated IP intelligence API that consolidates multiple detection signals. The free [IPPriv API](/api-docs) is a simpler option. It sets its VPN flag when the network name contains words such as "vpn", so it misses many VPNs, but it needs no authentication:
 
 ```javascript
 async function checkVPN(ip) {
   const response = await fetch(`https://api.ippriv.com/api/security/${ip}`);
+  if (!response.ok) throw new Error(`Lookup failed: ${response.status}`);
+
   const data = await response.json();
-  return data.isVPN;
+  return data.isVPN; // true, false, or null if it was not checked
 }
 ```
 
-The response includes multiple security flags (`isVPN`, `isProxy`, `isTor`, `isHosting`) so a single API call gives you a complete picture of the IP's risk profile.
+The response includes multiple security flags (`isVPN`, `isProxy`, `isTor`, `isHosting`) but no confidence score. Treat each one as a hint.
 
 ### Confidence Scoring
 
@@ -105,4 +107,4 @@ VPN detection is a tool for risk management, not a tool for exposing individual 
 
 ## Next Steps
 
-You can verify VPN status for any IP address using our [free IP lookup tool](/ip-lookup), or check how [datacenter IP addresses](/blog/what-is-a-datacenter-ip-address) relate to VPN detection. For users looking to mask their own IP, see our guide on [how to hide your IP address](/blog/hide-your-ip-address).
+You can see the VPN flag of any IP address with our [free IP lookup tool](/ip-lookup), or check how [datacenter IP addresses](/blog/what-is-a-datacenter-ip-address) relate to VPN detection. For users looking to mask their own IP, see our guide on [how to hide your IP address](/blog/hide-your-ip-address).

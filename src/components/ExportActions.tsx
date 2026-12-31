@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Download, Link2, Check } from 'lucide-react';
-import type { GeoResponse, DNSResponse, SecurityResponse } from '@/types/api';
+import type { GeoResponse, DNSResponse, SecurityResponse, SecuritySignal } from '@/types/api';
 
 interface ExportActionsProps {
   ip: string;
@@ -37,6 +37,8 @@ export default function ExportActions({ ip, geo, dns, security }: ExportActionsP
   const cell = (value: unknown) => `"${String(value ?? 'N/A').replace(/"/g, '""')}"`;
   const row = (...values: unknown[]) => values.map(cell).join(',') + '\n';
 
+  const signal = (value: SecuritySignal) => value ?? 'Not checked';
+
   // Export CSV
   const exportCSV = () => {
     let csv = '';
@@ -69,7 +71,14 @@ export default function ExportActions({ ip, geo, dns, security }: ExportActionsP
     csv += `SECURITY STATUS\n`;
     if (security) {
       csv += `VPN,Proxy,Tor,Hosting/Datacenter,ASN,Organization\n`;
-      csv += row(security.isVPN, security.isProxy, security.isTor, security.isHosting, security.asn, security.org);
+      csv += row(
+        signal(security.isVPN),
+        signal(security.isProxy),
+        signal(security.isTor),
+        signal(security.isHosting),
+        security.asn,
+        security.org
+      );
     } else {
       csv += `No security data available\n`;
     }
